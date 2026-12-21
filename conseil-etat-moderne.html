@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Conseil d'État expliqué simplement</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  :root {
+    --ink: #0E1B2E;
+    --muted: #4A5568;
+    --bg: #F6F4EF;
+    --card: #FFFFFF;
+    --line: #E6E1D6;
+    --blue: #0A6CFF;
+    --yellow: #F7C600;
+    --red: #D6372B;
+    --navy: #0B2545;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 8.5in; height: 11in; }
+  body {
+    font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { position: relative; width: 8.5in; height: 11in; overflow: hidden; display: flex; flex-direction: column; }
+
+  /* Header */
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 52px 56px 46px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: ""; position: absolute; right: -90px; top: -90px;
+    width: 340px; height: 340px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(10,108,255,.55), rgba(10,108,255,0) 70%);
+  }
+  .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--yellow); display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow .star { width: 14px; height: 14px; }
+  h1 {
+    font-size: 54px; font-weight: 700; line-height: 1.02; letter-spacing: -0.02em;
+    margin-top: 16px;
+  }
+  .subtitle {
+    font-size: 30px; font-weight: 500; color: rgba(255,255,255,.85); margin-top: 10px;
+  }
+  .stripe { display: flex; height: 6px; }
+  .stripe span:nth-child(1) { flex: 6; background: var(--blue); }
+  .stripe span:nth-child(2) { flex: 1; background: var(--yellow); }
+  .stripe span:nth-child(3) { flex: 2; background: var(--red); }
+
+  main { padding: 32px 56px 0; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+  /* Definition */
+  .definition {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 30px 30px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+  }
+  .label {
+    font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--blue);
+  }
+  .definition p { font-size: 17px; line-height: 1.5; margin-top: 8px; }
+  .definition strong { font-weight: 600; }
+  .mission { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+  .mission .cap { font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; letter-spacing: .04em; }
+  .pill {
+    display: flex; align-items: center; gap: 8px; justify-content: center;
+    padding: 9px 18px; border-radius: 999px; font-weight: 600; font-size: 14px;
+  }
+  .pill.a { background: #E7F0FF; color: var(--blue); }
+  .pill.b { background: #FDEBE9; color: var(--red); }
+  .pill svg { width: 16px; height: 16px; }
+
+  /* Grid */
+  .grid { display: flex; flex-direction: column; gap: 16px; }
+  .card { display: grid; grid-template-columns: 52px 1fr auto; grid-template-areas: "icon title num" "icon text num"; column-gap: 22px; align-items: start; }
+  .card .top { display: contents; }
+  .card .icon { grid-area: icon; }
+  .card .num { grid-area: num; align-self: center; }
+  .card h2 { grid-area: title; }
+  .card p { grid-area: text; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 28px 22px 24px; position: relative;
+  }
+  .card .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .icon {
+    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+  }
+  .icon svg { width: 28px; height: 28px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .num { font-size: 30px; font-weight: 700; color: #E3DED2; letter-spacing: -0.02em; line-height: 1; }
+  .card h2 { font-size: 18px; font-weight: 700; margin-top: 2px; letter-spacing: -0.005em; }
+  .card p { font-size: 15px; line-height: 1.5; color: var(--muted); margin-top: 5px; max-width: 520px; }
+
+  .c1 .icon { background: #E7F0FF; } .c1 svg { stroke: var(--blue); }
+  .c2 .icon { background: #FDEBE9; } .c2 svg { stroke: var(--red); }
+  .c3 .icon { background: #FFF6D6; } .c3 svg { stroke: #B88F00; }
+  .c4 .icon { background: #E8EDF5; } .c4 svg { stroke: var(--navy); }
+
+  footer {
+    margin-top: auto; padding: 22px 56px 30px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--muted);
+  }
+  footer .url { font-weight: 700; color: var(--navy); font-size: 15px; letter-spacing: .01em; }
+  footer .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); margin-right: 8px; vertical-align: middle; }
+  /* one-column overrides */
+  header, .stripe, footer { flex-shrink: 0; }
+  header { padding: 44px 56px 38px; }
+  .card .top { display: contents; }
+  .card { padding: 22px 28px 22px 24px; }
+  .card h2 { margin-top: 0; align-self: end; }
+  .card .icon { align-self: center; }
+  .definition { padding: 24px 30px; }
+  footer { padding: 18px 56px 26px; }
+  /* solid icon squares, white icons */
+  .c1 .icon { background: var(--blue); } .c2 .icon { background: var(--red); }
+  .c3 .icon { background: #E0AE00; } .c4 .icon { background: var(--navy); }
+  .card .icon svg { stroke: #fff; }
+  /* tinted cards matching each icon colour */
+  .card.c1 { background: #E7F0FF; border-color: #CFE0FF; } .c1 .num { color: rgba(10,108,255,.28); }
+  .card.c2 { background: #FDEBE9; border-color: #F8D3CF; } .c2 .num { color: rgba(214,55,43,.28); }
+  .card.c3 { background: #FFF6D6; border-color: #F6E5A8; } .c3 .num { color: rgba(184,143,0,.32); }
+  .card.c4 { background: #E8EDF5; border-color: #D3DCEA; } .c4 .num { color: rgba(11,37,69,.25); }
+  .card p { color: #3F4A5A; }
+  /* lighter icon squares */
+  .c1 .icon { background: #6AA6FF; } .c2 .icon { background: #EC8178; }
+  .c3 .icon { background: #EDC23C; } .c4 .icon { background: #5C7397; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="eyebrow">
+      <svg class="star" viewBox="0 0 24 24"><path fill="#F7C600" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/></svg>
+      République démocratique du Congo
+    </div>
+    <h1>Le Conseil d'État</h1>
+    <div class="subtitle">expliqué simplement</div>
+  </header>
+  <div class="stripe"><span></span><span></span><span></span></div>
+
+  <main>
+    <section class="definition">
+      <div>
+        <div class="label">Définition globale</div>
+        <p>C'est <strong>l'institution suprême de l'ordre administratif</strong> en République démocratique du Congo.</p>
+      </div>
+      <div class="mission">
+        <div class="cap">Une double mission</div>
+        <div class="pill a">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+          Conseiller
+        </div>
+        <div class="pill b">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6M11 7l6 6M8 10l6-6M14 16l6-6M12 12L4 20"/></svg>
+          Juger
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card c1">
+        <div class="top">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="14.5" r="2.3"/><path d="M1 22.5v-1a4 4 0 0 1 8 0v1"/><circle cx="19" cy="14.5" r="2.3"/><path d="M15 22.5v-1a4 4 0 0 1 8 0v1"/><path d="M2.5 1.5h6A1.5 1.5 0 0 1 10 3v2.5A1.5 1.5 0 0 1 8.5 7H6l-2 2V7h-1.5A1.5 1.5 0 0 1 1 5.5V3a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M15.5 3.5h6A1.5 1.5 0 0 1 23 5v2.5A1.5 1.5 0 0 1 21.5 9H20v2l-2-2h-2.5A1.5 1.5 0 0 1 14 7.5V5a1.5 1.5 0 0 1 1.5-1.5z"/></svg></div>
+          <div class="num">01</div>
+        </div>
+        <h2>Son rôle consultatif</h2>
+        <p>Il donne des avis au Gouvernement sur les projets de loi, les décrets et les ordonnances avant leur adoption.</p>
+      </article>
+
+      <article class="card c2">
+        <div class="top">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M12 3l8 4H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg></div>
+          <div class="num">02</div>
+        </div>
+        <h2>Sa fonction juridictionnelle</h2>
+        <p>En tant que tribunal suprême, il tranche les litiges entre les citoyens et l'administration.</p>
+      </article>
+
+      <article class="card c3">
+        <div class="top">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></svg></div>
+          <div class="num">03</div>
+        </div>
+        <h2>Garant de la légalité</h2>
+        <p>Il vérifie que les actes de l'administration respectent les lois et protège ainsi les droits des citoyens.</p>
+      </article>
+
+      <article class="card c4">
+        <div class="top">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><circle cx="4.5" cy="10" r="2"/><path d="M1.5 19v-1a3.5 3.5 0 0 1 4-3.4"/><circle cx="19.5" cy="10" r="2"/><path d="M22.5 19v-1a3.5 3.5 0 0 0-4-3.4"/></svg></div>
+          <div class="num">04</div>
+        </div>
+        <h2>Une composition indépendante</h2>
+        <p>Composé de magistrats et de hauts fonctionnaires, il agit de manière impartiale et souveraine.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div><span class="dot"></span>Conseiller · Juger · Protéger</div>
+    <div class="url">www.conseildetat.cd</div>
+  </footer>
+</div>
+</body>
+</html>

@@ -593,6 +593,42 @@
           "title": "Kuelewa Haki Zako Katika Mchakato wa Rufaa"
         }
       }
+    },
+    "explainer": {
+      "eyebrow": "Jamhuri ya Kidemokrasia ya Kongo",
+      "title": "Baraza la Serikali",
+      "subtitle": "limeelezwa kwa urahisi",
+      "definitionLabel": "Maana kwa ujumla",
+      "definitionLead": "Ni ",
+      "definitionStrong": "taasisi kuu ya mfumo wa haki za kiutawala",
+      "definitionTail": " katika Jamhuri ya Kidemokrasia ya Kongo.",
+      "missionCaption": "Jukumu mara mbili",
+      "missionAdvise": "Kushauri",
+      "missionJudge": "Kuhukumu",
+      "items": {
+        "1": {
+          "title": "Jukumu lake la ushauri",
+          "body": "Hutoa maoni kwa Serikali kuhusu miswada ya sheria, amri na kanuni kabla ya kupitishwa."
+        },
+        "2": {
+          "title": "Kazi yake ya kimahakama",
+          "body": "Kama mahakama kuu, huamua migogoro kati ya raia na utawala."
+        },
+        "3": {
+          "title": "Mlinzi wa uhalali",
+          "body": "Huhakikisha kwamba vitendo vya utawala vinaheshimu sheria, na hivyo hulinda haki za raia."
+        },
+        "4": {
+          "title": "Muundo huru",
+          "body": "Likiundwa na mahakimu na maafisa wakuu wa serikali, hutenda kwa haki na kwa uhuru kamili."
+        }
+      },
+      "aside": {
+        "title": "Kulielewa Baraza la Serikali",
+        "body": "Kuishauri Serikali, kuamua migogoro na utawala na kulinda haki za raia: fahamu kwa haraka jukumu la mahakama kuu ya kiutawala nchini.",
+        "cta": "Fahamu taasisi hii",
+        "download": "Pakua karatasi ya maelezo (PDF, kwa Kifaransa)"
+      }
     }
   },
   "about": {

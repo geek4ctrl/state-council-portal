@@ -593,6 +593,42 @@
           "title": "Kumvua makokeshi ebe mu tshilumbu tshia dilomba dia dilumbuluisha"
         }
       }
+    },
+    "explainer": {
+      "eyebrow": "Ditunga dia Kongu wa Ditunga",
+      "title": "Tshipangu tshia Ditunga",
+      "subtitle": "tshidi tshiumvuija bimpe",
+      "definitionLabel": "Diumvuija dia tshijima",
+      "definitionLead": "Ntshilumbuluidi ",
+      "definitionStrong": "tshinene tshia ndongoluelu wa malu a mbulamatadi",
+      "definitionTail": " mu Ditunga dia Kongu wa Ditunga.",
+      "missionCaption": "Midimu ibidi",
+      "missionAdvise": "Kubela",
+      "missionJudge": "Kulumbuluisha",
+      "items": {
+        "1": {
+          "title": "Mudimu wa kubela",
+          "body": "Tshidi tshipesha Mbulamatadi mmuenenu watshi pa mêyi a mikenji mipiamipia, ma-décrets ne ma-ordonnances kumpala kua kuakitabujabu."
+        },
+        "2": {
+          "title": "Mudimu wa kulumbuluisha",
+          "body": "Bu mudi kabadi kanene, tshidi tshijikija bilumbu pankatshi pa bena ditunga ne mbulamatadi."
+        },
+        "3": {
+          "title": "Mulami wa mikenji",
+          "body": "Tshidi tshitangila ne: bienzedi bia mbulamatadi bidi bilonda mikenji, nunku tshidi tshilama makokeshi a bena ditunga."
+        },
+        "4": {
+          "title": "Bantu badi batshienza mu budikadidi",
+          "body": "Tshidi ne balumbuluishi ne bakokeshi banene ba mbulamatadi, tshidi tshienza malu ne buakane ne mu budikadidi."
+        }
+      },
+      "aside": {
+        "title": "Kumanya Tshipangu tshia Ditunga",
+        "body": "Kubela Mbulamatadi, kulumbuluisha bilumbu ne mbulamatadi, kulama makokeshi a bena ditunga: manya diakamue mudimu wa kabadi kanene ka malu a mbulamatadi mu ditunga.",
+        "cta": "Manya tshipangu etshi",
+        "download": "Pakula dibeji (PDF, mu tshifalansa)"
+      }
     }
   },
   "about": {

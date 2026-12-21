@@ -593,6 +593,42 @@
           "title": "Understanding Your Rights in the Appeals Process"
         }
       }
+    },
+    "explainer": {
+      "eyebrow": "Democratic Republic of the Congo",
+      "title": "The Council of State",
+      "subtitle": "explained simply",
+      "definitionLabel": "Overview",
+      "definitionLead": "It is ",
+      "definitionStrong": "the highest institution of the administrative justice system",
+      "definitionTail": " in the Democratic Republic of the Congo.",
+      "missionCaption": "A twofold mission",
+      "missionAdvise": "Advise",
+      "missionJudge": "Judge",
+      "items": {
+        "1": {
+          "title": "Its advisory role",
+          "body": "It gives the Government its opinion on bills, decrees and ordinances before they are adopted."
+        },
+        "2": {
+          "title": "Its judicial function",
+          "body": "As the supreme court, it settles disputes between citizens and the administration."
+        },
+        "3": {
+          "title": "Guardian of legality",
+          "body": "It checks that the administration's acts comply with the law, and so protects citizens' rights."
+        },
+        "4": {
+          "title": "An independent membership",
+          "body": "Made up of judges and senior civil servants, it acts impartially and with full independence."
+        }
+      },
+      "aside": {
+        "title": "Understanding the Council of State",
+        "body": "Advising the Government, ruling on disputes with the administration and protecting citizens' rights: see at a glance the role of the country's highest administrative court.",
+        "cta": "Discover the institution",
+        "download": "Download the fact sheet (PDF, in French)"
+      }
     }
   },
   "about": {

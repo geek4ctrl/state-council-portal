@@ -593,6 +593,42 @@
           "title": "Compreendendo seus direitos no processo de apelação"
         }
       }
+    },
+    "explainer": {
+      "eyebrow": "República Democrática do Congo",
+      "title": "O Conselho de Estado",
+      "subtitle": "explicado de forma simples",
+      "definitionLabel": "Definição geral",
+      "definitionLead": "É ",
+      "definitionStrong": "a instituição suprema da ordem administrativa",
+      "definitionTail": " na República Democrática do Congo.",
+      "missionCaption": "Uma dupla missão",
+      "missionAdvise": "Aconselhar",
+      "missionJudge": "Julgar",
+      "items": {
+        "1": {
+          "title": "O seu papel consultivo",
+          "body": "Emite pareceres ao Governo sobre os projetos de lei, os decretos e as portarias antes da sua adoção."
+        },
+        "2": {
+          "title": "A sua função jurisdicional",
+          "body": "Como tribunal supremo, resolve os litígios entre os cidadãos e a administração."
+        },
+        "3": {
+          "title": "Garante da legalidade",
+          "body": "Verifica se os atos da administração respeitam as leis e protege assim os direitos dos cidadãos."
+        },
+        "4": {
+          "title": "Uma composição independente",
+          "body": "Composto por magistrados e altos funcionários, atua de forma imparcial e soberana."
+        }
+      },
+      "aside": {
+        "title": "Compreender o Conselho de Estado",
+        "body": "Aconselhar o Governo, julgar os litígios com a administração e proteger os direitos dos cidadãos: descubra num relance o papel do mais alto tribunal administrativo do país.",
+        "cta": "Conhecer a instituição",
+        "download": "Descarregar a ficha (PDF, em francês)"
+      }
     }
   },
   "about": {
