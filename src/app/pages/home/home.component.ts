@@ -1520,7 +1520,7 @@ type HighchartsStatic = typeof import('highcharts');
         flex-direction: column;
         height: 100%;
         background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5));
-        border-radius: 18px;
+        border-radius: var(--radius-md);
         padding: 20px 20px 14px;
         backdrop-filter: blur(14px) saturate(130%);
         box-shadow:
@@ -1653,7 +1653,7 @@ type HighchartsStatic = typeof import('highcharts');
       }
       .ql-card {
         flex: 1;
-        border-radius: 14px;
+        border-radius: var(--radius-md);
         overflow: hidden;
         cursor: pointer;
         perspective: 600px;
@@ -1683,7 +1683,7 @@ type HighchartsStatic = typeof import('highcharts');
         padding: 12px;
         background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.2));
         backdrop-filter: blur(12px);
-        border-radius: 14px;
+        border-radius: var(--radius-md);
       }
       .flip-back {
         transform: rotateY(180deg);
@@ -1730,7 +1730,7 @@ type HighchartsStatic = typeof import('highcharts');
       .ql-img {
         width: 64px;
         flex-shrink: 0;
-        border-radius: 10px;
+        border-radius: var(--radius-sm);
         overflow: hidden;
         position: relative;
       }
@@ -1797,7 +1797,7 @@ type HighchartsStatic = typeof import('highcharts');
       /* "Le Conseil d'État expliqué simplement" card */
       .ce-card {
         max-width: 440px;
-        border-radius: 18px;
+        border-radius: var(--radius-md);
         overflow: hidden;
         background: #f6f4ef;
         color: #0e1b2e;
@@ -1859,7 +1859,7 @@ type HighchartsStatic = typeof import('highcharts');
         align-items: center;
         background: #fff;
         border: 1px solid #e6e1d6;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         padding: 13px 14px;
       }
       .ce-label {
@@ -1897,10 +1897,10 @@ type HighchartsStatic = typeof import('highcharts');
         gap: 12px;
         align-items: center;
         border: 1px solid;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         padding: 11px 14px 11px 11px;
       }
-      .ce-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; }
+      .ce-icon { width: 36px; height: 36px; border-radius: var(--radius-sm); display: grid; place-items: center; }
       .ce-icon svg {
         width: 20px; height: 20px; fill: none; stroke: #fff;
         stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
@@ -2094,7 +2094,7 @@ type HighchartsStatic = typeof import('highcharts');
         height: 100%;
         background: #fff;
         padding: 24px 28px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         gap: 12px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         transition:
@@ -2109,7 +2109,7 @@ type HighchartsStatic = typeof import('highcharts');
         content: '';
         position: absolute;
         inset: -2px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         padding: 2px;
         background: linear-gradient(
           135deg,
@@ -2174,7 +2174,7 @@ type HighchartsStatic = typeof import('highcharts');
         flex-shrink: 0;
         width: 56px;
         height: 56px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         background: linear-gradient(135deg, rgba(0, 127, 255, 0.2), rgba(0, 127, 255, 0.04));
         color: var(--accent-text);
         display: flex;
@@ -2273,7 +2273,7 @@ type HighchartsStatic = typeof import('highcharts');
         height: 100%;
         padding: 32px 28px;
         background: #fff;
-        border-radius: 14px;
+        border-radius: var(--radius-md);
         border-top: 3px solid var(--accent);
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         text-decoration: none;
@@ -2292,7 +2292,7 @@ type HighchartsStatic = typeof import('highcharts');
         transform: scaleY(0);
         transform-origin: top;
         transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
-        border-radius: 0 0 0 14px;
+        border-radius: 0 0 0 var(--radius-md);
       }
       .exp-card:hover .exp-card-accent-bar {
         transform: scaleY(1);
@@ -2304,7 +2304,7 @@ type HighchartsStatic = typeof import('highcharts');
         right: -4px;
         top: 4px;
         background: linear-gradient(135deg, var(--accent), transparent);
-        border-radius: 14px;
+        border-radius: var(--radius-md);
         z-index: -1;
         opacity: 0;
         transition:
@@ -2324,7 +2324,7 @@ type HighchartsStatic = typeof import('highcharts');
       .exp-icon {
         width: 52px;
         height: 52px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         background: linear-gradient(135deg, rgba(0, 127, 255, 0.2), rgba(0, 127, 255, 0.04));
         color: var(--accent-text);
         display: flex;
@@ -2453,7 +2453,7 @@ type HighchartsStatic = typeof import('highcharts');
         width: 52px;
         height: 52px;
         flex-shrink: 0;
-        border-radius: 14px;
+        border-radius: var(--radius-md);
         background: linear-gradient(135deg, rgba(0, 127, 255, 0.18), rgba(0, 127, 255, 0.05));
         display: flex;
         align-items: center;
@@ -2544,7 +2544,7 @@ type HighchartsStatic = typeof import('highcharts');
       .pres-img-stage {
         position: relative;
         height: 520px;
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         overflow: hidden;
         animation: presImgIn 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both;
         transform-style: preserve-3d;
@@ -2663,7 +2663,7 @@ type HighchartsStatic = typeof import('highcharts');
         margin-top: 18px;
         text-transform: capitalize;
         text-decoration: none;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         align-self: flex-start;
         position: relative;
         overflow: hidden;
@@ -2814,7 +2814,7 @@ type HighchartsStatic = typeof import('highcharts');
       }
       .nl-card {
         background: #ffffff;
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -2839,7 +2839,7 @@ type HighchartsStatic = typeof import('highcharts');
         width: 100%;
         height: 220px;
         overflow: hidden;
-        border-radius: 20px 20px 0 0;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
       }
       .nl-img-wrap img {
         width: 100%;
@@ -2872,7 +2872,7 @@ type HighchartsStatic = typeof import('highcharts');
         letter-spacing: 0.5px;
         text-transform: uppercase;
         padding: 8px 16px;
-        border-radius: 8px;
+        border-radius: var(--radius-sm);
         z-index: 2;
         backdrop-filter: blur(6px);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -2979,7 +2979,7 @@ type HighchartsStatic = typeof import('highcharts');
         background: transparent;
         color: var(--accent-text);
         border: 1.5px solid #1f9bd9;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         font-size: 0.92rem;
         font-weight: 700;
         cursor: pointer;
@@ -3493,7 +3493,7 @@ type HighchartsStatic = typeof import('highcharts');
       }
 
       .key-fact-card {
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         padding: 18px 18px 12px;
         border: 1px solid rgba(26, 41, 66, 0.08);
         box-shadow:
@@ -3614,7 +3614,7 @@ type HighchartsStatic = typeof import('highcharts');
         flex: 0 0 var(--quick-link-width);
         position: relative;
         padding: 12px 14px;
-        border-radius: 18px;
+        border-radius: var(--radius-md);
         border: 1px solid rgba(26, 41, 66, 0.05);
         background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72));
         text-decoration: none;
@@ -3633,7 +3633,7 @@ type HighchartsStatic = typeof import('highcharts');
         content: '';
         position: absolute;
         inset: 0.5px;
-        border-radius: 17px;
+        border-radius: var(--radius-md);
         border: 1px solid rgba(255, 255, 255, 0.7);
         pointer-events: none;
       }
@@ -3650,7 +3650,7 @@ type HighchartsStatic = typeof import('highcharts');
         width: 80px;
         height: 80px;
         flex-shrink: 0;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         overflow: hidden;
         background: linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.75));
         border: 1px solid rgba(255, 255, 255, 0.6);
@@ -3843,7 +3843,7 @@ type HighchartsStatic = typeof import('highcharts');
         gap: 18px;
         align-items: flex-start;
         border: 1px solid rgba(15, 15, 15, 0.08);
-        border-radius: 14px;
+        border-radius: var(--radius-md);
         border-top: 3px solid var(--accent);
         min-height: 210px;
         box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
@@ -4047,7 +4047,7 @@ type HighchartsStatic = typeof import('highcharts');
         text-align: center;
         padding: 35px 20px;
         border: 1px solid rgba(31, 155, 217, 0.2);
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         background: #ffffff;
         box-shadow: 0 2px 8px rgba(31, 155, 217, 0.06);
         transition: box-shadow 0.25s ease, border-color 0.25s ease;
@@ -4104,7 +4104,7 @@ type HighchartsStatic = typeof import('highcharts');
       }
 
       .president-image-wrapper {
-        border-radius: 18px;
+        border-radius: var(--radius-md);
         overflow: hidden;
         box-shadow: 0 20px 40px rgba(20, 28, 40, 0.2);
         border: 1px solid rgba(255, 255, 255, 0.7);
@@ -4215,7 +4215,7 @@ type HighchartsStatic = typeof import('highcharts');
         margin-top: 18px;
         text-transform: capitalize;
         transition: all 0.3s ease;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         align-self: flex-start;
         opacity: 0;
         transform: translateY(10px);
@@ -4360,7 +4360,7 @@ type HighchartsStatic = typeof import('highcharts');
       .news-card {
         position: relative;
         background-color: #ffffff;
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         overflow: hidden;
         transition:
           transform 0.3s ease,
@@ -4396,7 +4396,7 @@ type HighchartsStatic = typeof import('highcharts');
         width: 100%;
         height: 220px;
         overflow: hidden;
-        border-radius: 20px 20px 0 0;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
         background: #f5f5f5;
       }
 
@@ -4405,7 +4405,7 @@ type HighchartsStatic = typeof import('highcharts');
         height: 100%;
         object-fit: cover;
         display: block;
-        border-radius: 20px 20px 0 0;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
         transition: transform 0.4s ease;
       }
 
@@ -4433,7 +4433,7 @@ type HighchartsStatic = typeof import('highcharts');
         font-weight: 700;
         font-size: 0.625rem;
         padding: 8px 16px;
-        border-radius: 8px;
+        border-radius: var(--radius-sm);
         text-transform: uppercase;
         letter-spacing: 0.5px;
         z-index: 2;
@@ -5548,7 +5548,7 @@ type HighchartsStatic = typeof import('highcharts');
         margin: 55px 0 44px;
       }
       .nl-skel-card {
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         background: #ffffff;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
         overflow: hidden;
@@ -5561,7 +5561,7 @@ type HighchartsStatic = typeof import('highcharts');
         animation: nlShimmer 1.4s ease-in-out infinite;
       }
       .nl-skel-img { height: 190px; }
-      .nl-skel-line { height: 14px; border-radius: 7px; margin: 20px 20px 0; }
+      .nl-skel-line { height: 14px; border-radius: var(--radius-sm); margin: 20px 20px 0; }
       .nl-skel-line.short { width: 45%; margin-top: 12px; }
       @keyframes nlShimmer {
         from { background-position: 200% 0; }
@@ -5579,7 +5579,7 @@ type HighchartsStatic = typeof import('highcharts');
         margin: 48px auto 36px;
         padding: 36px 28px;
         border: 1px dashed #c9d6e3;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         background: #f7f9fb;
         text-align: center;
       }
@@ -5612,6 +5612,34 @@ type HighchartsStatic = typeof import('highcharts');
       }
       :host-context([data-theme="dark"]) .nl-message { background: #1f2d3d; border-color: #36506b; }
       :host-context([data-theme="dark"]) .nl-message p { color: #c3cfdb; }
+      /* ── Shared button look (variables live in styles.css) ── */
+      .ce-aside .nl-btn.ce-cta {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: var(--btn-height); padding: 0 28px; border-radius: var(--btn-radius);
+        font-size: var(--btn-font-size); font-weight: var(--btn-font-weight);
+        letter-spacing: normal; text-transform: none; text-decoration: none; line-height: 1.2;
+        background: var(--btn-primary-bg); background-image: none; color: var(--btn-primary-text);
+        border: 1.5px solid var(--btn-primary-bg); box-shadow: none;
+      }
+      .ce-aside .nl-btn.ce-cta:hover {
+        background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover);
+        color: var(--btn-primary-text); box-shadow: 0 8px 20px rgba(15, 90, 133, 0.25);
+      }
+      :host-context([data-theme="dark"]) .ce-aside .nl-btn.ce-cta { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
+      :host-context([data-theme="dark"]) .ce-aside .nl-btn.ce-cta:hover { background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover); color: var(--btn-primary-text); }
+      .nl-btn:not(.ce-cta), .pres-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: var(--btn-height); padding: 0 28px; border-radius: var(--btn-radius);
+        font-size: var(--btn-font-size); font-weight: var(--btn-font-weight);
+        letter-spacing: normal; text-transform: none; text-decoration: none; line-height: 1.2;
+        background: transparent; color: var(--btn-outline); border: 1.5px solid var(--btn-outline);
+      }
+      .nl-btn:not(.ce-cta):hover, .pres-btn:hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); border-color: var(--btn-outline); }
+      :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta), :host-context([data-theme="dark"]) .pres-btn { background: transparent; color: var(--btn-outline); border-color: var(--btn-outline); }
+      :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta):hover, :host-context([data-theme="dark"]) .pres-btn:hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); }
+      .exp-cta, .practice-cta, .quick-link-action, .president-learn-btn, .newsletter-learn-btn { text-transform: none; letter-spacing: normal; }
+      .nl-btn::before, .pres-btn::before { display: none; }
+
 
     `,
   ],

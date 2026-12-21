@@ -169,7 +169,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       background: #1F9BD9;
       color: white;
       text-decoration: none;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       font-weight: 700;
       font-size: 0.9rem;
       transition: all 0.3s ease;

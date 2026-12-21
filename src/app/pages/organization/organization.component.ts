@@ -706,7 +706,7 @@ type HighchartsStatic = typeof import('highcharts');
         flex-direction: column;
         background: #ffffff;
         border: 1px solid rgba(26, 41, 66, 0.1);
-        border-radius: 18px;
+        border-radius: var(--radius-md);
         box-shadow: 0 8px 20px rgba(26, 41, 66, 0.1);
         color: #1a1a1a;
         text-decoration: none;
@@ -808,7 +808,7 @@ type HighchartsStatic = typeof import('highcharts');
         align-items: end;
         background: white;
         padding: 30px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
       }
 
@@ -885,7 +885,7 @@ type HighchartsStatic = typeof import('highcharts');
         background: #ffffff;
         border: 1px solid rgba(26, 41, 66, 0.12);
         padding: 14px 26px;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         font-weight: 600;
         color: #1a1a1a;
         letter-spacing: 1.3px;
@@ -960,7 +960,7 @@ type HighchartsStatic = typeof import('highcharts');
       .leadership-photo-card {
         background: #ffffff;
         border: 1px solid rgba(26, 41, 66, 0.12);
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         box-shadow: 0 10px 28px rgba(26, 41, 66, 0.12);
         padding: 12px;
       }
@@ -971,7 +971,7 @@ type HighchartsStatic = typeof import('highcharts');
       }
 
       .leadership-photo-frame {
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         overflow: hidden;
         background: transparent;
         aspect-ratio: 4 / 5;
@@ -1005,7 +1005,7 @@ type HighchartsStatic = typeof import('highcharts');
         padding: 14px 16px;
         font-size: 0.95rem;
         outline: none;
-        border-radius: 8px;
+        border-radius: var(--radius-sm);
         transition: all 0.3s ease;
       }
 
@@ -1063,13 +1063,13 @@ type HighchartsStatic = typeof import('highcharts');
         color: rgba(255, 255, 255, 0.85);
         font-size: 1rem;
         border-left: 4px solid #1f9bd9;
-        border-radius: 8px;
+        border-radius: var(--radius-sm);
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
       }
 
       .member-card {
         background: #ffffff;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         overflow: hidden;
         transition: all 0.4s ease;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
@@ -1136,7 +1136,7 @@ type HighchartsStatic = typeof import('highcharts');
       .first-president-slot {
         background: #ffffff;
         border: 1px solid rgba(26, 41, 66, 0.12);
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         box-shadow: 0 10px 28px rgba(26, 41, 66, 0.12);
         padding: 8px;
       }
@@ -1153,7 +1153,7 @@ type HighchartsStatic = typeof import('highcharts');
         justify-content: center;
         height: auto;
         border: none;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         background: transparent;
         aspect-ratio: 5 / 6;
       }
@@ -1199,7 +1199,7 @@ type HighchartsStatic = typeof import('highcharts');
       .advisors-section .member-card {
         background: #ffffff;
         border: 1px solid rgba(26, 41, 66, 0.12);
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         box-shadow: 0 10px 28px rgba(26, 41, 66, 0.12);
         padding: 8px;
       }
@@ -1218,24 +1218,24 @@ type HighchartsStatic = typeof import('highcharts');
         justify-content: center;
         height: auto;
         border: none;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         background: transparent;
         aspect-ratio: 4 / 5;
       }
 
       .presidents-section .member-image.img-zoom,
       .advisors-section .member-image.img-zoom {
-        border-radius: 12px;
+        border-radius: var(--radius-md);
       }
 
       .presidents-section .member-image img,
       .advisors-section .member-image img {
-        border-radius: 12px;
+        border-radius: var(--radius-md);
       }
 
       .presidents-section .member-image .img-sheen,
       .advisors-section .member-image .img-sheen {
-        border-radius: 12px;
+        border-radius: var(--radius-md);
       }
 
       .presidents-section .member-image::after,
@@ -1356,7 +1356,7 @@ type HighchartsStatic = typeof import('highcharts');
         padding: 14px 50px;
         font-size: 0.9rem;
         font-weight: 700;
-        border-radius: 8px;
+        border-radius: var(--radius-sm);
         letter-spacing: 2px;
         cursor: pointer;
         transition: all 0.3s ease;
@@ -1410,7 +1410,7 @@ type HighchartsStatic = typeof import('highcharts');
         background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(252, 250, 246, 0.9));
         padding: 28px 26px 26px;
         text-align: left;
-        border-radius: 18px;
+        border-radius: var(--radius-md);
         border: 1px solid rgba(26, 41, 66, 0.08);
         box-shadow: 0 18px 40px rgba(20, 28, 40, 0.12);
         transition:
@@ -1529,7 +1529,7 @@ type HighchartsStatic = typeof import('highcharts');
         padding: 26px 28px;
         min-width: 0;
         background: linear-gradient(135deg, #ffffff 0%, #e8f1f7 100%);
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         border: 1px solid rgba(26, 41, 66, 0.08);
         box-shadow: 0 16px 32px rgba(20, 28, 40, 0.1);
         cursor: pointer;
@@ -1557,7 +1557,7 @@ type HighchartsStatic = typeof import('highcharts');
         height: 42px;
         background: radial-gradient(circle at 30% 30%, #1f9bd9, #1f9bd9);
         color: white;
-        border-radius: 14px;
+        border-radius: var(--radius-md);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1610,7 +1610,7 @@ type HighchartsStatic = typeof import('highcharts');
         padding: 28px 30px;
         min-width: 0;
         background: linear-gradient(140deg, #ffffff 0%, #f8f4ee 100%);
-        border-radius: 22px;
+        border-radius: var(--radius-lg);
         border: 1px solid rgba(26, 41, 66, 0.08);
         box-shadow: 0 18px 36px rgba(20, 28, 40, 0.12);
       }
@@ -1621,7 +1621,7 @@ type HighchartsStatic = typeof import('highcharts');
         height: 42px;
         background: radial-gradient(circle at 30% 30%, #1f9bd9, #1f9bd9);
         color: white;
-        border-radius: 14px;
+        border-radius: var(--radius-md);
         display: flex;
         align-items: center;
         justify-content: center;

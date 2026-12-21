@@ -144,8 +144,8 @@ function cloudSrc(url: string): string {
       color: #ffffff;
       padding: 90px 0 70px;
       background:
-        linear-gradient(90deg, rgba(16, 27, 43, 0.88) 0%, rgba(16, 27, 43, 0.64) 55%, rgba(16, 27, 43, 0.42) 100%),
-        url('https://images.unsplash.com/photo-1444628838545-ac100e7d4ecf?auto=format&fit=crop&w=1920&h=400&q=60') center/cover no-repeat;
+        var(--banner-overlay),
+        url('https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_1920,q_auto,f_auto/v1772545211/BATIMENTS.jpg_gbz5ea.jpg') center/cover no-repeat;
       overflow: hidden;
     }
     .hero-banner::after {
@@ -242,7 +242,7 @@ function cloudSrc(url: string): string {
       gap: 1.5rem;
       padding: 1.5rem;
       background: #fff;
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       box-shadow: 0 4px 20px rgba(16, 27, 43, 0.06);
       border: 1px solid rgba(226, 232, 240, 0.6);
       transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.35s cubic-bezier(0.23, 1, 0.32, 1);
@@ -326,7 +326,7 @@ function cloudSrc(url: string): string {
       text-align: center;
       padding: 40px 20px;
       background: #ffffff;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       border: 1px dashed #d1d5db;
       margin-bottom: 32px;
     }
@@ -337,6 +337,14 @@ function cloudSrc(url: string): string {
     }
     :host-context([data-theme="dark"]) .empty-state { background: #243447; border-color: rgba(240,246,252,0.15); }
     :host-context([data-theme="dark"]) .empty-state p { color: #9fb0c3; }
+      /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
+      @media (min-width: 992px) {
+        .hero-banner { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
+        .hero-banner .hero-title { font-size: var(--banner-title-size); text-align: left; }
+        .hero-banner * { text-align: left; }
+        .hero-banner > .container { width: 100%; }
+      }
+
   `]
 })
 export class JudgesComponent {

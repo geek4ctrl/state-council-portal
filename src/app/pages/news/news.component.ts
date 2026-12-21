@@ -267,7 +267,7 @@ export interface VideoItem {
 
       .hero-section {
         background:
-          linear-gradient(135deg, rgba(26, 41, 66, 0.92), rgba(44, 62, 80, 0.88)),
+          var(--banner-overlay),
           url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1920&h=600&fit=crop&auto=format&q=60')
             center/cover;
         background-color: #2c3e50;
@@ -394,7 +394,7 @@ export interface VideoItem {
         border: 1px solid rgba(26, 41, 66, 0.08);
         box-shadow: 0 12px 26px rgba(26, 41, 66, 0.12);
         padding: 22px 22px 16px;
-        border-radius: 6px !important;
+        border-radius: var(--radius-sm) !important;
       }
 
       .insight-card-header {
@@ -484,7 +484,7 @@ export interface VideoItem {
         background: #ffffff;
         border: 1px solid rgba(26, 41, 66, 0.08);
         box-shadow: 0 12px 26px rgba(26, 41, 66, 0.12);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         overflow: hidden;
         transition: transform 0.25s ease, box-shadow 0.25s ease;
       }
@@ -556,7 +556,7 @@ export interface VideoItem {
         text-align: center;
         padding: 48px 24px;
         border: 1px solid rgba(26, 41, 66, 0.12);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         background: #ffffff;
         box-shadow: 0 12px 26px rgba(26, 41, 66, 0.12);
       }
@@ -578,7 +578,7 @@ export interface VideoItem {
 
       .news-card {
         background: white;
-        border-radius: 6px !important;
+        border-radius: var(--radius-sm) !important;
         overflow: hidden;
         transition:
           transform 0.3s ease,
@@ -702,7 +702,7 @@ export interface VideoItem {
       .pagination-number {
         background: transparent;
         border: 1px solid #1f9bd9 !important;
-        border-radius: 6px !important;
+        border-radius: var(--radius-sm) !important;
         color: var(--accent-text);
         padding: 10px 15px;
         cursor: pointer;
@@ -1360,6 +1360,16 @@ export interface VideoItem {
       :host-context([data-theme="dark"]) .video-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
       :host-context([data-theme="dark"]) .video-title { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .video-embed { background: #1a2332; }
+      /* ── Shared button look (variables live in styles.css) ── */
+      .pagination-btn.next-btn, .pagination-btn.prev-btn { text-transform: none; letter-spacing: normal; }
+      .pagination-btn, .pagination-number { border-radius: var(--btn-radius); }
+      /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
+      @media (min-width: 992px) {
+        .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
+        .hero-section h1 { font-size: var(--banner-title-size); text-align: left; }
+      }
+
+
     `,
   ],
 })

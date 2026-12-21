@@ -91,7 +91,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
     .content-card {
       border: 1px solid rgba(26, 41, 66, 0.08);
-      border-radius: 16px;
+      border-radius: var(--radius-md);
       background: linear-gradient(135deg, rgba(248, 250, 252, 0.98), rgba(241, 245, 249, 0.96));
       box-shadow: 0 16px 40px rgba(26, 41, 66, 0.12);
       padding: 28px;

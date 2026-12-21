@@ -131,7 +131,7 @@ import { SeoService } from '../../services/seo.service';
         padding: 90px 0 70px;
         color: #ffffff;
         background:
-          linear-gradient(90deg, rgba(16, 27, 43, 0.92) 0%, rgba(16, 27, 43, 0.7) 55%, rgba(16, 27, 43, 0.5) 100%),
+          var(--banner-overlay),
           url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&h=480&fit=crop&auto=format&q=60')
             center/cover;
       }
@@ -187,7 +187,7 @@ import { SeoService } from '../../services/seo.service';
 
       .detail-card {
         background: #ffffff;
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         box-shadow: 0 20px 40px rgba(26, 41, 66, 0.12);
         overflow: hidden;
       }
@@ -254,7 +254,7 @@ import { SeoService } from '../../services/seo.service';
 
       .related-card {
         background: #ffffff;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         overflow: hidden;
         box-shadow: 0 8px 24px rgba(26, 41, 66, 0.08);
         text-decoration: none;
@@ -404,7 +404,7 @@ import { SeoService } from '../../services/seo.service';
         font-size: 0.75rem;
         font-weight: 600;
         padding: 4px 10px;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         white-space: nowrap;
         pointer-events: none;
         animation: tooltipIn 0.2s ease;

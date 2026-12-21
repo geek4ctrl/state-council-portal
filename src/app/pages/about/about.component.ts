@@ -200,7 +200,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       align-items: flex-start;
       padding: 20px;
       background: #f8f9fa;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       transition: all 0.3s ease;
       cursor: pointer;
     }
@@ -237,7 +237,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     .detailed-text {
       background: #f8f9fa;
       padding: 30px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       border-left: 4px solid #c8956b;
     }
 

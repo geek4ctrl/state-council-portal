@@ -540,8 +540,8 @@ type OrganisationTile = {
         color: #ffffff;
         padding: 90px 0 70px;
         background:
-          linear-gradient(90deg, rgba(16, 27, 43, 0.88) 0%, rgba(16, 27, 43, 0.64) 55%, rgba(16, 27, 43, 0.42) 100%),
-          url('https://images.unsplash.com/photo-1444628838545-ac100e7d4ecf?auto=format&fit=crop&w=1920&h=400&q=60') center/cover no-repeat;
+          var(--banner-overlay),
+          url('https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_1920,q_auto,f_auto/v1772545211/BATIMENTS.jpg_gbz5ea.jpg') center/cover no-repeat;
         overflow: hidden;
       }
 
@@ -655,7 +655,7 @@ type OrganisationTile = {
       .section-card {
         background: #ffffff;
         padding: 40px 45px;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         box-shadow: 0 14px 30px rgba(26, 41, 66, 0.12);
       }
 
@@ -721,7 +721,7 @@ type OrganisationTile = {
       }
 
       .section-photo-frame img {
-        border-radius: 8px;
+        border-radius: var(--radius-sm);
         border: 2px solid #e5e7eb;
         object-fit: cover;
       }
@@ -808,7 +808,7 @@ type OrganisationTile = {
 
       .org-hero-card {
         background: #ffffff;
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         padding: 32px 34px;
         box-shadow: 0 16px 34px rgba(26, 41, 66, 0.12);
       }
@@ -828,7 +828,7 @@ type OrganisationTile = {
 
       .chart-card {
         background: #ffffff;
-        border-radius: 18px;
+        border-radius: var(--radius-md);
         padding: 26px 30px;
         box-shadow: 0 14px 30px rgba(26, 41, 66, 0.12);
         margin-top: -70px;
@@ -847,7 +847,7 @@ type OrganisationTile = {
       .chart-media {
         margin: 30px 0 24px;
         background: linear-gradient(135deg, rgba(31, 155, 217, 0.12), rgba(26, 41, 66, 0.08));
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         min-height: 240px;
         display: flex;
         align-items: center;
@@ -887,7 +887,7 @@ type OrganisationTile = {
       .chart-structure {
         margin: 0 0 32px;
         background: #ffffff;
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         padding: 28px 20px;
         box-shadow: 0 10px 26px rgba(26, 41, 66, 0.1);
       }
@@ -910,7 +910,7 @@ type OrganisationTile = {
         background: #ffffff;
         border: 1px solid rgba(26, 41, 66, 0.12);
         padding: 14px 26px;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         font-weight: 600;
         color: #1a1a1a;
         letter-spacing: 1.3px;
@@ -960,7 +960,7 @@ type OrganisationTile = {
       .leadership-photo-card {
         background: #ffffff;
         border: 1px solid rgba(26, 41, 66, 0.12);
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         box-shadow: 0 10px 28px rgba(26, 41, 66, 0.12);
         padding: 12px;
       }
@@ -971,7 +971,7 @@ type OrganisationTile = {
       }
 
       .leadership-photo-frame {
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         overflow: hidden;
         background: transparent;
         aspect-ratio: 4 / 5;
@@ -1029,14 +1029,14 @@ type OrganisationTile = {
         gap: 40px;
         align-items: flex-start;
         background: #f8f9fb;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         padding: 32px;
       }
 
       .fp-intro-photo {
         flex-shrink: 0;
         width: 220px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         overflow: hidden;
       }
 
@@ -1100,7 +1100,7 @@ type OrganisationTile = {
       .fp-bio-photo {
         flex-shrink: 0;
         width: 200px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         overflow: hidden;
       }
 
@@ -1171,7 +1171,7 @@ type OrganisationTile = {
       .fp-honorary-item {
         display: block;
         background: #f8f9fb;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         padding: 0;
         overflow: hidden;
         border: 1px solid transparent;
@@ -1236,7 +1236,7 @@ type OrganisationTile = {
       .fp-honorary-link-card:focus-visible {
         outline: 3px solid #1F9BD9;
         outline-offset: -3px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
       }
 
       .fp-honorary-years {
@@ -1301,7 +1301,7 @@ type OrganisationTile = {
       }
 
       .org-hero-media {
-        border-radius: 18px;
+        border-radius: var(--radius-md);
         min-height: 220px;
         display: flex;
         align-items: center;
@@ -1349,7 +1349,7 @@ type OrganisationTile = {
         width: 100%;
         max-width: 1120px;
         background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         padding: 40px 44px 40px;
         border: 1px solid rgba(31, 155, 217, 0.12);
         box-shadow:
@@ -1552,14 +1552,14 @@ type OrganisationTile = {
         grid-template-columns: minmax(220px, 1fr) 1.4fr;
         gap: 24px;
         background: #ffffff;
-        border-radius: 18px;
+        border-radius: var(--radius-md);
         padding: 24px;
         box-shadow: 0 14px 30px rgba(26, 41, 66, 0.12);
       }
 
       .greffe-card-image {
         background: linear-gradient(135deg, rgba(31, 155, 217, 0.12), rgba(26, 41, 66, 0.08));
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         min-height: 160px;
         display: flex;
         align-items: center;
@@ -1637,7 +1637,7 @@ type OrganisationTile = {
         background: #3bb4e5;
         color: #fff;
         padding: 14px 32px;
-        border-radius: 10px;
+        border-radius: var(--radius-sm);
         font-size: 1.05rem;
         font-weight: 600;
         text-decoration: none;
@@ -1664,7 +1664,7 @@ type OrganisationTile = {
 
       .greffe-placeholder {
         background: #ffffff;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         padding: 24px;
         color: #4b5563;
         box-shadow: 0 10px 24px rgba(26, 41, 66, 0.1);
@@ -1696,7 +1696,7 @@ type OrganisationTile = {
         align-items: center;
         background: #ffffff;
         padding: 18px 20px;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         box-shadow: 0 10px 24px rgba(26, 41, 66, 0.1);
         margin-bottom: 16px;
       }
@@ -1704,7 +1704,7 @@ type OrganisationTile = {
       .greffe-photo {
         width: 120px;
         height: 140px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         overflow: hidden;
         background: #f1f5f9;
         display: flex;
@@ -1740,7 +1740,7 @@ type OrganisationTile = {
       .org-tile {
         display: block;
         background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-        border-radius: 18px;
+        border-radius: var(--radius-md);
         border: 1px solid rgba(26, 41, 66, 0.12);
         box-shadow: 0 12px 30px rgba(26, 41, 66, 0.14);
         overflow: hidden;
@@ -1941,7 +1941,7 @@ type OrganisationTile = {
           margin-top: 0;
           max-width: 100%;
           padding: 24px 20px;
-          border-radius: 18px;
+          border-radius: var(--radius-md);
           backdrop-filter: none;
           -webkit-backdrop-filter: none;
         }
@@ -2091,6 +2091,14 @@ type OrganisationTile = {
       :host-context([data-theme="dark"]) .org-hero-card { background: #243447; box-shadow: 0 16px 34px rgba(0,0,0,0.35); }
       :host-context([data-theme="dark"]) .org-hero-title { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .org-hero-body p { color: #9fb0c3; }
+      /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
+      @media (min-width: 992px) {
+        .presentation-hero:not(.org-hero) { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
+        .presentation-hero .hero-title { font-size: var(--banner-title-size); text-align: left; }
+        .presentation-hero:not(.org-hero) * { text-align: left; }
+        .presentation-hero:not(.org-hero) > .container { width: 100%; }
+      }
+
     `,
   ],
 })

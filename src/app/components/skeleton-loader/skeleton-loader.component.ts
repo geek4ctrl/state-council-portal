@@ -91,13 +91,13 @@ import { CommonModule } from '@angular/common';
       );
       background-size: 2000px 100%;
       animation: shimmer 2s infinite linear;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
     }
 
     /* Card Skeleton */
     .skeleton-card {
       background: white;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
@@ -130,7 +130,7 @@ import { CommonModule } from '@angular/common';
     /* News Card Skeleton */
     .skeleton-news-card {
       background: white;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       display: flex;
@@ -192,7 +192,7 @@ import { CommonModule } from '@angular/common';
     .skeleton-news-btn {
       height: 32px;
       width: 110px;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
       margin-top: auto;
       margin-bottom: 0;
     }
@@ -251,7 +251,7 @@ import { CommonModule } from '@angular/common';
     /* Article Skeleton */
     .skeleton-article {
       background: #ffffff;
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       box-shadow: 0 20px 40px rgba(26, 41, 66, 0.12);
       overflow: hidden;
     }
@@ -269,28 +269,28 @@ import { CommonModule } from '@angular/common';
       height: 32px;
       width: 85%;
       margin-bottom: 14px;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
     }
 
     .skeleton-article-meta {
       height: 16px;
       width: 50%;
       margin-bottom: 22px;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
     }
 
     .skeleton-article-excerpt {
       height: 22px;
       width: 100%;
       margin-bottom: 20px;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
     }
 
     .skeleton-article-text {
       height: 16px;
       width: 100%;
       margin-bottom: 12px;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
     }
 
     .skeleton-article-text.short {

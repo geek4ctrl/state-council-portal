@@ -83,8 +83,8 @@ import { FooterComponent } from '../../components/footer/footer.component';
         color: #ffffff;
         padding: 90px 0 70px;
         background:
-          linear-gradient(90deg, rgba(16, 27, 43, 0.88) 0%, rgba(16, 27, 43, 0.64) 55%, rgba(16, 27, 43, 0.42) 100%),
-          url('https://images.unsplash.com/photo-1444628838545-ac100e7d4ecf?auto=format&fit=crop&w=1920&h=400&q=60') center/cover no-repeat;
+          var(--banner-overlay),
+          url('https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_1920,q_auto,f_auto/v1772545211/BATIMENTS.jpg_gbz5ea.jpg') center/cover no-repeat;
         overflow: hidden;
       }
 
@@ -169,7 +169,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         grid-template-columns: 360px 1fr;
         gap: 40px;
         background: #ffffff;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         border: 1px solid #e8ecf1;
         box-shadow: 0 6px 24px rgba(17, 24, 39, 0.08);
         padding: 32px;
@@ -177,7 +177,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
       .member-photo {
         overflow: hidden;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         background: #f1f5f9;
       }
 
@@ -249,7 +249,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         background: #ffffff;
         border: 1px solid #e8ecf1;
         border-left: 4px solid #2a9fd4;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         padding: 30px;
         color: #1a2942;
       }
@@ -301,6 +301,14 @@ import { FooterComponent } from '../../components/footer/footer.component';
       :host-context([data-theme="dark"]) .member-meta a { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .member-meta a:hover { color: #81d4fa; }
       :host-context([data-theme="dark"]) .not-found { background: #243447; border-color: rgba(79,195,247,0.12); border-left-color: #4fc3f7; color: #e4eaf0; }
+      /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
+      @media (min-width: 992px) {
+        .hero-banner { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
+        .member-title { font-size: var(--banner-title-size); text-align: left; }
+        .hero-banner * { text-align: left; }
+        .hero-banner > .container { width: 100%; }
+      }
+
     `
   ]
 })
