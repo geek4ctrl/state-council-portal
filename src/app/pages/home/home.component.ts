@@ -41,22 +41,6 @@ type HighchartsStatic = typeof import('highcharts');
   imports: [CommonModule, I18nPipe, FooterComponent, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <!-- LOADER -->
-    <div class="loader" [class.out]="isPageLoaded()">
-      <div class="loader-sphere">
-        <div class="sphere-ring r1"></div>
-        <div class="sphere-ring r2"></div>
-        <div class="sphere-ring r3"></div>
-        <div class="sphere-core">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M32 8L16 16L16 32C16 44 24 52 32 56C40 52 48 44 48 32L48 16L32 8Z" />
-          </svg>
-        </div>
-      </div>
-      <div class="loader-track"><div class="loader-fill"></div></div>
-      <span class="loader-label">CONSEIL D'ÉTAT</span>
-    </div>
-
     <!-- CUSTOM CURSOR -->
     <div class="page-wrap">
       <!-- ═══ HERO ═══ -->
@@ -891,43 +875,6 @@ type HighchartsStatic = typeof import('highcharts');
           transform: rotateX(-20deg) rotateY(360deg);
         }
       }
-      @keyframes rOrbit1 {
-        from {
-          transform: rotateX(65deg) rotateZ(0);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(360deg);
-        }
-      }
-      @keyframes rOrbit2 {
-        from {
-          transform: rotateX(65deg) rotateZ(120deg);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(480deg);
-        }
-      }
-      @keyframes rOrbit3 {
-        from {
-          transform: rotateX(65deg) rotateZ(240deg);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(600deg);
-        }
-      }
-      @keyframes fillBar {
-        0% {
-          width: 0;
-          background-position: 0;
-        }
-        60% {
-          width: 70%;
-        }
-        100% {
-          width: 100%;
-          background-position: 200%;
-        }
-      }
       @keyframes labelPulse {
         0%,
         100% {
@@ -935,13 +882,6 @@ type HighchartsStatic = typeof import('highcharts');
         }
         50% {
           opacity: 1;
-        }
-      }
-      @keyframes loaderOut {
-        to {
-          opacity: 0;
-          visibility: hidden;
-          transform: scale(1.05);
         }
       }
       @keyframes heroTagIn {
@@ -1224,95 +1164,6 @@ type HighchartsStatic = typeof import('highcharts');
       }
 
       /* ━━━━━━━━━━━━━━ LOADER ━━━━━━━━━━━━━━ */
-      .loader {
-        position: fixed;
-        inset: 0;
-        background: linear-gradient(135deg, #080e1a, #1a2942);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 32px;
-        z-index: 9999;
-        transition:
-          opacity 0.7s ease,
-          visibility 0.7s ease,
-          transform 0.7s ease;
-      }
-      .loader.out {
-        opacity: 0;
-        visibility: hidden;
-        transform: scale(1.06);
-        pointer-events: none;
-      }
-      .loader-sphere {
-        width: 120px;
-        height: 120px;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .sphere-ring {
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        border: 1px solid #1F9BD9;
-      }
-      .r1 {
-        inset: 10px;
-        animation: rOrbit1 2.5s linear infinite;
-      }
-      .r2 {
-        inset: 0;
-        animation: rOrbit2 3.5s linear infinite;
-      }
-      .r3 {
-        inset: -12px;
-        animation: rOrbit3 5s linear infinite;
-      }
-      .sphere-core {
-        width: 52px;
-        height: 52px;
-        border-radius: 50%;
-        background: radial-gradient(circle, #82BCDC, rgba(184, 134, 11, 0.05));
-        border: 1px solid #1F9BD9;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--accent-text);
-        box-shadow:
-          0 0 30px rgba(184, 134, 11, 0.3),
-          inset 0 0 20px rgba(184, 134, 11, 0.1);
-        animation: float 3s ease-in-out infinite;
-      }
-      .sphere-core svg {
-        width: 30px;
-        height: 30px;
-      }
-      .loader-track {
-        width: 220px;
-        height: 3px;
-        background: rgba(255, 255, 255, 0.08);
-        border-radius: 99px;
-        overflow: hidden;
-      }
-      .loader-fill {
-        height: 100%;
-        background: linear-gradient(90deg, #1F9BD9, #82BCDC, #1F9BD9);
-        background-size: 200%;
-        animation: fillBar 2s ease-in-out infinite;
-        border-radius: 99px;
-      }
-      .loader-label {
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 2px;
-        color: var(--accent-text);
-        text-transform: uppercase;
-        animation: labelPulse 2s ease-in-out infinite;
-      }
-
       /* ━━━━━━━━━━━━━━ HERO ━━━━━━━━━━━━━━ */
       .hero {
         position: relative;
@@ -1373,13 +1224,31 @@ type HighchartsStatic = typeof import('highcharts');
         text-align: left;
       }
       .hero-tag {
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 1px;
+        /* Readable on any photo: white text on a dark see-through pill */
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px 6px 12px;
+        border-radius: 999px;
+        background: rgba(8, 14, 26, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.6px;
         text-transform: none;
-        color: var(--accent-text);
+        color: #ffffff;
         margin-bottom: 18px;
         animation: heroTagIn 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both;
+      }
+      .hero-tag::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #4fc3f7;
+        flex-shrink: 0;
       }
       .hero-h1 {
         font-size: 2.9rem;
@@ -3238,7 +3107,7 @@ type HighchartsStatic = typeof import('highcharts');
           font-size: 1.7rem;
         }
         .hero-tag {
-          font-size: 0.65rem;
+          font-size: 0.72rem;
         }
         .hbtn {
           padding: 14px 30px;
@@ -5792,7 +5661,6 @@ export class HomeComponent implements OnInit, AfterViewInit {
   prevHeroSlide = signal(0);
   isSlideTransitioning = signal(false);
   currentPresSlide = signal(0);
-  isPageLoaded = signal(false);
   readonly newsletterPosts = signal<HomeNewsPost[]>([]);
   /** What the home news area shows: placeholder cards, the ticker, or a short message. */
   readonly newsState = signal<'loading' | 'ready' | 'empty' | 'error'>('loading');
@@ -5841,7 +5709,6 @@ export class HomeComponent implements OnInit, AfterViewInit {
   ];
 
   ngOnInit() {
-    setTimeout(() => this.isPageLoaded.set(true), 1800);
     this.heroIntervalId = window.setInterval(() => this.nextSlide(), 7000);
     this.presIntervalId = window.setInterval(() => this.nextPresSlide(), 8000);
     this.loadNewsletterPosts();
