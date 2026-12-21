@@ -23,6 +23,8 @@ const SEGMENT_MAP: Record<string, string> = {
   process: 'process.title',
   news: 'news.hero.title',
   publications: 'header.nav.publications',
+  '404': 'errors.notFound.title',
+  error: 'errors.generic.title',
   // Presentation sub-sections
   organisations: 'about.rubrics.organization',
   missions: 'about.rubrics.mission',
@@ -241,8 +243,8 @@ export class BreadcrumbComponent {
       const segment = segments[i];
       cumulativeUrl += `/${segment}`;
 
-      // Skip redirect routes
-      if (segment === 'filing' || segment === 'appointment' || segment === 'procedures') {
+      // Skip top-level redirect routes (but keep /presentation/procedures)
+      if (i === 0 && (segment === 'filing' || segment === 'appointment' || segment === 'procedures')) {
         continue;
       }
 
@@ -270,7 +272,7 @@ export class BreadcrumbComponent {
         const isNumeric = /^\d+$/.test(segment);
         const prevSegment = segments[i - 1];
         let labelKey: string;
-        if (isNumeric) {
+        if (isNumeric && prevSegment === 'news') {
           labelKey = 'news.detail.title';
         } else if (prevSegment === 'member') {
           labelKey = 'memberDetail.title';

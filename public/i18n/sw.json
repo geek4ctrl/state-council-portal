@@ -102,11 +102,11 @@
   "news": {
     "hero": {
       "title": "Habari na taarifa",
-      "body": "Dhulumaa inaweza kujitokeza kwa njia nyingi katika jamii yetu. Tunakupa nafasi ya kuripoti aina zote za manyanyaso."
+      "body": "Fuatilia shughuli za Baraza la Serikali: vikao vya mahakama, maamuzi, matukio ya kitaasisi na matangazo rasmi."
     },
     "section": {
       "title": "Habari na taarifa",
-      "subtitle": "Maono hutufanya tuwe sisi"
+      "subtitle": "Habari za hivi punde kutoka Baraza la Serikali"
     },
     "insights": {
       "title": "Viashiria vya habari",
@@ -235,6 +235,13 @@
       },
       "message": "Ujumbe *",
       "submit": "Tuma ujumbe"
+    },
+    "toast": {
+      "reportSent": "Malalamiko yako yametumwa kikamilifu.",
+      "reportFailed": "Imeshindwa kutuma malalamiko yako. Tafadhali jaribu tena baadaye.",
+      "appointmentSent": "Ombi lako la miadi limetumwa kikamilifu.",
+      "appointmentFailed": "Imeshindwa kutuma ombi lako la miadi. Tafadhali jaribu tena baadaye.",
+      "close": "Funga arifa"
     }
   },
   "appealSteps": {
@@ -905,7 +912,8 @@
         "az": "A-Z",
         "za": "Z-A"
       },
-      "results": "matokeo"
+      "results": "matokeo",
+      "toBePronounced": "Hukumu kutolewa"
     },
     "documents": {
       "civil": {

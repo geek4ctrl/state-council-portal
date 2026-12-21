@@ -102,11 +102,11 @@
   "news": {
     "hero": {
       "title": "News and updates",
-      "body": "Injustice can manifest itself in many ways in our society. We give you the opportunity to report all forms abuse."
+      "body": "Follow the life of the Council of State: hearings, decisions, institutional events and official announcements."
     },
     "section": {
       "title": "News & updates",
-      "subtitle": "Vision makes us who we are"
+      "subtitle": "The latest news from the Council of State"
     },
     "insights": {
       "title": "News insights",
@@ -235,6 +235,13 @@
       },
       "message": "Message *",
       "submit": "Send message"
+    },
+    "toast": {
+      "reportSent": "Your complaint has been sent successfully.",
+      "reportFailed": "Failed to send your complaint. Please try again later.",
+      "appointmentSent": "Your appointment request has been sent successfully.",
+      "appointmentFailed": "Failed to send your appointment request. Please try again later.",
+      "close": "Close notification"
     }
   },
   "appealSteps": {
@@ -901,7 +908,8 @@
         "az": "A-Z",
         "za": "Z-A"
       },
-      "results": "results"
+      "results": "results",
+      "toBePronounced": "Judgment to be delivered"
     },
     "documents": {
       "civil": {

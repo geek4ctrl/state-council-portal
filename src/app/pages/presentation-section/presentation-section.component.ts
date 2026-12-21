@@ -120,7 +120,7 @@ type OrganisationTile = {
                 <article class="leadership-photo-card top" role="listitem">
                   <div class="leadership-photo-frame">
                     <img
-                      ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg"
+                      ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg"
                       [alt]="'organization.chart.namedPhotoRoles.firstPresident' | i18n"
                       width="320"
                       height="380"
@@ -137,7 +137,7 @@ type OrganisationTile = {
                   <article class="leadership-photo-card top">
                     <div class="leadership-photo-frame">
                       <img
-                        ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg"
+                        ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg"
                         [alt]="'organization.chart.namedPhotoRoles.consultative' | i18n"
                         width="320"
                         height="380"
@@ -153,7 +153,7 @@ type OrganisationTile = {
                   <article class="leadership-photo-card top">
                     <div class="leadership-photo-frame">
                       <img
-                        ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg"
+                        ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg"
                         [alt]="'organization.chart.namedPhotoRoles.contentieux' | i18n"
                         width="320"
                         height="380"
@@ -223,7 +223,7 @@ type OrganisationTile = {
             <div class="fp-bio-layout">
               <div class="fp-bio-photo">
                 <img
-                  ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg"
+                  ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg"
                   alt="Brigitte Nsensele wa Nsensele"
                   width="280"
                   height="330"
@@ -278,7 +278,7 @@ type OrganisationTile = {
           </div>
         </section>
       } @else if (isOrganisation()) {
-        <section class="org-hero presentation-hero" style="background: linear-gradient(90deg, rgba(16,27,43,0.55) 0%, rgba(16,27,43,0.35) 55%, rgba(16,27,43,0.25) 100%), url('assets/hero-group-photo.png') center/cover no-repeat; image-rendering: auto;">
+        <section class="org-hero presentation-hero" style="background: linear-gradient(90deg, rgba(16,27,43,0.55) 0%, rgba(16,27,43,0.35) 55%, rgba(16,27,43,0.25) 100%), url('assets/hero-group-photo.webp') center/cover no-repeat; image-rendering: auto;">
           <div class="container">
             <button class="back-link" type="button" (click)="goBack()">
               {{ backLabelKey() | i18n }}
@@ -483,7 +483,7 @@ type OrganisationTile = {
                 <div class="section-photo-bio">
                   <div class="section-photo-frame">
                     <img
-                      ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg"
+                      ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg"
                       [alt]="'organization.chart.peopleConsultativePresidentName' | i18n"
                       width="200"
                       height="240"
@@ -498,7 +498,7 @@ type OrganisationTile = {
                 <div class="section-photo-bio">
                   <div class="section-photo-frame">
                     <img
-                      ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg"
+                      ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg"
                       [alt]="'organization.chart.peopleLitigationPresidentName' | i18n"
                       width="200"
                       height="240"
@@ -540,7 +540,7 @@ type OrganisationTile = {
         padding: 90px 0 70px;
         background:
           linear-gradient(90deg, rgba(16, 27, 43, 0.88) 0%, rgba(16, 27, 43, 0.64) 55%, rgba(16, 27, 43, 0.42) 100%),
-          url('https://images.unsplash.com/photo-1444628838545-ac100e7d4ecf?auto=format&fit=crop&w=1920&h=400&q=80') center/cover no-repeat;
+          url('https://images.unsplash.com/photo-1444628838545-ac100e7d4ecf?auto=format&fit=crop&w=1920&h=400&q=60') center/cover no-repeat;
         overflow: hidden;
       }
 
@@ -2144,19 +2144,19 @@ export class PresentationSectionComponent implements OnInit {
       name: 'Brigitte Nsensele wa Nsensele',
       years: '2025 - à ce jour',
       image:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg',
     },
     {
       name: 'Marthe Odio Nonde',
       years: '2022 - 2025',
       image:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772554526/Marthe_ODIO_NONDE.jpg_1_pzymzp.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772554526/Marthe_ODIO_NONDE.jpg_1_pzymzp.jpg',
     },
     {
       name: 'Felix Vunduawe te Pemako',
       years: '2018 - 2022',
       image:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772552204/F%C3%A9lix_VUNDUAWE_te_PEMAKO..jpg_1_usgopn.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772552204/F%C3%A9lix_VUNDUAWE_te_PEMAKO..jpg_1_usgopn.jpg',
     },
   ];
   readonly organisationTiles: OrganisationTile[] = [
@@ -2166,38 +2166,38 @@ export class PresentationSectionComponent implements OnInit {
       videoUrl:
         'https://res.cloudinary.com/dhqvb8wbn/video/upload/WhatsApp_Video_2026-09-25_at_15.42.20_zzamss.mp4',
       posterUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/video/upload/so_0/WhatsApp_Video_2026-09-25_at_15.42.20_zzamss.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/video/upload/so_0,c_limit,w_1280,q_auto,f_auto/WhatsApp_Video_2026-09-25_at_15.42.20_zzamss.jpg',
     },
     {
       titleKey: 'organization.orgPage.tiles.firstPresident',
       section: 'premiere-presidente',
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg',
     },
     {
       titleKey: 'organization.orgPage.tiles.consultative',
       section: 'section-consultative',
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg',
     },
     {
       titleKey: 'organization.orgPage.tiles.contentieux',
       section: 'section-contentieux',
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg',
     },
     {
       titleKey: 'organization.orgPage.tiles.registry',
       section: 'greffe-secretariat-general',
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1790799712/WhatsApp_Image_2026-09-25_at_15.42.20_h9vyqx.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1790799712/WhatsApp_Image_2026-09-25_at_15.42.20_h9vyqx.jpg',
     },
     {
       titleKey: 'organization.orgPage.tiles.juges',
       section: 'judges',
       route: ['/judges'],
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1775726305/Presidence_du_conseil_detat_oddnb9.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1775726305/Presidence_du_conseil_detat_oddnb9.jpg',
     },
   ];
 
@@ -2207,6 +2207,9 @@ export class PresentationSectionComponent implements OnInit {
       if (section && SECTION_MAP[section]) {
         this.sectionKey.set(section);
         window.scrollTo(0, 0);
+      } else {
+        // Unknown section: show the "page not found" page instead of a default section
+        this.router.navigate(['/404'], { replaceUrl: true });
       }
     });
   }

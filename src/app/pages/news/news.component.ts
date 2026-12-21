@@ -268,7 +268,7 @@ export interface VideoItem {
       .hero-section {
         background:
           linear-gradient(135deg, rgba(26, 41, 66, 0.92), rgba(44, 62, 80, 0.88)),
-          url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1920&h=600&fit=crop')
+          url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1920&h=600&fit=crop&auto=format&q=60')
             center/cover;
         background-color: #2c3e50;
         color: white;
@@ -1374,7 +1374,7 @@ export class NewsComponent implements OnInit, AfterViewInit {
   private themeObserver?: MutationObserver;
   private readonly apiUrl = 'https://patient-wonder-production.up.railway.app/api/posts';
   private readonly fallbackImage =
-    'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=600&fit=crop';
+    'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=600&fit=crop&auto=format&q=60';
   private readonly handleVisibilityChange = () => {
     if (!document.hidden) {
       this.reflowCharts();

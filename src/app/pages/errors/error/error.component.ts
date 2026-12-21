@@ -54,6 +54,7 @@ import { FooterComponent } from '../../../components/footer/footer.component';
 
       .error-title {
         font-size: 1.8rem;
+        color: #ffffff;
         margin: 0 0 16px 0;
         font-weight: 600;
       }
@@ -83,12 +84,12 @@ import { FooterComponent } from '../../../components/footer/footer.component';
 
       .primary-btn {
         background: #CE1126;
-        color: #1a2942;
+        color: #ffffff;
       }
 
       .secondary-btn {
         border: 1px solid rgba(0, 127, 255, 0.5);
-        color: #007FFF;
+        color: #6cb4ff;
       }
 
       .secondary-btn:hover {

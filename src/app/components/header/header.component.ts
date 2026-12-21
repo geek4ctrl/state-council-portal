@@ -91,7 +91,7 @@ export class HeaderComponent implements AfterViewInit {
     { route: '/history', label: 'Historique / History', keywords: ['history', 'historique', 'histoire'] },
   ];
 
-  logoSrc = computed(() => 'assets/new-logo.png');
+  logoSrc = computed(() => 'assets/new-logo-160.webp');
 
   constructor() {
     // Init dark mode from DOM (already set by index.html script)

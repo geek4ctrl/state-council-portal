@@ -57,7 +57,7 @@ type HighchartsStatic = typeof import('highcharts');
             <div class="tilt-shine"></div>
             <div class="president-image-large img-zoom">
               <img
-                ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg"
+                ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg"
                 [attr.alt]="'organization.firstPresident.alt' | i18n"
                 width="400"
                 height="500"
@@ -160,7 +160,7 @@ type HighchartsStatic = typeof import('highcharts');
               <article class="leadership-photo-card top" role="listitem">
                 <div class="leadership-photo-frame">
                   <img
-                    ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg"
+                    ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg"
                     [alt]="'organization.chart.namedPhotoRoles.firstPresident' | i18n"
                     width="320"
                     height="380"
@@ -173,7 +173,7 @@ type HighchartsStatic = typeof import('highcharts');
                 <article class="leadership-photo-card top">
                   <div class="leadership-photo-frame">
                     <img
-                      ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg"
+                      ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg"
                       [alt]="'organization.chart.namedPhotoRoles.consultative' | i18n"
                       width="320"
                       height="380"
@@ -185,7 +185,7 @@ type HighchartsStatic = typeof import('highcharts');
                 <article class="leadership-photo-card top">
                   <div class="leadership-photo-frame">
                     <img
-                      ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg"
+                      ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg"
                       [alt]="'organization.chart.namedPhotoRoles.contentieux' | i18n"
                       width="320"
                       height="380"
@@ -512,7 +512,7 @@ type HighchartsStatic = typeof import('highcharts');
         min-height: 400px;
         background:
           linear-gradient(135deg, rgba(10, 25, 41, 0.95) 0%, rgba(26, 41, 66, 0.9) 100%),
-          url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&h=600&fit=crop&q=80')
+          url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&h=600&fit=crop&auto=format&q=60')
             center/cover;
         display: flex;
         align-items: center;
@@ -2720,21 +2720,21 @@ export class OrganizationComponent implements OnInit, AfterViewInit {
       name: 'Félix VUNDUAWE te PEMAKO',
       subtitleKey: 'organization.firstPresidents.honoraryTitle',
       image:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772552204/F%C3%A9lix_VUNDUAWE_te_PEMAKO..jpg_1_usgopn.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772552204/F%C3%A9lix_VUNDUAWE_te_PEMAKO..jpg_1_usgopn.jpg',
     },
     {
       slot: 2,
       name: 'Marthe ODIO NONDE',
       subtitleKey: 'organization.firstPresidents.honoraryTitleSecond',
       image:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772554526/Marthe_ODIO_NONDE.jpg_1_pzymzp.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772554526/Marthe_ODIO_NONDE.jpg_1_pzymzp.jpg',
     },
     {
       slot: 3,
       name: 'Brigitte NSENSELE wa NSENSELE',
       subtitleKey: 'organization.firstPresidents.honoraryTitleThird',
       image:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg',
     },
   ];
 
@@ -2751,44 +2751,44 @@ export class OrganizationComponent implements OnInit, AfterViewInit {
       titleKey: 'organization.about.cards.historique',
       section: 'historique',
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1775667096/Historique_ztecci.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1775667096/Historique_ztecci.jpg',
     },
     {
       titleKey: 'organization.about.cards.fondements',
       section: 'fondements',
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1775666645/Fondement_juridique_yeskeu.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1775666645/Fondement_juridique_yeskeu.jpg',
     },
     {
       titleKey: 'organization.about.cards.missions',
       section: 'missions',
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1775665794/Mission_ntk5m4.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1775665794/Mission_ntk5m4.jpg',
     },
     {
       titleKey: 'organization.about.cards.competences',
       section: 'competences',
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1775666183/Competences_uxjyl2.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1775666183/Competences_uxjyl2.jpg',
     },
     {
       titleKey: 'organization.about.cards.organisations',
       section: 'organisations',
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1776970595/eb5b762212931306d5babb699fb8500f4217fb2425c3e277293dd1d3c407b317_xnlsvu.png',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1776970595/eb5b762212931306d5babb699fb8500f4217fb2425c3e277293dd1d3c407b317_xnlsvu.png',
       imageSize: '100%',
     },
     {
       titleKey: 'organization.about.cards.procedures',
       section: 'procedures',
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1780918035/WhatsApp_Image_2026-06-06_at_22.38.35_lkggsw.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1780918035/WhatsApp_Image_2026-06-06_at_22.38.35_lkggsw.jpg',
     },
     {
       titleKey: 'organization.about.cards.presidence',
       section: 'premiere-presidente',
       imageUrl:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1775726305/Presidence_du_conseil_detat_oddnb9.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1775726305/Presidence_du_conseil_detat_oddnb9.jpg',
       imageFit: 'contain',
       imageSize: '45%',
       imageBackground: '#ffffff',

@@ -61,7 +61,7 @@
       "code": "Erreur",
       "title": "Un problème est survenu",
       "message": "Nous avons des difficultés à traiter votre demande. Veuillez réessayer ou revenir à la page d'accueil du Conseil d'État.",
-      "primary": "Retour a l'accueil",
+      "primary": "Retour à l'accueil",
       "secondary": "Voir les actualités"
     },
     "notFound": {
@@ -102,11 +102,11 @@
   "news": {
     "hero": {
       "title": "Actualités",
-      "body": "L'injustice peut se manifester de nombreuses façons dans notre société. Nous vous offrons la possibilité de signaler toutes formes d'abus."
+      "body": "Suivez la vie du Conseil d'État : audiences, décisions, événements institutionnels et communiqués officiels."
     },
     "section": {
       "title": "Nos actualités",
-      "subtitle": "La vision fait qui nous sommes"
+      "subtitle": "Les dernières nouvelles du Conseil d'État"
     },
     "insights": {
       "title": "Indicateurs d'actualité",
@@ -235,6 +235,13 @@
       },
       "message": "Message *",
       "submit": "Envoyer le message"
+    },
+    "toast": {
+      "reportSent": "Votre plainte a bien été envoyée.",
+      "reportFailed": "L'envoi de votre plainte a échoué. Veuillez réessayer plus tard.",
+      "appointmentSent": "Votre demande de rendez-vous a bien été envoyée.",
+      "appointmentFailed": "L'envoi de votre demande de rendez-vous a échoué. Veuillez réessayer plus tard.",
+      "close": "Fermer la notification"
     }
   },
   "appealSteps": {
@@ -901,7 +908,8 @@
         "az": "A-Z",
         "za": "Z-A"
       },
-      "results": "résultats"
+      "results": "résultats",
+      "toBePronounced": "À prononcer"
     },
     "documents": {
       "civil": {
