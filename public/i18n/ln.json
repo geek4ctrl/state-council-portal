@@ -430,7 +430,13 @@
         "decisions": {
           "title": "Mikano na ndenge",
           "note": "Mbula oyo",
-          "aria": "Mikano na ndenge"
+          "aria": "Mikano na ndenge",
+          "types": {
+            "civil": "Civil",
+            "public": "Leta",
+            "labor": "Mosala",
+            "other": "Mosusu"
+          }
         }
       }
     },
@@ -600,7 +606,11 @@
           "date": "12 Okt 2025 | Tolea ya Mibeko",
           "title": "Koyeba mikumba na yo na processus ya rufaa"
         }
-      }
+      },
+      "loading": "Bansango ezali koya…",
+      "unavailable": "Bansango ekoki komonana sikawa te.",
+      "empty": "Nsango moko te sikawa. Zonga noki.",
+      "retry": "Meka lisusu"
     },
     "explainer": {
       "eyebrow": "Republiki demokratiki ya Kongo",

@@ -430,7 +430,13 @@
         "decisions": {
           "title": "Entscheidungen nach Typ",
           "note": "Laufendes Jahr",
-          "aria": "Entscheidungen nach Typ"
+          "aria": "Entscheidungen nach Typ",
+          "types": {
+            "civil": "Zivil",
+            "public": "Öffentlich",
+            "labor": "Arbeit",
+            "other": "Sonstige"
+          }
         }
       }
     },
@@ -600,7 +606,11 @@
           "date": "12 Okt 2025 | Rechtsupdate",
           "title": "Ihre Rechte im Rekursverfahren verstehen"
         }
-      }
+      },
+      "loading": "Nachrichten werden geladen…",
+      "unavailable": "Die Nachrichten können derzeit nicht angezeigt werden.",
+      "empty": "Noch keine Nachrichten. Schauen Sie bald wieder vorbei.",
+      "retry": "Erneut versuchen"
     },
     "explainer": {
       "eyebrow": "Demokratische Republik Kongo",
