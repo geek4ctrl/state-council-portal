@@ -593,6 +593,36 @@
           "title": "Comprendre vos droits dans la procédure de recours"
         }
       }
+    },
+    "explainer": {
+      "eyebrow": "République démocratique du Congo",
+      "title": "Le Conseil d'État",
+      "subtitle": "expliqué simplement",
+      "definitionLabel": "Définition globale",
+      "definitionLead": "C'est ",
+      "definitionStrong": "l'institution suprême de l'ordre administratif",
+      "definitionTail": " en République démocratique du Congo.",
+      "missionCaption": "Une double mission",
+      "missionAdvise": "Conseiller",
+      "missionJudge": "Juger",
+      "items": {
+        "1": {
+          "title": "Son rôle consultatif",
+          "body": "Il donne des avis au Gouvernement sur les projets de loi, les décrets et les ordonnances avant leur adoption."
+        },
+        "2": {
+          "title": "Sa fonction juridictionnelle",
+          "body": "En tant que tribunal suprême, il tranche les litiges entre les citoyens et l'administration."
+        },
+        "3": {
+          "title": "Garant de la légalité",
+          "body": "Il vérifie que les actes de l'administration respectent les lois et protège ainsi les droits des citoyens."
+        },
+        "4": {
+          "title": "Une composition indépendante",
+          "body": "Composé de magistrats et de hauts fonctionnaires, il agit de manière impartiale et souveraine."
+        }
+      }
     }
   },
   "about": {

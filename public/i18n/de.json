@@ -593,6 +593,36 @@
           "title": "Ihre Rechte im Rekursverfahren verstehen"
         }
       }
+    },
+    "explainer": {
+      "eyebrow": "Demokratische Republik Kongo",
+      "title": "Der Staatsrat",
+      "subtitle": "einfach erklärt",
+      "definitionLabel": "Kurz gesagt",
+      "definitionLead": "Er ist ",
+      "definitionStrong": "die höchste Instanz der Verwaltungsgerichtsbarkeit",
+      "definitionTail": " in der Demokratischen Republik Kongo.",
+      "missionCaption": "Ein doppelter Auftrag",
+      "missionAdvise": "Beraten",
+      "missionJudge": "Urteilen",
+      "items": {
+        "1": {
+          "title": "Seine beratende Rolle",
+          "body": "Er berät die Regierung zu Gesetzentwürfen, Dekreten und Verordnungen, bevor sie verabschiedet werden."
+        },
+        "2": {
+          "title": "Seine rechtsprechende Funktion",
+          "body": "Als oberstes Gericht entscheidet er Streitigkeiten zwischen Bürgern und Verwaltung."
+        },
+        "3": {
+          "title": "Hüter der Rechtmäßigkeit",
+          "body": "Er prüft, ob die Handlungen der Verwaltung den Gesetzen entsprechen, und schützt so die Rechte der Bürger."
+        },
+        "4": {
+          "title": "Eine unabhängige Zusammensetzung",
+          "body": "Er besteht aus Richtern und hohen Beamten und handelt unparteiisch und unabhängig."
+        }
+      }
     }
   },
   "about": {

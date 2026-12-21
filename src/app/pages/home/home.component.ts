@@ -225,28 +225,28 @@ type HighchartsStatic = typeof import('highcharts');
             <header class="ce-head">
               <div class="ce-eyebrow">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" /></svg>
-                République démocratique du Congo
+                {{ 'home.explainer.eyebrow' | i18n }}
               </div>
-              <h2 id="ce-card-title" class="ce-title">Le Conseil d'État</h2>
-              <p class="ce-subtitle">expliqué simplement</p>
+              <h2 id="ce-card-title" class="ce-title">{{ 'home.explainer.title' | i18n }}</h2>
+              <p class="ce-subtitle">{{ 'home.explainer.subtitle' | i18n }}</p>
             </header>
             <div class="ce-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
 
             <div class="ce-body">
               <section class="ce-def">
                 <div class="ce-def-text">
-                  <div class="ce-label">Définition globale</div>
-                  <p>C'est <strong>l'institution suprême de l'ordre administratif</strong> en République démocratique du Congo.</p>
+                  <div class="ce-label">{{ 'home.explainer.definitionLabel' | i18n }}</div>
+                  <p>{{ 'home.explainer.definitionLead' | i18n }}<strong>{{ 'home.explainer.definitionStrong' | i18n }}</strong>{{ 'home.explainer.definitionTail' | i18n }}</p>
                 </div>
                 <div class="ce-mission">
-                  <div class="ce-mission-cap">Une double mission</div>
+                  <div class="ce-mission-cap">{{ 'home.explainer.missionCaption' | i18n }}</div>
                   <span class="ce-pill ce-pill-a">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg>
-                    Conseiller
+                    {{ 'home.explainer.missionAdvise' | i18n }}
                   </span>
                   <span class="ce-pill ce-pill-b">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6M11 7l6 6M8 10l6-6M14 16l6-6M12 12L4 20" /></svg>
-                    Juger
+                    {{ 'home.explainer.missionJudge' | i18n }}
                   </span>
                 </div>
               </section>
@@ -255,32 +255,32 @@ type HighchartsStatic = typeof import('highcharts');
                 <li class="ce-item ce-c1">
                   <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="14.5" r="2.3" /><path d="M1 22.5v-1a4 4 0 0 1 8 0v1" /><circle cx="19" cy="14.5" r="2.3" /><path d="M15 22.5v-1a4 4 0 0 1 8 0v1" /><path d="M2.5 1.5h6A1.5 1.5 0 0 1 10 3v2.5A1.5 1.5 0 0 1 8.5 7H6l-2 2V7h-1.5A1.5 1.5 0 0 1 1 5.5V3a1.5 1.5 0 0 1 1.5-1.5z" /><path d="M15.5 3.5h6A1.5 1.5 0 0 1 23 5v2.5A1.5 1.5 0 0 1 21.5 9H20v2l-2-2h-2.5A1.5 1.5 0 0 1 14 7.5V5a1.5 1.5 0 0 1 1.5-1.5z" /></svg></div>
                   <div class="ce-text">
-                    <h3>Son rôle consultatif</h3>
-                    <p>Il donne des avis au Gouvernement sur les projets de loi, les décrets et les ordonnances avant leur adoption.</p>
+                    <h3>{{ 'home.explainer.items.1.title' | i18n }}</h3>
+                    <p>{{ 'home.explainer.items.1.body' | i18n }}</p>
                   </div>
                   <div class="ce-num" aria-hidden="true">01</div>
                 </li>
                 <li class="ce-item ce-c2">
                   <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18" /><path d="M4 10h16" /><path d="M12 3l8 4H4z" /><path d="M6 10v8M10 10v8M14 10v8M18 10v8" /></svg></div>
                   <div class="ce-text">
-                    <h3>Sa fonction juridictionnelle</h3>
-                    <p>En tant que tribunal suprême, il tranche les litiges entre les citoyens et l'administration.</p>
+                    <h3>{{ 'home.explainer.items.2.title' | i18n }}</h3>
+                    <p>{{ 'home.explainer.items.2.body' | i18n }}</p>
                   </div>
                   <div class="ce-num" aria-hidden="true">02</div>
                 </li>
                 <li class="ce-item ce-c3">
                   <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" /><path d="M7 21h10" /><path d="M5 7h14" /><path d="M5 7l-3 7a3 3 0 0 0 6 0z" /><path d="M19 7l-3 7a3 3 0 0 0 6 0z" /></svg></div>
                   <div class="ce-text">
-                    <h3>Garant de la légalité</h3>
-                    <p>Il vérifie que les actes de l'administration respectent les lois et protège ainsi les droits des citoyens.</p>
+                    <h3>{{ 'home.explainer.items.3.title' | i18n }}</h3>
+                    <p>{{ 'home.explainer.items.3.body' | i18n }}</p>
                   </div>
                   <div class="ce-num" aria-hidden="true">03</div>
                 </li>
                 <li class="ce-item ce-c4">
                   <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3" /><path d="M6 21v-2a6 6 0 0 1 12 0v2" /><circle cx="4.5" cy="10" r="2" /><path d="M1.5 19v-1a3.5 3.5 0 0 1 4-3.4" /><circle cx="19.5" cy="10" r="2" /><path d="M22.5 19v-1a3.5 3.5 0 0 0-4-3.4" /></svg></div>
                   <div class="ce-text">
-                    <h3>Une composition indépendante</h3>
-                    <p>Composé de magistrats et de hauts fonctionnaires, il agit de manière impartiale et souveraine.</p>
+                    <h3>{{ 'home.explainer.items.4.title' | i18n }}</h3>
+                    <p>{{ 'home.explainer.items.4.body' | i18n }}</p>
                   </div>
                   <div class="ce-num" aria-hidden="true">04</div>
                 </li>

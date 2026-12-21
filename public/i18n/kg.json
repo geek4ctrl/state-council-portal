@@ -593,6 +593,36 @@
           "title": "Kuzaba mikumba na nge na processus ya rufaa"
         }
       }
+    },
+    "explainer": {
+      "eyebrow": "Repubilika demokratiki ya Kongo",
+      "title": "Conseil d'État",
+      "subtitle": "me tendula na mpasi ve",
+      "definitionLabel": "Ntendula ya mvimba",
+      "definitionLead": "Yo kele ",
+      "definitionStrong": "kimvuka ya kuluta nene ya lusambisu ya leta",
+      "definitionTail": " na Repubilika demokratiki ya Kongo.",
+      "missionCaption": "Kisalu ya zole",
+      "missionAdvise": "Kupesa ndongisila",
+      "missionJudge": "Kusambisa",
+      "items": {
+        "1": {
+          "title": "Kisalu na yo ya kupesa ndongisila",
+          "body": "Yo ke pesaka Luyalu mabanza na yo na zulu ya mansiku ya mpa, ba décrets ti ba ordonnances na ntwala nde bo ndima yo."
+        },
+        "2": {
+          "title": "Kisalu na yo ya kusambisa",
+          "body": "Bonso tribinal ya zulu, yo ke zengaka bampaka na kati ya bantu ya insi ti luyalu."
+        },
+        "3": {
+          "title": "Mulondi ya mansiku",
+          "body": "Yo ke talaka kana bisalu ya luyalu ke lemfukila mansiku, mpi yo yina yo ke lundaka baluve ya bantu ya insi."
+        },
+        "4": {
+          "title": "Bantu yina ke salaka yo na kimpwanza",
+          "body": "Yo kele ti bazuzi ti bamfumu ya nene ya luyalu, yo ke salaka na lunungu mpi na kimpwanza."
+        }
+      }
     }
   },
   "about": {

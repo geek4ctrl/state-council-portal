@@ -593,6 +593,36 @@
           "title": "Koyeba mikumba na yo na processus ya rufaa"
         }
       }
+    },
+    "explainer": {
+      "eyebrow": "Republiki demokratiki ya Kongo",
+      "title": "Conseil d'État",
+      "subtitle": "elimbolami na pete",
+      "definitionLabel": "Ndimbola ya mobimba",
+      "definitionLead": "Ezali ",
+      "definitionStrong": "ebongiseli ya likolo koleka ya bosembo ya leta",
+      "definitionTail": " na Republiki demokratiki ya Kongo.",
+      "missionCaption": "Misala mibale",
+      "missionAdvise": "Kopesa toli",
+      "missionJudge": "Kosambisa",
+      "items": {
+        "1": {
+          "title": "Mosala na yango ya kopesa toli",
+          "body": "Epesaka Guvernema makanisi na yango likolo ya mibeko ya sika, ba décrets mpe ba ordonnances liboso bázwama."
+        },
+        "2": {
+          "title": "Mosala na yango ya kosambisa",
+          "body": "Lokola tribinal ya likolo, ekatelaka matata kati ya bana mboka mpe leta."
+        },
+        "3": {
+          "title": "Mobateli ya mibeko",
+          "body": "Etalaka soki misala ya leta ezali kotosa mibeko, mpe na bongo ebatelaka makoki ya bana mboka."
+        },
+        "4": {
+          "title": "Bato oyo basalaka yango na bonsomi",
+          "body": "Ezali na bazuzi mpe bakonzi minene ya leta, esalaka na bosembo mpe na bonsomi."
+        }
+      }
     }
   },
   "about": {
