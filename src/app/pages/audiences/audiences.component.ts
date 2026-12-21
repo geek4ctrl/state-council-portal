@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { I18nPipe } from '../../i18n/i18n.pipe';
+import { I18nService } from '../../i18n/i18n.service';
 import Highcharts from 'highcharts';
 import { RoleExcerpt, ROLE_EXCERPTS } from './role-excerpts.data';
 import { FooterComponent } from '../../components/footer/footer.component';
@@ -123,7 +124,13 @@ import { FooterComponent } from '../../components/footer/footer.component';
                   <span class="document-label">{{ excerpt.label }}</span>
                 </div>
                 <div class="document-info">
+                  @if (excerpt.date) {
+                    <time class="label-date" [attr.datetime]="excerpt.date">{{ hearingDate(excerpt.date) }}</time>
+                  }
                   <h3>{{ excerpt.title }}</h3>
+                  @if (excerpt.toBePronounced) {
+                    <span class="pronounce-tag">{{ 'audiences.recent.toBePronounced' | i18n }}</span>
+                  }
                   <a
                     class="download-btn"
                     [href]="excerpt.href"
@@ -548,6 +555,24 @@ import { FooterComponent } from '../../components/footer/footer.component';
         flex: 1;
         min-width: 260px;
         max-width: 480px;
+      }
+
+      .label-date {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #146a99;
+        margin-bottom: -6px;
+      }
+
+      .pronounce-tag {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #fdebe9;
+        color: #a8281e;
+        font-size: 0.75rem;
+        font-weight: 600;
       }
 
       .excerpts-search .search-icon {
@@ -1938,6 +1963,8 @@ import { FooterComponent } from '../../components/footer/footer.component';
       :host-context([data-theme="dark"]) .docx-icon { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .document-label { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .document-info { background: transparent; }
+      :host-context([data-theme="dark"]) .label-date { color: #6cb4ff; }
+      :host-context([data-theme="dark"]) .pronounce-tag { background: rgba(214, 55, 43, 0.2); color: #f39a92; }
       :host-context([data-theme="dark"]) .document-info h3 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .download-btn { background: linear-gradient(135deg, #1f9bd9, #1a5fa8); color: #ffffff; border-color: transparent; }
       :host-context([data-theme="dark"]) .download-btn:hover { color: #ffffff; background: linear-gradient(135deg, #4fc3f7, #1f9bd9); }
@@ -1996,7 +2023,8 @@ export class AudiencesComponent implements OnInit, AfterViewInit {
       ? this.roleExcerpts.filter((excerpt) =>
           excerpt.title.toLowerCase().includes(query) ||
           excerpt.fileName.toLowerCase().includes(query) ||
-          excerpt.date.toLowerCase().includes(query)
+          excerpt.date.toLowerCase().includes(query) ||
+          this.hearingDate(excerpt.date).toLowerCase().includes(query)
         )
       : [...this.roleExcerpts];
 
@@ -2008,11 +2036,11 @@ export class AudiencesComponent implements OnInit, AfterViewInit {
         filtered.sort((a, b) => b.title.localeCompare(a.title));
         break;
       case 'oldest':
-        filtered.sort((a, b) => a.title.localeCompare(b.title));
+        filtered.sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
         break;
       case 'newest':
       default:
-        filtered.sort((a, b) => b.title.localeCompare(a.title));
+        filtered.sort((a, b) => (b.date || '0000').localeCompare(a.date || '0000'));
         break;
     }
 
@@ -2088,6 +2116,19 @@ export class AudiencesComponent implements OnInit, AfterViewInit {
 
   trackByIndex(index: number): number {
     return index;
+  }
+
+  private readonly i18n = inject(I18nService);
+
+  /** Formats a YYYY-MM-DD hearing date in the visitor's language (French when the browser has no names for it). */
+  hearingDate(iso: string): string {
+    if (!iso) return '';
+    const lang = this.i18n.activeLang();
+    const locale = lang === 'ts' || lang === 'kg' || lang === 'ln' ? 'fr' : lang;
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(
+      new Date(y, m - 1, d),
+    );
   }
 
   private readonly destroyRef = inject(DestroyRef);

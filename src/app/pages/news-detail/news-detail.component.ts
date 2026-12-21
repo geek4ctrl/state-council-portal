@@ -132,7 +132,7 @@ import { SeoService } from '../../services/seo.service';
         color: #ffffff;
         background:
           linear-gradient(90deg, rgba(16, 27, 43, 0.92) 0%, rgba(16, 27, 43, 0.7) 55%, rgba(16, 27, 43, 0.5) 100%),
-          url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&h=480&fit=crop')
+          url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&h=480&fit=crop&auto=format&q=60')
             center/cover;
       }
 
@@ -572,7 +572,7 @@ export class NewsDetailComponent implements OnInit {
   private readonly i18n = inject(I18nService);
   private readonly apiUrl = 'https://patient-wonder-production.up.railway.app/api/posts';
   private readonly fallbackImage =
-    'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=600&fit=crop';
+    'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=600&fit=crop&auto=format&q=60';
 
   protected readonly isLoading = signal(true);
   protected readonly notFound = signal(false);

@@ -102,11 +102,11 @@
   "news": {
     "hero": {
       "title": "News e aggiornamenti",
-      "body": "L'ingiustizia puo manifestarsi in molte forme nella nostra societa. Ti offriamo la possibilita di segnalare tutte le forme di abuso."
+      "body": "Segui la vita del Consiglio di Stato: udienze, decisioni, eventi istituzionali e comunicati ufficiali."
     },
     "section": {
       "title": "News & aggiornamenti",
-      "subtitle": "La visione ci definisce"
+      "subtitle": "Le ultime notizie dal Consiglio di Stato"
     },
     "insights": {
       "title": "Analisi news",
@@ -235,6 +235,13 @@
       },
       "message": "Messaggio *",
       "submit": "Invia messaggio"
+    },
+    "toast": {
+      "reportSent": "Il tuo reclamo è stato inviato con successo.",
+      "reportFailed": "Invio del reclamo non riuscito. Riprova più tardi.",
+      "appointmentSent": "La tua richiesta di appuntamento è stata inviata con successo.",
+      "appointmentFailed": "Invio della richiesta di appuntamento non riuscito. Riprova più tardi.",
+      "close": "Chiudi notifica"
     }
   },
   "appealSteps": {
@@ -905,7 +912,8 @@
         "az": "A-Z",
         "za": "Z-A"
       },
-      "results": "risultati"
+      "results": "risultati",
+      "toBePronounced": "Sentenza da pronunciare"
     },
     "documents": {
       "civil": {

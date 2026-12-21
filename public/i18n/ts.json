@@ -102,11 +102,11 @@
   "news": {
     "hero": {
       "title": "Lumu & malu mapiamapia",
-      "body": "Malu mabi adi mua kudileja mu mishindu ya bungi mu nsombelu wetu. Tudi tukupesha mushindu wa kumanyisha mishindu yonso ya malu mabi."
+      "body": "Londa nsombelu wa Tshipangu tshia Ditunga : bisombelu bia bulumbuludi, mapangadika, malu a tshipangu ne mimanyisha ya bukalenge."
     },
     "section": {
       "title": "Lumu ne bidi bipia",
-      "subtitle": "Tshimona tshitudi tuenza tshitudi"
+      "subtitle": "Malu mapiamapia a Tshipangu tshia Ditunga"
     },
     "insights": {
       "title": "Lumu lua lumu",
@@ -235,6 +235,13 @@
       },
       "message": "Mukenji *",
       "submit": "Tuma mukende"
+    },
+    "toast": {
+      "reportSent": "Dilomba diebe dia bilumbu ditumibue bimpe.",
+      "reportFailed": "Katuena mua kutuma dilomba diebe. Tetshi kabidi panyima.",
+      "appointmentSent": "Dilomba diebe dia kumona muntu ditumibue bimpe.",
+      "appointmentFailed": "Katuena mua kutuma dilomba diebe dia kumona muntu. Tetshi kabidi panyima.",
+      "close": "Tshibula mumanyisha"
     }
   },
   "appealSteps": {
@@ -905,7 +912,8 @@
         "az": "A-Z",
         "za": "Z-A"
       },
-      "results": "bionso"
+      "results": "bionso",
+      "toBePronounced": "Dipangadika dia kuamba"
     },
     "documents": {
       "civil": {

@@ -102,11 +102,11 @@
   "news": {
     "hero": {
       "title": "Noticias y actualizaciones",
-      "body": "La injusticia puede manifestarse de muchas maneras en nuestra sociedad. Le ofrecemos un canal para denunciar cualquier forma de abuso."
+      "body": "Siga la actividad del Consejo de Estado: audiencias, decisiones, eventos institucionales y comunicados oficiales."
     },
     "section": {
       "title": "Noticias y actualizaciones",
-      "subtitle": "La visión nos hace quienes somos"
+      "subtitle": "Las últimas noticias del Consejo de Estado"
     },
     "insights": {
       "title": "Análisis de noticias",
@@ -235,6 +235,13 @@
       },
       "message": "Mensaje *",
       "submit": "Enviar mensaje"
+    },
+    "toast": {
+      "reportSent": "Su queja se ha enviado correctamente.",
+      "reportFailed": "No se pudo enviar su queja. Inténtelo de nuevo más tarde.",
+      "appointmentSent": "Su solicitud de cita se ha enviado correctamente.",
+      "appointmentFailed": "No se pudo enviar su solicitud de cita. Inténtelo de nuevo más tarde.",
+      "close": "Cerrar notificación"
     }
   },
   "appealSteps": {
@@ -905,7 +912,8 @@
         "az": "A-Z",
         "za": "Z-A"
       },
-      "results": "resultados"
+      "results": "resultados",
+      "toBePronounced": "Fallo por pronunciar"
     },
     "documents": {
       "civil": {

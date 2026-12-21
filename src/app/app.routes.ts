@@ -70,11 +70,8 @@ export const routes: Routes = [
   { path: 'filing', redirectTo: 'steps', pathMatch: 'full' },
   { path: 'appointment', redirectTo: 'steps', pathMatch: 'full' },
   { path: 'procedures', redirectTo: 'steps', pathMatch: 'full' },
-  {
-    path: 'process',
-    loadComponent: () => import('./pages/process/process.component').then(m => m.ProcessComponent),
-    data: { titleKey: 'process.title' }
-  },
+  // The old "Processus judiciaire" page was empty: send visitors to the real procedure page
+  { path: 'process', redirectTo: 'presentation/procedures', pathMatch: 'full' },
   {
     path: 'news/:id',
     loadComponent: () => import('./pages/news-detail/news-detail.component').then(m => m.NewsDetailComponent),

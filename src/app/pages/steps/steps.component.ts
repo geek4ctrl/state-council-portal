@@ -5,6 +5,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { I18nPipe } from '../../i18n/i18n.pipe';
+import { I18nService } from '../../i18n/i18n.service';
 import { FooterComponent } from '../../components/footer/footer.component';
 import emailjs from '@emailjs/browser';
 
@@ -37,7 +38,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
             type="button"
             class="toast-close"
             (click)="toastMessage.set(null)"
-            aria-label="Close notification"
+            [attr.aria-label]="'steps.toast.close' | i18n"
           >
             ✕
           </button>
@@ -522,7 +523,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
     /* Hero Section */
     .hero-section {
-      background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=800&fit=crop&q=80');
+      background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=800&fit=crop&auto=format&q=60');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -1399,6 +1400,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 })
 export class StepsComponent implements OnInit, AfterViewInit {
   private destroyRef = inject(DestroyRef);
+  private readonly i18n = inject(I18nService);
 
   activeTab = signal<'report' | 'appointment' | 'appeal'>('report');
   appealStepIds = ['1', '2', '3', '4', '5'];
@@ -1557,13 +1559,13 @@ export class StepsComponent implements OnInit, AfterViewInit {
         EMAILJS_PUBLIC_KEY,
       )
       .then(() => {
-        this.showToast('Your complaint has been sent successfully.', 'success');
+        this.showToast(this.i18n.translate('steps.toast.reportSent'), 'success');
         form.reset();
         this.selectedDepartmentReport.set('');
       })
       .catch((error) => {
         console.error('EmailJS error:', error);
-        this.showToast('Failed to send your complaint. Please try again later.', 'error');
+        this.showToast(this.i18n.translate('steps.toast.reportFailed'), 'error');
       })
       .finally(() => {
         this.isSendingReport.set(false);
@@ -1596,7 +1598,7 @@ export class StepsComponent implements OnInit, AfterViewInit {
         EMAILJS_PUBLIC_KEY,
       )
       .then(() => {
-        this.showToast('Your appointment request has been sent successfully.', 'success');
+        this.showToast(this.i18n.translate('steps.toast.appointmentSent'), 'success');
         form.reset();
         this.selectedDepartmentAppointment.set('');
         this.selectedMeeting.set('');
@@ -1604,7 +1606,7 @@ export class StepsComponent implements OnInit, AfterViewInit {
       })
       .catch((error) => {
         console.error('EmailJS error:', error);
-        this.showToast('Failed to send your appointment request. Please try again later.', 'error');
+        this.showToast(this.i18n.translate('steps.toast.appointmentFailed'), 'error');
       })
       .finally(() => {
         this.isSendingAppointment.set(false);

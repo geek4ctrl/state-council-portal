@@ -102,11 +102,11 @@
   "news": {
     "hero": {
       "title": "Sango na ba updates",
-      "body": "Boboto te ekoki kobima na ndenge mingi. Topesi yo nzela ya kopesa sango ya mabe nyonso."
+      "body": "Landa bomoi ya Conseil d'État : ba audiences, ba bikateli, makambo ya ebongiseli mpe ba communiqués ya leta."
     },
     "section": {
       "title": "Sango na ba updates",
-      "subtitle": "Bomoni eloko tosali"
+      "subtitle": "Sango ya sika ya Conseil d'État"
     },
     "insights": {
       "title": "Bilembo ya sango",
@@ -235,6 +235,13 @@
       },
       "message": "Message *",
       "submit": "Tindá message"
+    },
+    "toast": {
+      "reportSent": "Komplente na yo etindami malamu.",
+      "reportFailed": "Komplente na yo etindami te. Meka lisusu nsima.",
+      "appointmentSent": "Bosengi na yo ya rendez-vous etindami malamu.",
+      "appointmentFailed": "Bosengi na yo ya rendez-vous etindami te. Meka lisusu nsima.",
+      "close": "Kanga sango"
     }
   },
   "appealSteps": {
@@ -905,7 +912,8 @@
         "az": "A-Z",
         "za": "Z-A"
       },
-      "results": "biso"
+      "results": "biso",
+      "toBePronounced": "Bosambisi ekosomama"
     },
     "documents": {
       "civil": {

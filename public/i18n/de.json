@@ -102,11 +102,11 @@
   "news": {
     "hero": {
       "title": "News und Aktuelles",
-      "body": "Unrecht kann sich in unserer Gesellschaft auf viele Arten zeigen. Wir geben Ihnen die Möglichkeit, alle Formen von Missbrauch zu melden."
+      "body": "Verfolgen Sie das Geschehen am Staatsrat: Sitzungen, Entscheidungen, institutionelle Ereignisse und offizielle Mitteilungen."
     },
     "section": {
       "title": "News & aktuelles",
-      "subtitle": "Vision macht uns aus"
+      "subtitle": "Die neuesten Nachrichten des Staatsrats"
     },
     "insights": {
       "title": "News-einblicke",
@@ -235,6 +235,13 @@
       },
       "message": "Nachricht *",
       "submit": "Nachricht senden"
+    },
+    "toast": {
+      "reportSent": "Ihre Beschwerde wurde erfolgreich gesendet.",
+      "reportFailed": "Ihre Beschwerde konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
+      "appointmentSent": "Ihre Terminanfrage wurde erfolgreich gesendet.",
+      "appointmentFailed": "Ihre Terminanfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
+      "close": "Benachrichtigung schließen"
     }
   },
   "appealSteps": {
@@ -905,7 +912,8 @@
         "az": "A-Z",
         "za": "Z-A"
       },
-      "results": "Ergebnisse"
+      "results": "Ergebnisse",
+      "toBePronounced": "Urteilsverkündung"
     },
     "documents": {
       "civil": {
