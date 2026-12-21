@@ -26,7 +26,7 @@
       "international": "Relaciones Internacionales",
       "audiences": "Audiencias",
       "steps": "Pasos",
-      "publications": "Publicaciones del Consejo de Estado",
+      "publications": "Publicaciones y Decisiones",
       "bookAppointment": "Reservar cita",
       "news": "Noticias"
     }
@@ -784,7 +784,19 @@
     "recent": {
       "title": "Extractos de funciones recientes",
       "subtitle": "Últimos extractos de audiencia",
-      "empty": "No hay extractos de rol disponibles en este momento."
+      "empty": "No hay extractos de rol disponibles en este momento.",
+      "searchPlaceholder": "Buscar un extracto...",
+      "searchLabel": "Buscar extractos",
+      "clearSearch": "Borrar búsqueda",
+      "pageSizeLabel": "Mostrar",
+      "sortLabel": "Ordenar por",
+      "sort": {
+        "newest": "Más reciente",
+        "oldest": "Más antiguo",
+        "az": "A-Z",
+        "za": "Z-A"
+      },
+      "results": "resultados"
     },
     "documents": {
       "civil": {
@@ -1084,6 +1096,34 @@
   "publications": {
     "download": "Descargar",
     "officialGazette": "Boletín Oficial",
-    "heroBody": "Consulte y descargue las publicaciones oficiales del Consejo de Estado."
+    "heroBody": "Consulte y descargue las publicaciones oficiales del Consejo de Estado.",
+    "tabs": {
+      "label": "Categorías de publicaciones",
+      "publications": "Publicaciones",
+      "decisions": "Decisiones"
+    },
+    "decisions": {
+      "empty": {
+        "title": "No hay decisiones disponibles",
+        "body": "Las decisiones judiciales se publicarán aquí próximamente."
+      },
+      "searchPlaceholder": "Buscar una decisión...",
+      "searchLabel": "Buscar decisiones",
+      "clearSearch": "Borrar búsqueda",
+      "pageSizeLabel": "Mostrar",
+      "sortLabel": "Ordenar por",
+      "sort": {
+        "newest": "Más reciente",
+        "oldest": "Más antiguo",
+        "az": "A-Z",
+        "za": "Z-A"
+      },
+      "results": "resultados",
+      "pagination": {
+        "previous": "Anterior",
+        "next": "Siguiente",
+        "page": "Página {{page}}"
+      }
+    }
   }
 }

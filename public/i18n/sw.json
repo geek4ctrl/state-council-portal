@@ -26,7 +26,7 @@
       "international": "Mahusiano ya Kimataifa",
       "audiences": "Vikao",
       "steps": "Hatua",
-      "publications": "Machapisho ya Baraza la Nchi",
+      "publications": "Machapisho na Maamuzi",
       "bookAppointment": "Weka Miadi",
       "news": "Habari"
     },
@@ -901,6 +901,18 @@
       "title": "Dondoo za orodha za karibuni",
       "subtitle": "Dondoo za karibuni za kusikilizwa",
       "empty": "Hakuna dondoo za orodha zinazopatikana kwa sasa.",
+      "searchPlaceholder": "Tafuta dondoo...",
+      "searchLabel": "Tafuta dondoo",
+      "clearSearch": "Futa utafutaji",
+      "pageSizeLabel": "Onyesha",
+      "sortLabel": "Panga kwa",
+      "sort": {
+        "newest": "Mpya zaidi",
+        "oldest": "Zamani zaidi",
+        "az": "A-Z",
+        "za": "Z-A"
+      },
+      "results": "matokeo",
       "toBePronounced": "Hukumu kutolewa"
     },
     "documents": {
@@ -1213,7 +1225,35 @@
   "publications": {
     "download": "Pakua",
     "officialGazette": "Gazeti la Serikali",
-    "heroBody": "Tazama na pakua machapisho rasmi ya Baraza la Nchi."
+    "heroBody": "Tazama na pakua machapisho rasmi ya Baraza la Nchi.",
+    "tabs": {
+      "label": "Makundi ya machapisho",
+      "publications": "Machapisho",
+      "decisions": "Maamuzi"
+    },
+    "decisions": {
+      "empty": {
+        "title": "Hakuna maamuzi yaliyopatikana",
+        "body": "Maamuzi ya mahakama yatachapishwa hapa hivi karibuni."
+      },
+      "searchPlaceholder": "Tafuta uamuzi...",
+      "searchLabel": "Tafuta maamuzi",
+      "clearSearch": "Futa utafutaji",
+      "pageSizeLabel": "Onyesha",
+      "sortLabel": "Panga kwa",
+      "sort": {
+        "newest": "Mpya zaidi",
+        "oldest": "Zamani zaidi",
+        "az": "A-Z",
+        "za": "Z-A"
+      },
+      "results": "matokeo",
+      "pagination": {
+        "previous": "Ulivyotangulia",
+        "next": "Ijayo",
+        "page": "Ukurasa {{page}}"
+      }
+    }
   },
   "proceduresPage": {
     "title": "Taratibu mbele ya Baraza la Nchi",

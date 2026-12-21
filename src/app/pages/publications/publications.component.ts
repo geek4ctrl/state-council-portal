@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { I18nPipe } from '../../i18n/i18n.pipe';
+import { DECISIONS } from './decisions.data';
 
 @Component({
   selector: 'app-publications',
@@ -25,7 +26,31 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
 
       <section class="publications-section">
         <div class="container">
-          <article class="publication-card">
+          <div class="publications-tabs" role="tablist" [attr.aria-label]="'publications.tabs.label' | i18n">
+            <button
+              type="button"
+              class="publications-tab"
+              role="tab"
+              [class.active]="activeTab() === 'publications'"
+              [attr.aria-selected]="activeTab() === 'publications'"
+              (click)="activeTab.set('publications')"
+            >
+              {{ 'publications.tabs.publications' | i18n }}
+            </button>
+            <button
+              type="button"
+              class="publications-tab"
+              role="tab"
+              [class.active]="activeTab() === 'decisions'"
+              [attr.aria-selected]="activeTab() === 'decisions'"
+              (click)="activeTab.set('decisions')"
+            >
+              {{ 'publications.tabs.decisions' | i18n }}
+            </button>
+          </div>
+
+          @if (activeTab() === 'publications') {
+            <article class="publication-card">
             <div class="pub-icon-col">
               <div class="pub-doc-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -60,6 +85,161 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
               <span>{{ 'publications.download' | i18n }}</span>
             </a>
           </article>
+          }
+
+          @if (activeTab() === 'decisions') {
+            @if (decisions.length > 0) {
+              <div class="decisions-controls">
+                <div class="decisions-search">
+                  <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input
+                    type="search"
+                    [attr.placeholder]="'publications.decisions.searchPlaceholder' | i18n"
+                    [value]="searchQuery()"
+                    (input)="searchQuery.set($any($event.target).value)"
+                    [attr.aria-label]="'publications.decisions.searchLabel' | i18n"
+                  />
+                  @if (searchQuery()) {
+                    <button
+                      type="button"
+                      class="clear-search"
+                      (click)="searchQuery.set('')"
+                      [attr.aria-label]="'publications.decisions.clearSearch' | i18n"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                      </svg>
+                    </button>
+                  }
+                </div>
+
+                <div class="decisions-sort">
+                  <label for="decisions-sort">{{ 'publications.decisions.sortLabel' | i18n }}</label>
+                  <select
+                    id="decisions-sort"
+                    [value]="sortOrder()"
+                    (change)="sortOrder.set($any($event.target).value)"
+                    [attr.aria-label]="'publications.decisions.sortLabel' | i18n"
+                  >
+                    <option value="newest">{{ 'publications.decisions.sort.newest' | i18n }}</option>
+                    <option value="oldest">{{ 'publications.decisions.sort.oldest' | i18n }}</option>
+                    <option value="az">{{ 'publications.decisions.sort.az' | i18n }}</option>
+                    <option value="za">{{ 'publications.decisions.sort.za' | i18n }}</option>
+                  </select>
+                </div>
+
+                <div class="decisions-page-size">
+                  <label for="decisions-page-size">{{ 'publications.decisions.pageSizeLabel' | i18n }}</label>
+                  <select
+                    id="decisions-page-size"
+                    [value]="pageSize()"
+                    (change)="pageSize.set(+$any($event.target).value)"
+                    [attr.aria-label]="'publications.decisions.pageSizeLabel' | i18n"
+                  >
+                    @for (size of pageSizeOptions; track size) {
+                      <option [value]="size">{{ size }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <p class="decisions-count" aria-live="polite">
+                {{ filteredDecisions().length }} {{ 'publications.decisions.results' | i18n }}
+              </p>
+
+              <div class="decisions-grid">
+                @for (decision of paginatedDecisions(); track decision.fileName) {
+                  <article class="decision-card">
+                    <div class="decision-preview">
+                      <svg class="docx-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M38 8H16a4 4 0 0 0-4 4v40a4 4 0 0 0 4 4h32a4 4 0 0 0 4-4V24L38 8z" />
+                        <polyline points="38 8 38 24 52 24" />
+                        <line x1="20" y1="36" x2="44" y2="36" />
+                        <line x1="20" y1="42" x2="44" y2="42" />
+                        <line x1="20" y1="48" x2="34" y2="48" />
+                      </svg>
+                      <span class="decision-label">{{ decision.label }}</span>
+                    </div>
+                    <div class="decision-info">
+                      <h3>{{ decision.title }}</h3>
+                      <a
+                        class="download-btn"
+                        [href]="decision.href"
+                        [attr.download]="decision.fileName"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {{ 'publications.download' | i18n }}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                      </a>
+                    </div>
+                  </article>
+                }
+              </div>
+
+              @if (totalPages() > 1) {
+                <nav class="decisions-pagination" aria-label="Pagination des décisions">
+                  <button
+                    type="button"
+                    class="pagination-btn pagination-prev"
+                    [disabled]="currentPage() === 1"
+                    (click)="previousPage()"
+                    [attr.aria-label]="'publications.decisions.pagination.previous' | i18n"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                    {{ 'publications.decisions.pagination.previous' | i18n }}
+                  </button>
+
+                  <div class="pagination-pages">
+                    @for (item of pageItems(); track $index) {
+                      @if (item.type === 'ellipsis') {
+                        <span class="pagination-ellipsis" aria-hidden="true">...</span>
+                      } @else {
+                        <button
+                          type="button"
+                          class="pagination-page"
+                          [class.active]="currentPage() === item.value"
+                          (click)="goToPage(item.value)"
+                          [attr.aria-label]="'publications.decisions.pagination.page' | i18n: { page: item.value }"
+                          [attr.aria-current]="currentPage() === item.value ? 'page' : null"
+                        >
+                          {{ item.value }}
+                        </button>
+                      }
+                    }
+                  </div>
+
+                  <button
+                    type="button"
+                    class="pagination-btn pagination-next"
+                    [disabled]="currentPage() === totalPages()"
+                    (click)="nextPage()"
+                    [attr.aria-label]="'publications.decisions.pagination.next' | i18n"
+                  >
+                    {{ 'publications.decisions.pagination.next' | i18n }}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                </nav>
+              }
+            } @else {
+              <div class="decisions-empty" role="status" aria-live="polite">
+                <h3>{{ 'publications.decisions.empty.title' | i18n }}</h3>
+                <p>{{ 'publications.decisions.empty.body' | i18n }}</p>
+              </div>
+            }
+          }
         </div>
       </section>
 
@@ -122,6 +302,52 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
       .publications-section {
         padding: 72px 0 96px;
         background: linear-gradient(180deg, #f0f4f8 0%, #e8eef5 100%);
+      }
+
+      /* Tabs */
+      .publications-tabs {
+        display: flex;
+        justify-content: flex-start;
+        gap: 12px;
+        margin-bottom: 40px;
+        border-bottom: 2px solid rgba(26, 41, 66, 0.1);
+        padding-bottom: 0;
+      }
+
+      .publications-tab {
+        position: relative;
+        background: transparent;
+        border: none;
+        padding: 14px 28px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #6b7280;
+        cursor: pointer;
+        transition: color 0.25s ease;
+      }
+
+      .publications-tab::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: #1f9bd9;
+        transform: scaleX(0);
+        transition: transform 0.25s ease;
+      }
+
+      .publications-tab:hover {
+        color: #1a2942;
+      }
+
+      .publications-tab.active {
+        color: #1f9bd9;
+      }
+
+      .publications-tab.active::after {
+        transform: scaleX(1);
       }
 
       .publication-card {
@@ -252,6 +478,396 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
         box-shadow: 0 12px 28px rgba(31, 155, 217, 0.45);
       }
 
+      .decisions-empty {
+        text-align: center;
+        padding: 48px 24px;
+        border: 1px solid rgba(26, 41, 66, 0.12);
+        border-radius: 20px;
+        background: #ffffff;
+        box-shadow:
+          0 1px 2px rgba(15, 23, 42, 0.04),
+          0 8px 24px rgba(15, 23, 42, 0.08),
+          0 24px 48px rgba(15, 23, 42, 0.06);
+      }
+
+      .decisions-empty h3 {
+        margin: 0 0 10px 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #1a1a1a;
+        letter-spacing: 0.5px;
+      }
+
+      .decisions-empty p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* Decisions Controls */
+      .decisions-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .decisions-search {
+        position: relative;
+        flex: 1;
+        min-width: 260px;
+        max-width: 480px;
+      }
+
+      .decisions-search .search-icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        color: #6b7280;
+        pointer-events: none;
+      }
+
+      .decisions-search input {
+        width: 100%;
+        padding: 12px 42px;
+        border-radius: 999px;
+        border: 1px solid rgba(26, 41, 66, 0.15);
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .decisions-search input:focus {
+        border-color: #1f9bd9;
+        box-shadow: 0 0 0 3px rgba(31, 155, 217, 0.12);
+      }
+
+      .decisions-search input::placeholder {
+        color: #9ca3af;
+      }
+
+      .clear-search {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        padding: 6px;
+        cursor: pointer;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .clear-search svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .clear-search:hover {
+        background: rgba(26, 41, 66, 0.08);
+        color: #1a2942;
+      }
+
+      .decisions-sort {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .decisions-sort label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #4b5563;
+        white-space: nowrap;
+      }
+
+      .decisions-sort select {
+        padding: 10px 36px 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(26, 41, 66, 0.15);
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .decisions-sort select:focus {
+        border-color: #1f9bd9;
+        box-shadow: 0 0 0 3px rgba(31, 155, 217, 0.12);
+      }
+
+      .decisions-page-size {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .decisions-page-size label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #4b5563;
+        white-space: nowrap;
+      }
+
+      .decisions-page-size select {
+        padding: 10px 36px 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(26, 41, 66, 0.15);
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .decisions-page-size select:focus {
+        border-color: #1f9bd9;
+        box-shadow: 0 0 0 3px rgba(31, 155, 217, 0.12);
+      }
+
+      .decisions-count {
+        margin: 0 0 20px;
+        font-size: 0.9rem;
+        color: #6b7280;
+        font-weight: 500;
+      }
+
+      /* Decisions Grid */
+      .decisions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 24px;
+      }
+
+      .decision-card {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 22px 24px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: #ffffff;
+        box-shadow:
+          0 1px 2px rgba(15, 23, 42, 0.04),
+          0 8px 24px rgba(15, 23, 42, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .decision-card:hover {
+        transform: translateY(-3px);
+        box-shadow:
+          0 1px 2px rgba(15, 23, 42, 0.04),
+          0 12px 32px rgba(15, 23, 42, 0.12);
+      }
+
+      .decision-preview {
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 72px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #e8f4fd, #d0eaf9);
+        border: 1px solid rgba(31, 155, 217, 0.2);
+        color: #1f9bd9;
+        gap: 4px;
+      }
+
+      .decision-preview .docx-icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      .decision-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: #1a5fa8;
+      }
+
+      .decision-info {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .decision-info h3 {
+        margin: 0;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: #0f172a;
+        line-height: 1.45;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .download-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0.65rem 1.2rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #1f9bd9, #1a5fa8);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        box-shadow: 0 6px 16px rgba(31, 155, 217, 0.3);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+        align-self: flex-start;
+      }
+
+      .download-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .download-btn:hover {
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(31, 155, 217, 0.4);
+      }
+
+      /* Decisions Pagination */
+      .decisions-pagination {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 40px;
+        padding: 8px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid rgba(26, 41, 66, 0.08);
+        box-shadow:
+          0 1px 2px rgba(15, 23, 42, 0.04),
+          0 8px 24px rgba(15, 23, 42, 0.08);
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 100%;
+      }
+
+      .pagination-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: none;
+        background: transparent;
+        color: #4b5563;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .pagination-btn:hover:not(:disabled) {
+        background: #e8f4fd;
+        color: #1a5fa8;
+      }
+
+      .pagination-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .pagination-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .pagination-pages {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .pagination-pages::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pagination-page {
+        min-width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: none;
+        background: transparent;
+        color: #4b5563;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      }
+
+      .pagination-page:hover:not(.active) {
+        background: #e8f4fd;
+        color: #1a5fa8;
+      }
+
+      .pagination-page.active {
+        background: linear-gradient(135deg, #1f9bd9, #1a5fa8);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(31, 155, 217, 0.35);
+        transform: scale(1.05);
+      }
+
+      .pagination-ellipsis {
+        width: 28px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #9ca3af;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        user-select: none;
+      }
+
       @media (max-width: 900px) {
         .hero-grid {
           grid-template-columns: 1fr;
@@ -285,6 +901,66 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
           width: 100%;
           justify-content: center;
         }
+
+        .publications-tabs {
+          gap: 8px;
+        }
+
+        .publications-tab {
+          padding: 12px 18px;
+          font-size: 0.9rem;
+        }
+
+        .decisions-controls {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .decisions-search {
+          max-width: 100%;
+        }
+
+        .decisions-sort {
+          justify-content: space-between;
+        }
+
+        .decisions-page-size {
+          justify-content: space-between;
+        }
+
+        .decisions-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .decision-card {
+          padding: 18px 20px;
+        }
+
+        .decision-info h3 {
+          font-size: 0.88rem;
+        }
+
+        .decisions-pagination {
+          gap: 4px;
+          padding: 6px;
+        }
+
+        .pagination-btn {
+          padding: 8px 12px;
+          font-size: 0.8rem;
+        }
+
+        .pagination-page {
+          min-width: 32px;
+          height: 32px;
+          font-size: 0.85rem;
+        }
+
+        .pagination-ellipsis {
+          width: 24px;
+          height: 32px;
+        }
       }
 
       /* ── Dark Mode ── */
@@ -296,10 +972,149 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
       :host-context([data-theme="dark"]) .pub-doc-icon { background: linear-gradient(135deg, rgba(79,195,247,0.12), rgba(79,195,247,0.06)); border-color: rgba(79,195,247,0.25); color: #4fc3f7; }
       :host-context([data-theme="dark"]) .badge-pdf { background: rgba(248,81,73,0.1); color: #f85149; border-color: rgba(248,81,73,0.2); }
       :host-context([data-theme="dark"]) .badge-official { background: rgba(79,195,247,0.08); color: #4fc3f7; border-color: rgba(79,195,247,0.2); }
+      :host-context([data-theme="dark"]) .publications-tab { color: #8899aa; }
+      :host-context([data-theme="dark"]) .publications-tab:hover { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .publications-tab.active { color: #4fc3f7; }
+      :host-context([data-theme="dark"]) .publications-tabs { border-bottom-color: rgba(240,246,252,0.1); }
+      :host-context([data-theme="dark"]) .decisions-empty { background: #243447; border-color: rgba(240,246,252,0.1); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+      :host-context([data-theme="dark"]) .decisions-empty h3 { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .decisions-empty p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .decision-card { background: #243447; border-color: rgba(79, 195, 247, 0.1); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+      :host-context([data-theme="dark"]) .decision-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+      :host-context([data-theme="dark"]) .decision-info h3 { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .decision-preview { background: linear-gradient(135deg, rgba(79,195,247,0.12), rgba(79,195,247,0.06)); border-color: rgba(79,195,247,0.25); color: #4fc3f7; }
+      :host-context([data-theme="dark"]) .decision-label { color: #4fc3f7; }
+      :host-context([data-theme="dark"]) .decisions-search input { background: #243447; border-color: rgba(240,246,252,0.15); color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .decisions-search input::placeholder { color: #8899aa; }
+      :host-context([data-theme="dark"]) .decisions-search .search-icon { color: #8899aa; }
+      :host-context([data-theme="dark"]) .clear-search { color: #8899aa; }
+      :host-context([data-theme="dark"]) .clear-search:hover { background: rgba(240,246,252,0.08); color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .decisions-sort label { color: #b0c4d4; }
+      :host-context([data-theme="dark"]) .decisions-sort select { background: #243447; border-color: rgba(240,246,252,0.15); color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .decisions-page-size label { color: #b0c4d4; }
+      :host-context([data-theme="dark"]) .decisions-page-size select { background: #243447; border-color: rgba(240,246,252,0.15); color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .decisions-count { color: #8899aa; }
+      :host-context([data-theme="dark"]) .decisions-pagination { background: #243447; border-color: rgba(240,246,252,0.1); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+      :host-context([data-theme="dark"]) .pagination-btn { background: transparent; color: #b0c4d4; }
+      :host-context([data-theme="dark"]) .pagination-btn:hover:not(:disabled) { background: rgba(79,195,247,0.12); color: #4fc3f7; }
+      :host-context([data-theme="dark"]) .pagination-page { background: transparent; color: #b0c4d4; }
+      :host-context([data-theme="dark"]) .pagination-page:hover:not(.active) { background: rgba(79,195,247,0.12); color: #4fc3f7; }
+      :host-context([data-theme="dark"]) .pagination-page.active { background: linear-gradient(135deg, #1f9bd9, #4fc3f7); color: #ffffff; box-shadow: 0 4px 12px rgba(31, 155, 217, 0.35); }
+      :host-context([data-theme="dark"]) .pagination-ellipsis { color: #8899aa; }
     `,
   ],
 })
 export class PublicationsComponent {
+  activeTab = signal<'publications' | 'decisions'>('publications');
+  protected readonly decisions = DECISIONS;
+  searchQuery = signal('');
+  sortOrder = signal<'newest' | 'oldest' | 'az' | 'za'>('newest');
+  currentPage = signal(1);
+  pageSize = signal(10);
+  protected readonly pageSizeOptions = [10, 20, 30, 40, 50];
+
+  constructor() {
+    effect(() => {
+      // Reset to first page when search, sort, or page size changes
+      this.searchQuery();
+      this.sortOrder();
+      this.pageSize();
+      this.currentPage.set(1);
+    });
+  }
+
+  protected readonly filteredDecisions = computed(() => {
+    const query = this.searchQuery().trim().toLowerCase();
+    let filtered = query
+      ? this.decisions.filter((d) => d.title.toLowerCase().includes(query) || d.fileName.toLowerCase().includes(query))
+      : [...this.decisions];
+
+    switch (this.sortOrder()) {
+      case 'az':
+        filtered.sort((a, b) => a.title.localeCompare(b.title));
+        break;
+      case 'za':
+        filtered.sort((a, b) => b.title.localeCompare(a.title));
+        break;
+      case 'oldest':
+        filtered.sort((a, b) => a.title.localeCompare(b.title));
+        break;
+      case 'newest':
+      default:
+        filtered.sort((a, b) => b.title.localeCompare(a.title));
+        break;
+    }
+
+    return filtered;
+  });
+
+  protected readonly totalPages = computed(() =>
+    Math.ceil(this.filteredDecisions().length / this.pageSize()) || 1
+  );
+
+  protected readonly paginatedDecisions = computed(() => {
+    const start = (this.currentPage() - 1) * this.pageSize();
+    return this.filteredDecisions().slice(start, start + this.pageSize());
+  });
+
+  protected readonly pageItems = computed(() => {
+    const total = this.totalPages();
+    const current = this.currentPage();
+    const siblingCount = 1;
+    const items: Array<{ type: 'page'; value: number } | { type: 'ellipsis' }> = [];
+
+    const addPage = (page: number) => items.push({ type: 'page', value: page });
+    const addEllipsis = () => {
+      if (items.length === 0 || items[items.length - 1].type !== 'ellipsis') {
+        items.push({ type: 'ellipsis' });
+      }
+    };
+
+    for (let page = 1; page <= total; page++) {
+      const isFirst = page === 1;
+      const isLast = page === total;
+      const isCurrent = page === current;
+      const isSibling = page >= current - siblingCount && page <= current + siblingCount;
+
+      if (isFirst || isLast || isCurrent || isSibling) {
+        addPage(page);
+      } else if (
+        (page === 2 && current > siblingCount + 3) ||
+        (page === total - 1 && current < total - siblingCount - 2)
+      ) {
+        // Skip pages that will be replaced by ellipsis near first/last
+      } else if (
+        page < current - siblingCount &&
+        page > 1 &&
+        (items.length === 0 || items[items.length - 1].type === 'page')
+      ) {
+        addEllipsis();
+      } else if (
+        page > current + siblingCount &&
+        page < total &&
+        (items.length === 0 || items[items.length - 1].type === 'page')
+      ) {
+        addEllipsis();
+      }
+    }
+
+    return items;
+  });
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.totalPages()) {
+      this.currentPage.set(page);
+    }
+  }
+
+  previousPage(): void {
+    this.goToPage(this.currentPage() - 1);
+  }
+
+  nextPage(): void {
+    this.goToPage(this.currentPage() + 1);
+  }
+
   protected readonly publication = {
     title: 'J.O. n° spécial du 26 février 2026 - RITE.097',
     fileName: 'J.O. n° spécial du 26 février 2026_RITE.097 (1).pdf',

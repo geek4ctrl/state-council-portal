@@ -26,7 +26,7 @@
       "international": "Boyokani ya mokili",
       "audiences": "Makikao",
       "steps": "Bitini",
-      "publications": "Mikanda ya Conseil d'État",
+      "publications": "Mikanda na Biamu",
       "bookAppointment": "Bongisa lukutakanu",
       "news": "Bansangu"
     },
@@ -901,6 +901,18 @@
       "title": "Biteni ya liste ya sika",
       "subtitle": "Biteni ya koyoka ya sika",
       "empty": "Ezali na biteni ya liste te sik'oyo.",
+      "searchPlaceholder": "Sosa motuya...",
+      "searchLabel": "Sosa biteni",
+      "clearSearch": "Lukula kusosa",
+      "pageSizeLabel": "Ndimbila",
+      "sortLabel": "Panga na",
+      "sort": {
+        "newest": "Ya nza",
+        "oldest": "Ya kala",
+        "az": "A-Z",
+        "za": "Z-A"
+      },
+      "results": "bio",
       "toBePronounced": "Nzengolo ta tangwa"
     },
     "documents": {
@@ -1213,7 +1225,35 @@
   "publications": {
     "download": "Telecharger",
     "officialGazette": "Journal Officiel",
-    "heroBody": "Keba ne u telecharge mafundishe ya Conseil d'État."
+    "heroBody": "Keba ne u telecharge mafundishe ya Conseil d'État.",
+    "tabs": {
+      "label": "Mikanda na biamu",
+      "publications": "Mikanda",
+      "decisions": "Biamu"
+    },
+    "decisions": {
+      "empty": {
+        "title": "Biamu ve",
+        "body": "Biamu ya tribunal kianso kia buna awa vana mafutila mabi."
+      },
+      "searchPlaceholder": "Sosa mbanza...",
+      "searchLabel": "Sosa mabanza",
+      "clearSearch": "Lukula kusosa",
+      "pageSizeLabel": "Ndimbila",
+      "sortLabel": "Panga na",
+      "sort": {
+        "newest": "Ya nza",
+        "oldest": "Ya kala",
+        "az": "A-Z",
+        "za": "Z-A"
+      },
+      "results": "bio",
+      "pagination": {
+        "previous": "Oyo yantu",
+        "next": "Oyo yinda",
+        "page": "Lutiti {{page}}"
+      }
+    }
   },
   "proceduresPage": {
     "title": "Procédures devant le Conseil d'Etat",

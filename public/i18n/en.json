@@ -26,7 +26,7 @@
       "international": "International Relations",
       "audiences": "Audiences",
       "steps": "Steps",
-      "publications": "State Council Publications",
+      "publications": "Publications and Decisions",
       "bookAppointment": "Book Appointment",
       "news": "News"
     },
@@ -897,6 +897,18 @@
       "title": "Recent role excerpts",
       "subtitle": "Latest hearing excerpts",
       "empty": "No role excerpts are available at this time.",
+      "searchPlaceholder": "Search for an excerpt...",
+      "searchLabel": "Search excerpts",
+      "clearSearch": "Clear search",
+      "pageSizeLabel": "Show",
+      "sortLabel": "Sort by",
+      "sort": {
+        "newest": "Newest",
+        "oldest": "Oldest",
+        "az": "A-Z",
+        "za": "Z-A"
+      },
+      "results": "results",
       "toBePronounced": "Judgment to be delivered"
     },
     "documents": {
@@ -1209,7 +1221,35 @@
   "publications": {
     "download": "Download",
     "officialGazette": "Official Gazette",
-    "heroBody": "Consult and download the official publications of the State Council."
+    "heroBody": "Consult and download the official publications of the State Council.",
+    "tabs": {
+      "label": "Publication categories",
+      "publications": "Publications",
+      "decisions": "Decisions"
+    },
+    "decisions": {
+      "empty": {
+        "title": "No decisions available",
+        "body": "Court decisions will be published here soon."
+      },
+      "searchPlaceholder": "Search for a decision...",
+      "searchLabel": "Search decisions",
+      "clearSearch": "Clear search",
+      "pageSizeLabel": "Show",
+      "sortLabel": "Sort by",
+      "sort": {
+        "newest": "Newest",
+        "oldest": "Oldest",
+        "az": "A-Z",
+        "za": "Z-A"
+      },
+      "results": "results",
+      "pagination": {
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {{page}}"
+      }
+    }
   },
   "proceduresPage": {
     "title": "Procedures before the State Council",

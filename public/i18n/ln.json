@@ -26,7 +26,7 @@
       "international": "Boyokani ya mokili mobimba",
       "audiences": "Makikao",
       "steps": "Etape",
-      "publications": "Mikanda ya Conseil d'État",
+      "publications": "Mikanda na Bambanda",
       "bookAppointment": "Bokanda rendez-vous",
       "news": "Sango"
     },
@@ -901,6 +901,18 @@
       "title": "Biteni ya liste ya sika",
       "subtitle": "Biteni ya koyoka ya sika",
       "empty": "Ezali na biteni ya liste te sik'oyo.",
+      "searchPlaceholder": "Luka motuya...",
+      "searchLabel": "Luka biteni",
+      "clearSearch": "Longola boluki",
+      "pageSizeLabel": "Lakisa",
+      "sortLabel": "Pona na",
+      "sort": {
+        "newest": "Ya sika",
+        "oldest": "Ya kala",
+        "az": "A-Z",
+        "za": "Z-A"
+      },
+      "results": "biso",
       "toBePronounced": "Bosambisi ekosomama"
     },
     "documents": {
@@ -1213,7 +1225,35 @@
   "publications": {
     "download": "Telecharger",
     "officialGazette": "Journal Officiel",
-    "heroBody": "Tala ne u télécharge maboko ya Conseil d'État."
+    "heroBody": "Tala ne u télécharge maboko ya Conseil d'État.",
+    "tabs": {
+      "label": "Mikanda na bambanda",
+      "publications": "Mikanda",
+      "decisions": "Bambanda"
+    },
+    "decisions": {
+      "empty": {
+        "title": "Bambanda ezali te",
+        "body": "Bambanda ya cour ekopona awa na kati ya ntango moke."
+      },
+      "searchPlaceholder": "Luka mokano...",
+      "searchLabel": "Luka mikanisi",
+      "clearSearch": "Longola boluki",
+      "pageSizeLabel": "Lakisa",
+      "sortLabel": "Pona na",
+      "sort": {
+        "newest": "Ya sika",
+        "oldest": "Ya kala",
+        "az": "A-Z",
+        "za": "Z-A"
+      },
+      "results": "biso",
+      "pagination": {
+        "previous": "Oyo elongi",
+        "next": "Oyo ekoya",
+        "page": "Lokasa {{page}}"
+      }
+    }
   },
   "proceduresPage": {
     "title": "Mibeko ya kosala liboso ya Conseil d'Etat",
