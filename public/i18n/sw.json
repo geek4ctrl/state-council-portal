@@ -622,6 +622,11 @@
           "title": "Muundo huru",
           "body": "Likiundwa na mahakimu na maafisa wakuu wa serikali, hutenda kwa haki na kwa uhuru kamili."
         }
+      },
+      "aside": {
+        "title": "Kulielewa Baraza la Serikali",
+        "body": "Kuishauri Serikali, kuamua migogoro na utawala na kulinda haki za raia: fahamu kwa haraka jukumu la mahakama kuu ya kiutawala nchini.",
+        "cta": "Fahamu taasisi hii"
       }
     }
   },

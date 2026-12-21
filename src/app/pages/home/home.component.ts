@@ -221,72 +221,85 @@ type HighchartsStatic = typeof import('highcharts');
       <!-- ═══ FEATURE IMAGE ═══ -->
       <section class="feature-img-section">
         <div class="container">
-          <article #ceCard class="ce-card" aria-labelledby="ce-card-title">
-            <header class="ce-head">
-              <div class="ce-eyebrow">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" /></svg>
-                {{ 'home.explainer.eyebrow' | i18n }}
+          <div #ceLayout class="ce-layout">
+            <article class="ce-card" aria-labelledby="ce-card-title">
+              <header class="ce-head">
+                <div class="ce-eyebrow">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" /></svg>
+                  {{ 'home.explainer.eyebrow' | i18n }}
+                </div>
+                <h2 id="ce-card-title" class="ce-title">{{ 'home.explainer.title' | i18n }}</h2>
+                <p class="ce-subtitle">{{ 'home.explainer.subtitle' | i18n }}</p>
+              </header>
+              <div class="ce-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+
+              <div class="ce-body">
+                <section class="ce-def">
+                  <div class="ce-def-text">
+                    <div class="ce-label">{{ 'home.explainer.definitionLabel' | i18n }}</div>
+                    <p>{{ 'home.explainer.definitionLead' | i18n }}<strong>{{ 'home.explainer.definitionStrong' | i18n }}</strong>{{ 'home.explainer.definitionTail' | i18n }}</p>
+                  </div>
+                  <div class="ce-mission">
+                    <div class="ce-mission-cap">{{ 'home.explainer.missionCaption' | i18n }}</div>
+                    <span class="ce-pill ce-pill-a">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg>
+                      {{ 'home.explainer.missionAdvise' | i18n }}
+                    </span>
+                    <span class="ce-pill ce-pill-b">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6M11 7l6 6M8 10l6-6M14 16l6-6M12 12L4 20" /></svg>
+                      {{ 'home.explainer.missionJudge' | i18n }}
+                    </span>
+                  </div>
+                </section>
+
+                <ol class="ce-list">
+                  <li class="ce-item ce-c1">
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="14.5" r="2.3" /><path d="M1 22.5v-1a4 4 0 0 1 8 0v1" /><circle cx="19" cy="14.5" r="2.3" /><path d="M15 22.5v-1a4 4 0 0 1 8 0v1" /><path d="M2.5 1.5h6A1.5 1.5 0 0 1 10 3v2.5A1.5 1.5 0 0 1 8.5 7H6l-2 2V7h-1.5A1.5 1.5 0 0 1 1 5.5V3a1.5 1.5 0 0 1 1.5-1.5z" /><path d="M15.5 3.5h6A1.5 1.5 0 0 1 23 5v2.5A1.5 1.5 0 0 1 21.5 9H20v2l-2-2h-2.5A1.5 1.5 0 0 1 14 7.5V5a1.5 1.5 0 0 1 1.5-1.5z" /></svg></div>
+                    <div class="ce-text">
+                      <h3>{{ 'home.explainer.items.1.title' | i18n }}</h3>
+                      <p>{{ 'home.explainer.items.1.body' | i18n }}</p>
+                    </div>
+                    <div class="ce-num" aria-hidden="true">01</div>
+                  </li>
+                  <li class="ce-item ce-c2">
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18" /><path d="M4 10h16" /><path d="M12 3l8 4H4z" /><path d="M6 10v8M10 10v8M14 10v8M18 10v8" /></svg></div>
+                    <div class="ce-text">
+                      <h3>{{ 'home.explainer.items.2.title' | i18n }}</h3>
+                      <p>{{ 'home.explainer.items.2.body' | i18n }}</p>
+                    </div>
+                    <div class="ce-num" aria-hidden="true">02</div>
+                  </li>
+                  <li class="ce-item ce-c3">
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" /><path d="M7 21h10" /><path d="M5 7h14" /><path d="M5 7l-3 7a3 3 0 0 0 6 0z" /><path d="M19 7l-3 7a3 3 0 0 0 6 0z" /></svg></div>
+                    <div class="ce-text">
+                      <h3>{{ 'home.explainer.items.3.title' | i18n }}</h3>
+                      <p>{{ 'home.explainer.items.3.body' | i18n }}</p>
+                    </div>
+                    <div class="ce-num" aria-hidden="true">03</div>
+                  </li>
+                  <li class="ce-item ce-c4">
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3" /><path d="M6 21v-2a6 6 0 0 1 12 0v2" /><circle cx="4.5" cy="10" r="2" /><path d="M1.5 19v-1a3.5 3.5 0 0 1 4-3.4" /><circle cx="19.5" cy="10" r="2" /><path d="M22.5 19v-1a3.5 3.5 0 0 0-4-3.4" /></svg></div>
+                    <div class="ce-text">
+                      <h3>{{ 'home.explainer.items.4.title' | i18n }}</h3>
+                      <p>{{ 'home.explainer.items.4.body' | i18n }}</p>
+                    </div>
+                    <div class="ce-num" aria-hidden="true">04</div>
+                  </li>
+                </ol>
               </div>
-              <h2 id="ce-card-title" class="ce-title">{{ 'home.explainer.title' | i18n }}</h2>
-              <p class="ce-subtitle">{{ 'home.explainer.subtitle' | i18n }}</p>
-            </header>
-            <div class="ce-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+            </article>
 
-            <div class="ce-body">
-              <section class="ce-def">
-                <div class="ce-def-text">
-                  <div class="ce-label">{{ 'home.explainer.definitionLabel' | i18n }}</div>
-                  <p>{{ 'home.explainer.definitionLead' | i18n }}<strong>{{ 'home.explainer.definitionStrong' | i18n }}</strong>{{ 'home.explainer.definitionTail' | i18n }}</p>
-                </div>
-                <div class="ce-mission">
-                  <div class="ce-mission-cap">{{ 'home.explainer.missionCaption' | i18n }}</div>
-                  <span class="ce-pill ce-pill-a">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg>
-                    {{ 'home.explainer.missionAdvise' | i18n }}
-                  </span>
-                  <span class="ce-pill ce-pill-b">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6M11 7l6 6M8 10l6-6M14 16l6-6M12 12L4 20" /></svg>
-                    {{ 'home.explainer.missionJudge' | i18n }}
-                  </span>
-                </div>
-              </section>
-
-              <ol class="ce-list">
-                <li class="ce-item ce-c1">
-                  <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="14.5" r="2.3" /><path d="M1 22.5v-1a4 4 0 0 1 8 0v1" /><circle cx="19" cy="14.5" r="2.3" /><path d="M15 22.5v-1a4 4 0 0 1 8 0v1" /><path d="M2.5 1.5h6A1.5 1.5 0 0 1 10 3v2.5A1.5 1.5 0 0 1 8.5 7H6l-2 2V7h-1.5A1.5 1.5 0 0 1 1 5.5V3a1.5 1.5 0 0 1 1.5-1.5z" /><path d="M15.5 3.5h6A1.5 1.5 0 0 1 23 5v2.5A1.5 1.5 0 0 1 21.5 9H20v2l-2-2h-2.5A1.5 1.5 0 0 1 14 7.5V5a1.5 1.5 0 0 1 1.5-1.5z" /></svg></div>
-                  <div class="ce-text">
-                    <h3>{{ 'home.explainer.items.1.title' | i18n }}</h3>
-                    <p>{{ 'home.explainer.items.1.body' | i18n }}</p>
-                  </div>
-                  <div class="ce-num" aria-hidden="true">01</div>
-                </li>
-                <li class="ce-item ce-c2">
-                  <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18" /><path d="M4 10h16" /><path d="M12 3l8 4H4z" /><path d="M6 10v8M10 10v8M14 10v8M18 10v8" /></svg></div>
-                  <div class="ce-text">
-                    <h3>{{ 'home.explainer.items.2.title' | i18n }}</h3>
-                    <p>{{ 'home.explainer.items.2.body' | i18n }}</p>
-                  </div>
-                  <div class="ce-num" aria-hidden="true">02</div>
-                </li>
-                <li class="ce-item ce-c3">
-                  <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" /><path d="M7 21h10" /><path d="M5 7h14" /><path d="M5 7l-3 7a3 3 0 0 0 6 0z" /><path d="M19 7l-3 7a3 3 0 0 0 6 0z" /></svg></div>
-                  <div class="ce-text">
-                    <h3>{{ 'home.explainer.items.3.title' | i18n }}</h3>
-                    <p>{{ 'home.explainer.items.3.body' | i18n }}</p>
-                  </div>
-                  <div class="ce-num" aria-hidden="true">03</div>
-                </li>
-                <li class="ce-item ce-c4">
-                  <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3" /><path d="M6 21v-2a6 6 0 0 1 12 0v2" /><circle cx="4.5" cy="10" r="2" /><path d="M1.5 19v-1a3.5 3.5 0 0 1 4-3.4" /><circle cx="19.5" cy="10" r="2" /><path d="M22.5 19v-1a3.5 3.5 0 0 0-4-3.4" /></svg></div>
-                  <div class="ce-text">
-                    <h3>{{ 'home.explainer.items.4.title' | i18n }}</h3>
-                    <p>{{ 'home.explainer.items.4.body' | i18n }}</p>
-                  </div>
-                  <div class="ce-num" aria-hidden="true">04</div>
-                </li>
-              </ol>
+            <div class="ce-aside">
+              <div class="sec-head">
+                <div class="sec-line"></div>
+                <h2 class="sec-title">{{ 'home.explainer.aside.title' | i18n }}</h2>
+              </div>
+              <p class="sec-sub">{{ 'home.explainer.aside.body' | i18n }}</p>
+              <a routerLink="/presentation" class="nl-btn mag-btn ce-cta" (click)="ripple($event)">
+                <span>{{ 'home.explainer.aside.cta' | i18n }}</span>
+              </a>
             </div>
-          </article>
+          </div>
         </div>
       </section>
 
@@ -1997,18 +2010,31 @@ type HighchartsStatic = typeof import('highcharts');
       .ce-c4 .ce-icon { background: #5c7397; }
       .ce-c4 .ce-num { color: rgba(11, 37, 69, 0.25); }
 
-      @media (max-width: 767px) {
+      .ce-layout {
+        display: grid;
+        grid-template-columns: 440px minmax(0, 1fr);
+        gap: 64px;
+        align-items: center;
+      }
+      .ce-card { width: 100%; }
+      .ce-aside .sec-sub { margin-bottom: 28px; max-width: 520px; }
+      .ce-aside .ce-cta { display: inline-block; text-decoration: none; text-transform: none; }
+      @media (max-width: 991px) {
+        .ce-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+        .ce-aside { order: -1; }
         .ce-card { margin: 0 auto; }
       }
 
       /* Staggered reveal: .ce-ready is added from code only when motion is allowed,
          .ce-in when the card scrolls into view. */
-      .ce-card.ce-ready,
+      .ce-ready .ce-card,
+      .ce-ready .ce-aside,
       .ce-ready .ce-head,
       .ce-ready .ce-def,
       .ce-ready .ce-item {
         opacity: 0;
       }
+      .ce-ready .ce-aside,
       .ce-ready .ce-head,
       .ce-ready .ce-def,
       .ce-ready .ce-item {
@@ -2017,7 +2043,8 @@ type HighchartsStatic = typeof import('highcharts');
       .ce-ready .ce-stripe { clip-path: inset(0 100% 0 0); }
       .ce-ready .ce-icon { opacity: 0; transform: scale(0.5); }
 
-      .ce-card.ce-in { opacity: 1; transition: opacity 0.4s ease; }
+      .ce-in .ce-card { opacity: 1; transition: opacity 0.4s ease; }
+      .ce-in .ce-aside,
       .ce-in .ce-head,
       .ce-in .ce-def,
       .ce-in .ce-item {
@@ -2039,6 +2066,7 @@ type HighchartsStatic = typeof import('highcharts');
           transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .ce-in .ce-def { transition-delay: 0.45s; }
+      .ce-in .ce-aside { transition-delay: 0.3s; }
       .ce-in .ce-item:nth-child(1) { transition-delay: 0.6s; }
       .ce-in .ce-item:nth-child(2) { transition-delay: 0.72s; }
       .ce-in .ce-item:nth-child(3) { transition-delay: 0.84s; }
@@ -5587,7 +5615,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   @ViewChild('caseVolumeChart', { static: true }) chartA!: ElementRef<HTMLDivElement>;
   @ViewChild('processingTimeChart', { static: true }) chartB!: ElementRef<HTMLDivElement>;
   @ViewChild('decisionsTypeChart', { static: true }) chartC!: ElementRef<HTMLDivElement>;
-  @ViewChild('ceCard') ceCard?: ElementRef<HTMLElement>;
+  @ViewChild('ceLayout') ceLayout?: ElementRef<HTMLElement>;
   currentSlide = signal(0);
   prevHeroSlide = signal(0);
   isSlideTransitioning = signal(false);
@@ -5816,7 +5844,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
   /** Plays the "Conseil d'État expliqué simplement" card's staggered reveal once it scrolls into view. */
   private initCeCardReveal() {
-    const card = this.ceCard?.nativeElement;
+    const card = this.ceLayout?.nativeElement;
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     if (!card || reduceMotion || typeof IntersectionObserver === 'undefined') return;
 
