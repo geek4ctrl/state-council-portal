@@ -295,9 +295,20 @@ type HighchartsStatic = typeof import('highcharts');
                 <h2 class="sec-title">{{ 'home.explainer.aside.title' | i18n }}</h2>
               </div>
               <p class="sec-sub">{{ 'home.explainer.aside.body' | i18n }}</p>
-              <a routerLink="/presentation" class="nl-btn mag-btn ce-cta" (click)="ripple($event)">
-                <span>{{ 'home.explainer.aside.cta' | i18n }}</span>
-              </a>
+              <div class="ce-actions">
+                <a routerLink="/presentation" class="nl-btn mag-btn ce-cta" (click)="ripple($event)">
+                  <span>{{ 'home.explainer.aside.cta' | i18n }}</span>
+                </a>
+                <a
+                  class="ce-download"
+                  href="/fiches/conseil-d-etat-explique-simplement.pdf"
+                  download="conseil-d-etat-explique-simplement.pdf"
+                  type="application/pdf"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                  {{ 'home.explainer.aside.download' | i18n }}
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -2010,6 +2021,34 @@ type HighchartsStatic = typeof import('highcharts');
       .ce-c4 .ce-icon { background: #5c7397; }
       .ce-c4 .ce-num { color: rgba(11, 37, 69, 0.25); }
 
+      /* Dark mode: deeper navy card on the #1a2332 section, tinted rows kept as soft accents */
+      :host-context([data-theme="dark"]) .ce-card {
+        background: #111a27;
+        color: #e4eaf0;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      }
+      :host-context([data-theme="dark"]) .ce-head { background: #0a1424; }
+      :host-context([data-theme="dark"]) .ce-def { background: #182436; border-color: #26364c; }
+      :host-context([data-theme="dark"]) .ce-label { color: #6aa6ff; }
+      :host-context([data-theme="dark"]) .ce-def p,
+      :host-context([data-theme="dark"]) .ce-text h3 { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .ce-mission-cap,
+      :host-context([data-theme="dark"]) .ce-text p { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .ce-pill-a { background: rgba(10, 108, 255, 0.18); color: #8dbbff; }
+      :host-context([data-theme="dark"]) .ce-pill-b { background: rgba(214, 55, 43, 0.2); color: #f39a92; }
+      :host-context([data-theme="dark"]) .ce-c1 { background: rgba(10, 108, 255, 0.12); border-color: rgba(106, 166, 255, 0.28); }
+      :host-context([data-theme="dark"]) .ce-c1 .ce-icon { background: #3d7fe0; }
+      :host-context([data-theme="dark"]) .ce-c1 .ce-num { color: rgba(106, 166, 255, 0.4); }
+      :host-context([data-theme="dark"]) .ce-c2 { background: rgba(214, 55, 43, 0.12); border-color: rgba(236, 129, 120, 0.28); }
+      :host-context([data-theme="dark"]) .ce-c2 .ce-icon { background: #d0645a; }
+      :host-context([data-theme="dark"]) .ce-c2 .ce-num { color: rgba(236, 129, 120, 0.42); }
+      :host-context([data-theme="dark"]) .ce-c3 { background: rgba(237, 194, 60, 0.1); border-color: rgba(237, 194, 60, 0.28); }
+      :host-context([data-theme="dark"]) .ce-c3 .ce-icon { background: #c9a12a; }
+      :host-context([data-theme="dark"]) .ce-c3 .ce-num { color: rgba(237, 194, 60, 0.42); }
+      :host-context([data-theme="dark"]) .ce-c4 { background: rgba(140, 165, 200, 0.1); border-color: rgba(140, 165, 200, 0.26); }
+      :host-context([data-theme="dark"]) .ce-c4 .ce-icon { background: #5c7397; }
+      :host-context([data-theme="dark"]) .ce-c4 .ce-num { color: rgba(160, 182, 212, 0.4); }
+
       .ce-layout {
         display: grid;
         grid-template-columns: 440px minmax(0, 1fr);
@@ -2019,6 +2058,24 @@ type HighchartsStatic = typeof import('highcharts');
       .ce-card { width: 100%; }
       .ce-aside .sec-sub { margin-bottom: 28px; max-width: 520px; }
       .ce-aside .ce-cta { display: inline-block; text-decoration: none; text-transform: none; }
+      .ce-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+      .ce-download {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #1f9bd9;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+      .ce-download:hover { border-bottom-color: currentColor; color: #157db0; }
+      .ce-download svg {
+        width: 18px; height: 18px; fill: none; stroke: currentColor;
+        stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      }
+      :host-context([data-theme="dark"]) .ce-download { color: #4fc3f7; }
       @media (max-width: 991px) {
         .ce-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
         .ce-aside { order: -1; }
