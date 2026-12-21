@@ -192,7 +192,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
     /* Hero Section */
     .hero-section {
-      background-image: url('/assets/image.png');
+      background-image: url('/assets/international-hero.webp');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;

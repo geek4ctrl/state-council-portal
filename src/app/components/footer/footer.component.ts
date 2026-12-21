@@ -509,5 +509,5 @@ import { CommonModule } from '@angular/common';
 })
 export class FooterComponent {
   private readonly i18n = inject(I18nService);
-  footerLogo = computed(() => '/assets/new-logo.png');
+  footerLogo = computed(() => '/assets/new-logo-160.webp');
 }

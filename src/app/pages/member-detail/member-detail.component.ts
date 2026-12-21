@@ -84,7 +84,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         padding: 90px 0 70px;
         background:
           linear-gradient(90deg, rgba(16, 27, 43, 0.88) 0%, rgba(16, 27, 43, 0.64) 55%, rgba(16, 27, 43, 0.42) 100%),
-          url('https://images.unsplash.com/photo-1444628838545-ac100e7d4ecf?auto=format&fit=crop&w=1920&h=400&q=80') center/cover no-repeat;
+          url('https://images.unsplash.com/photo-1444628838545-ac100e7d4ecf?auto=format&fit=crop&w=1920&h=400&q=60') center/cover no-repeat;
         overflow: hidden;
       }
 

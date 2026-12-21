@@ -145,7 +145,7 @@ function cloudSrc(url: string): string {
       padding: 90px 0 70px;
       background:
         linear-gradient(90deg, rgba(16, 27, 43, 0.88) 0%, rgba(16, 27, 43, 0.64) 55%, rgba(16, 27, 43, 0.42) 100%),
-        url('https://images.unsplash.com/photo-1444628838545-ac100e7d4ecf?auto=format&fit=crop&w=1920&h=400&q=80') center/cover no-repeat;
+        url('https://images.unsplash.com/photo-1444628838545-ac100e7d4ecf?auto=format&fit=crop&w=1920&h=400&q=60') center/cover no-repeat;
       overflow: hidden;
     }
     .hero-banner::after {
@@ -349,7 +349,7 @@ export class JudgesComponent {
       name: 'Brigitte Nsensele wa Nsensele',
       years: '2025 - à ce jour',
       image:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg',
     },
   ];
 
@@ -358,13 +358,13 @@ export class JudgesComponent {
       name: 'Eugène Kibwe Muter',
       role: 'Président de la section consultative',
       image:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg',
     },
     {
       name: 'Hippolyte Masani Matshi',
       role: 'Président de la section du contentieux',
       image:
-        'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg',
+        'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg',
     },
   ];
 

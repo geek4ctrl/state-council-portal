@@ -262,7 +262,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
     /* Hero Section */
     .hero-section {
-      background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&h=1080&fit=crop&q=80');
+      background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&h=1080&fit=crop&auto=format&q=60');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -1301,17 +1301,17 @@ export class ReformsComponent implements AfterViewInit {
     {
       name: 'Brigitte Nsensele wa Nsensele',
       roleKey: 'organization.chart.roles.firstPresident',
-      image: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg'
+      image: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg'
     },
     {
       name: 'Eugène Kibwe Muter',
       roleKey: 'organization.chart.namedPhotoRoles.consultative',
-      image: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg'
+      image: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556921/Eug%C3%A8ne_KIBWE_MUTER.jpg_bacl4e.jpg'
     },
     {
       name: 'Hippolyte Masani Matshi',
       roleKey: 'organization.chart.namedPhotoRoles.contentieux',
-      image: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg'
+      image: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772556705/PRES_MASANI_40x50.jpg_ast5mq.jpg'
     }
   ];
 

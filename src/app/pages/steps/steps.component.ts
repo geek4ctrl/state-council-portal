@@ -523,7 +523,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
     /* Hero Section */
     .hero-section {
-      background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=800&fit=crop&q=80');
+      background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=800&fit=crop&auto=format&q=60');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;

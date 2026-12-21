@@ -86,7 +86,7 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
       .hero-section {
         background:
           linear-gradient(135deg, rgba(26, 41, 66, 0.92), rgba(44, 62, 80, 0.88)),
-          url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=600&fit=crop') center/cover;
+          url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=600&fit=crop&auto=format&q=60') center/cover;
         color: #ffffff;
         padding: 120px 0;
       }

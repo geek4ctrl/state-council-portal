@@ -32,14 +32,16 @@
   <meta name="twitter:image" content="https://conseildetat.cd/assets/og-image.jpg">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/assets/new-logo.png">
+  <link rel="icon" type="image/png" href="/assets/favicon-64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <!-- Preconnect to image CDN -->
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
 
-  <!-- Preload first hero image for LCP -->
-  <link rel="preload" as="image" href="https://res.cloudinary.com/dhqvb8wbn/image/upload/w_1920,q_auto,f_auto/v1772019774/Accueil_Site_1_qzidwt.jpg" type="image/jpeg" fetchpriority="high">
+  <!-- Preload the first home slideshow photo, on the home page only (640/1200/1920 px, as in home.component.ts) -->
+  <script>
+    (function(){if(location.pathname!=='/')return;var u='https://res.cloudinary.com/dhqvb8wbn/image/upload/w_%W%,q_auto,f_auto/v1772019774/Accueil_Site_1_qzidwt.jpg',l=document.createElement('link');l.rel='preload';l.as='image';l.setAttribute('fetchpriority','high');l.setAttribute('imagesrcset',[640,1200,1920].map(function(w){return u.replace('%W%',w)+' '+w+'w'}).join(', '));l.setAttribute('imagesizes','100vw');document.head.appendChild(l)})();
+  </script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

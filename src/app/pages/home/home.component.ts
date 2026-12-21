@@ -628,7 +628,7 @@ type HighchartsStatic = typeof import('highcharts');
               <a class="quick-link-item glass-card" routerLink="/news">
                 <div class="quick-link-icon non-border news-img">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774366565/news_dmugrc.jpg?w=120&h=120&fit=crop"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
                     [alt]="'home.quickLinks.items.report.alt' | i18n"
                   />
                 </div>
@@ -645,7 +645,7 @@ type HighchartsStatic = typeof import('highcharts');
               <a class="quick-link-item glass-card" routerLink="/audiences">
                 <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774365470/extraits_de_roles_jtffkz.jpg?w=120&h=120&fit=crop"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774365470/extraits_de_roles_jtffkz.jpg"
                     [alt]="'home.quickLinks.items.excerpts.alt' | i18n"
                   />
                 </div>
@@ -662,7 +662,7 @@ type HighchartsStatic = typeof import('highcharts');
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'report' }">
                 <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774366744/signalement_cfkcii.jpg?w=120&h=120&fit=crop"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366744/signalement_cfkcii.jpg"
                     [alt]="'home.quickLinks.items.report.alt' | i18n"
                   />
                 </div>
@@ -679,7 +679,7 @@ type HighchartsStatic = typeof import('highcharts');
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'appointment' }">
                 <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774367046/prendre_rendez_vous_q1twgk.jpg?w=120&h=120&fit=crop"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774367046/prendre_rendez_vous_q1twgk.jpg"
                     [alt]="'home.quickLinks.items.appointment.alt' | i18n"
                   />
                 </div>
@@ -695,7 +695,7 @@ type HighchartsStatic = typeof import('highcharts');
               <a class="quick-link-item glass-card" routerLink="/news" aria-hidden="true" tabindex="-1">
                 <div class="quick-link-icon non-border news-img">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774366565/news_dmugrc.jpg?w=120&h=120&fit=crop"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
                     [alt]="''"
                   />
                 </div>
@@ -712,7 +712,7 @@ type HighchartsStatic = typeof import('highcharts');
               <a class="quick-link-item glass-card" routerLink="/audiences" aria-hidden="true" tabindex="-1">
                 <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774365470/extraits_de_roles_jtffkz.jpg?w=120&h=120&fit=crop"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774365470/extraits_de_roles_jtffkz.jpg"
                     [alt]="''"
                   />
                 </div>
@@ -729,7 +729,7 @@ type HighchartsStatic = typeof import('highcharts');
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'report' }" aria-hidden="true" tabindex="-1">
                 <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774366744/signalement_cfkcii.jpg?w=120&h=120&fit=crop"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366744/signalement_cfkcii.jpg"
                     [alt]="''"
                   />
                 </div>
@@ -746,7 +746,7 @@ type HighchartsStatic = typeof import('highcharts');
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'appointment' }" aria-hidden="true" tabindex="-1">
                 <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774367046/prendre_rendez_vous_q1twgk.jpg?w=120&h=120&fit=crop"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774367046/prendre_rendez_vous_q1twgk.jpg"
                     [alt]="''"
                   />
                 </div>
@@ -5667,7 +5667,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly apiUrl = 'https://patient-wonder-production.up.railway.app/api/posts';
   private readonly fallbackImage =
-    'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=600&fit=crop';
+    'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=600&fit=crop&auto=format&q=60';
 
   @ViewChild('caseVolumeChart', { static: true }) chartA!: ElementRef<HTMLDivElement>;
   @ViewChild('processingTimeChart', { static: true }) chartB!: ElementRef<HTMLDivElement>;
@@ -5683,28 +5683,28 @@ export class HomeComponent implements OnInit, AfterViewInit {
   ql = [
     {
       key: 'news',
-      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774366565/news_dmugrc.jpg?w=120&h=120&fit=crop',
+      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg',
       title: 'home.quickLinks.items.news.title',
       body: 'home.quickLinks.items.news.body',
       action: 'home.quickLinks.items.news.action',
     },
     {
       key: 'excerpts',
-      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774365470/extraits_de_roles_jtffkz.jpg?w=120&h=120&fit=crop',
+      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774365470/extraits_de_roles_jtffkz.jpg',
       title: 'home.quickLinks.items.excerpts.title',
       body: 'home.quickLinks.items.excerpts.body',
       action: 'home.quickLinks.items.excerpts.action',
     },
     {
       key: 'report',
-      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774366744/signalement_cfkcii.jpg?w=120&h=120&fit=crop',
+      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366744/signalement_cfkcii.jpg',
       title: 'home.quickLinks.items.report.title',
       body: 'home.quickLinks.items.report.body',
       action: 'home.quickLinks.items.report.action',
     },
     {
       key: 'appt',
-      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1774367046/prendre_rendez_vous_q1twgk.jpg?w=120&h=120&fit=crop',
+      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774367046/prendre_rendez_vous_q1twgk.jpg',
       title: 'home.quickLinks.items.appointment.title',
       body: 'home.quickLinks.items.appointment.body',
       action: 'home.quickLinks.items.appointment.action',
@@ -5718,9 +5718,9 @@ export class HomeComponent implements OnInit, AfterViewInit {
   ];
 
   presSlides: PresidentSlide[] = [
-    { id:1, titleKey:'home.president.slides.1.title', image:'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg', paragraphKeys:['home.president.slides.1.paragraphs.1','home.president.slides.1.paragraphs.2','home.president.slides.1.paragraphs.3'] },
-    { id:2, titleKey:'home.president.slides.2.title', image:'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg', paragraphKeys:['home.president.slides.2.paragraphs.1','home.president.slides.2.paragraphs.2','home.president.slides.2.paragraphs.3'] },
-    { id:3, titleKey:'home.president.slides.3.title', image:'https://res.cloudinary.com/dhqvb8wbn/image/upload/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg', paragraphKeys:['home.president.slides.3.paragraphs.1','home.president.slides.3.paragraphs.2','home.president.slides.3.paragraphs.3'] },
+    { id:1, titleKey:'home.president.slides.1.title', image:'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg', paragraphKeys:['home.president.slides.1.paragraphs.1','home.president.slides.1.paragraphs.2','home.president.slides.1.paragraphs.3'] },
+    { id:2, titleKey:'home.president.slides.2.title', image:'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg', paragraphKeys:['home.president.slides.2.paragraphs.1','home.president.slides.2.paragraphs.2','home.president.slides.2.paragraphs.3'] },
+    { id:3, titleKey:'home.president.slides.3.title', image:'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg', paragraphKeys:['home.president.slides.3.paragraphs.1','home.president.slides.3.paragraphs.2','home.president.slides.3.paragraphs.3'] },
   ];
 
   ngOnInit() {
@@ -5821,14 +5821,17 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.transitionToSlide(i);
   }
 
+  /** Full-width hero photo sized to the screen: 640, 1200 or 1920 px wide (same steps as the preload in index.html). */
+  private readonly heroWidth = (() => {
+    const needed = (typeof window === 'undefined' ? 1920 : window.innerWidth * (window.devicePixelRatio || 1));
+    return [640, 1200, 1920].find((w) => w >= needed) ?? 1920;
+  })();
+
   responsiveHeroBg(url: string): string {
     if (!url || !url.includes('cloudinary.com')) {
       return `url('${url}')`;
     }
-    const sm = url.replace('/upload/', '/upload/w_640,q_auto,f_auto/');
-    const md = url.replace('/upload/', '/upload/w_1200,q_auto,f_auto/');
-    const lg = url.replace('/upload/', '/upload/w_1920,q_auto,f_auto/');
-    return `image-set(url('${sm}') 1x, url('${md}') 2x, url('${lg}') 3x)`;
+    return `url('${url.replace('/upload/', `/upload/w_${this.heroWidth},q_auto,f_auto/`)}')`;
   }
 
   nextPresSlide() {
