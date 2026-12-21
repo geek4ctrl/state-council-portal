@@ -430,7 +430,13 @@
         "decisions": {
           "title": "Decisions by Type",
           "note": "Current year",
-          "aria": "Decisions by type"
+          "aria": "Decisions by type",
+          "types": {
+            "civil": "Civil",
+            "public": "Public",
+            "labor": "Labour",
+            "other": "Other"
+          }
         }
       }
     },
@@ -600,7 +606,11 @@
           "date": "12 Oct 2025 | Legal Update",
           "title": "Understanding Your Rights in the Appeals Process"
         }
-      }
+      },
+      "loading": "Loading news…",
+      "unavailable": "News can't be displayed right now.",
+      "empty": "No news yet. Check back soon.",
+      "retry": "Try again"
     },
     "explainer": {
       "eyebrow": "Democratic Republic of the Congo",

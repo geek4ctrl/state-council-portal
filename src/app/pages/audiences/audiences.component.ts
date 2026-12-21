@@ -826,7 +826,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
       .document-card {
         display: flex;
-        align-items: center;
+        align-items: stretch;
         gap: 20px;
         padding: 22px 24px;
         border-radius: 16px;
@@ -883,6 +883,10 @@ import { FooterComponent } from '../../components/footer/footer.component';
         background: transparent;
         padding: 0;
       }
+
+      /* Same layout in every card of a row: icon at the top, download button at the bottom */
+      .document-card .document-preview { align-self: flex-start; }
+      .document-info .download-btn { margin-top: auto; align-self: flex-start; }
 
       .document-info h3 {
         margin: 0;
@@ -2004,8 +2008,9 @@ export class AudiencesComponent implements OnInit, AfterViewInit {
   searchQuery = signal('');
   sortOrder = signal<'newest' | 'oldest' | 'az' | 'za'>('newest');
   currentPage = signal(1);
-  pageSize = signal(10);
-  protected readonly pageSizeOptions = [10, 20, 30, 40, 50];
+  // Multiples of 12 fill every row whether the grid shows 1, 2, 3 or 4 columns.
+  pageSize = signal(12);
+  protected readonly pageSizeOptions = [12, 24, 36, 48];
 
   constructor() {
     effect(() => {
