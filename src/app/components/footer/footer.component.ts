@@ -60,7 +60,7 @@ import { CommonModule } from '@angular/common';
             <div class="footer-column">
               <h3>{{ 'footer.resources.title' | i18n }}</h3>
               <ul>
-                <li><a routerLink="/process">{{ 'footer.resources.legalDocs' | i18n }}</a></li>
+                <li><a routerLink="/publications">{{ 'footer.resources.legalDocs' | i18n }}</a></li>
                 <li><a routerLink="/news">{{ 'footer.resources.decisions' | i18n }}</a></li>
                 <li><a routerLink="/news">{{ 'footer.resources.reports' | i18n }}</a></li>
                 <li><a routerLink="/steps">{{ 'footer.resources.faqs' | i18n }}</a></li>

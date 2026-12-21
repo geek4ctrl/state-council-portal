@@ -2207,6 +2207,9 @@ export class PresentationSectionComponent implements OnInit {
       if (section && SECTION_MAP[section]) {
         this.sectionKey.set(section);
         window.scrollTo(0, 0);
+      } else {
+        // Unknown section: show the "page not found" page instead of a default section
+        this.router.navigate(['/404'], { replaceUrl: true });
       }
     });
   }

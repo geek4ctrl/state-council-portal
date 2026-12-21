@@ -392,7 +392,7 @@ type HighchartsStatic = typeof import('highcharts');
           <div class="exp-grid">
             <a
               class="exp-card accent-civil"
-              href="#"
+              routerLink="/presentation/competences"
               style="--i:0"
             >
               <div class="exp-card-accent-bar"></div>
@@ -421,7 +421,7 @@ type HighchartsStatic = typeof import('highcharts');
             </a>
             <a
               class="exp-card accent-family"
-              href="#"
+              routerLink="/presentation/competences"
               style="--i:1"
             >
               <div class="exp-card-accent-bar"></div>
@@ -452,7 +452,7 @@ type HighchartsStatic = typeof import('highcharts');
             </a>
             <a
               class="exp-card accent-public"
-              href="#"
+              routerLink="/presentation/competences"
               style="--i:2"
             >
               <div class="exp-card-accent-bar"></div>
@@ -482,7 +482,7 @@ type HighchartsStatic = typeof import('highcharts');
             </a>
             <a
               class="exp-card accent-labor"
-              href="#"
+              routerLink="/presentation/competences"
               style="--i:3"
             >
               <div class="exp-card-accent-bar"></div>
@@ -510,7 +510,7 @@ type HighchartsStatic = typeof import('highcharts');
             </a>
             <a
               class="exp-card accent-criminal"
-              href="#"
+              routerLink="/presentation/competences"
               style="--i:4"
             >
               <div class="exp-card-accent-bar"></div>
@@ -542,7 +542,7 @@ type HighchartsStatic = typeof import('highcharts');
             </a>
             <a
               class="exp-card accent-property"
-              href="#"
+              routerLink="/presentation/competences"
               style="--i:5"
             >
               <div class="exp-card-accent-bar"></div>

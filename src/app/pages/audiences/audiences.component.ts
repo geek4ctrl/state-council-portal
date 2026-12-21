@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { I18nPipe } from '../../i18n/i18n.pipe';
+import { I18nService } from '../../i18n/i18n.service';
 import Highcharts from 'highcharts';
 import { RoleExcerpt, ROLE_EXCERPTS } from './role-excerpts.data';
 import { FooterComponent } from '../../components/footer/footer.component';
@@ -61,11 +62,14 @@ import { FooterComponent } from '../../components/footer/footer.component';
                   </svg>
                   <span class="document-label">
                     <span class="label-text">{{ excerpt.label }}</span>
-                    <span class="label-date">{{ excerpt.date }}</span>
+                    <time class="label-date" [attr.datetime]="excerpt.date || null">{{ hearingDate(excerpt.date) }}</time>
                   </span>
                 </div>
                 <div class="document-info">
                   <h3>{{ excerpt.title }}</h3>
+                  @if (excerpt.toBePronounced) {
+                    <span class="pronounce-tag">{{ 'audiences.recent.toBePronounced' | i18n }}</span>
+                  }
                   <a
                     class="download-btn"
                     [href]="excerpt.href"
@@ -511,7 +515,18 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
       .label-date {
         font-weight: 600;
-        color: #1f9bd9;
+        color: #146a99;
+      }
+
+      .pronounce-tag {
+        display: inline-block;
+        margin: -6px 0 14px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #fdebe9;
+        color: #a8281e;
+        font-size: 0.75rem;
+        font-weight: 600;
       }
 
       .document-info {
@@ -1538,6 +1553,8 @@ import { FooterComponent } from '../../components/footer/footer.component';
       :host-context([data-theme="dark"]) .document-card:hover { box-shadow: 0 12px 28px rgba(0,0,0,0.5); }
       :host-context([data-theme="dark"]) .document-preview { background: #2a3d52; }
       :host-context([data-theme="dark"]) .document-label { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .label-date { color: #6cb4ff; }
+      :host-context([data-theme="dark"]) .pronounce-tag { background: rgba(214, 55, 43, 0.2); color: #f39a92; }
       :host-context([data-theme="dark"]) .document-info { background: #243447; }
       :host-context([data-theme="dark"]) .document-info h3 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .download-btn { border-color: #8899aa; color: #8899aa; }
@@ -1558,6 +1575,19 @@ export class AudiencesComponent implements OnInit, AfterViewInit {
   outcomesChart!: ElementRef<HTMLDivElement>;
 
   readonly roleExcerpts: RoleExcerpt[] = ROLE_EXCERPTS;
+
+  private readonly i18n = inject(I18nService);
+
+  /** Formats a YYYY-MM-DD hearing date in the visitor's language (French when the browser has no names for it). */
+  hearingDate(iso: string): string {
+    if (!iso) return '';
+    const lang = this.i18n.activeLang();
+    const locale = lang === 'ts' || lang === 'kg' || lang === 'ln' ? 'fr' : lang;
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(
+      new Date(y, m - 1, d),
+    );
+  }
 
   private readonly destroyRef = inject(DestroyRef);
   private chartInstances: Highcharts.Chart[] = [];

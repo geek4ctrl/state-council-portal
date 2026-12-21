@@ -102,11 +102,11 @@
   "news": {
     "hero": {
       "title": "Bansangu ya sika",
-      "body": "Beto ke pesa nge bansangu ya sika mpe mambu ya mfunu ya institution."
+      "body": "Landa luzingu ya Conseil d'État : ba audiences, ba nzengolo, mambu ya kimfumu mpe ba nsangu ya luyalu."
     },
     "section": {
       "title": "Bansangu ya sika",
-      "subtitle": "Bomoni eloko tosali"
+      "subtitle": "Bansangu ya mpa ya Conseil d'État"
     },
     "insights": {
       "title": "Bilembo ya bansangu",
@@ -235,6 +235,13 @@
       },
       "message": "Message *",
       "submit": "Tinda message"
+    },
+    "toast": {
+      "reportSent": "Mampova na nge me tindama mbote.",
+      "reportFailed": "Mampova na nge me tindama ve. Meka diaka na nima.",
+      "appointmentSent": "Lulombo na nge ya rendez-vous me tindama mbote.",
+      "appointmentFailed": "Lulombo na nge ya rendez-vous me tindama ve. Meka diaka na nima.",
+      "close": "Kanga nsangu"
     }
   },
   "appealSteps": {
@@ -893,7 +900,8 @@
     "recent": {
       "title": "Biteni ya liste ya sika",
       "subtitle": "Biteni ya koyoka ya sika",
-      "empty": "Ezali na biteni ya liste te sik'oyo."
+      "empty": "Ezali na biteni ya liste te sik'oyo.",
+      "toBePronounced": "Nzengolo ta tangwa"
     },
     "documents": {
       "civil": {
