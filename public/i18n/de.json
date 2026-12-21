@@ -234,7 +234,8 @@
         "nextMonth": "Nächsten Monat"
       },
       "message": "Nachricht *",
-      "submit": "Nachricht senden"
+      "submit": "Nachricht senden",
+      "sending": "Wird gesendet..."
     },
     "toast": {
       "reportSent": "Ihre Beschwerde wurde erfolgreich gesendet.",
@@ -1341,5 +1342,14 @@
       "f4": "Siehe Organgesetz Nr. 16/027 vom 15. Oktober 2016, Artikel 232 und 233.",
       "f5": "Siehe Verordnung Nr. 19/001 vom 10. Januar 2019, Artikel 50 bis 53."
     }
+  },
+  "a11y": {
+    "skipToContent": "Zum Hauptinhalt springen",
+    "prevSlide": "Vorherige Folie",
+    "nextSlide": "Nächste Folie",
+    "goToSlide": "Zu Folie {n}",
+    "backToTop": "Nach oben",
+    "mobileNav": "Mobile Navigation",
+    "breadcrumb": "Brotkrumen-Navigation"
   }
 }

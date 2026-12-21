@@ -234,7 +234,8 @@
         "nextMonth": "El próximo mes"
       },
       "message": "Mensaje *",
-      "submit": "Enviar mensaje"
+      "submit": "Enviar mensaje",
+      "sending": "Enviando..."
     },
     "toast": {
       "reportSent": "Su queja se ha enviado correctamente.",
@@ -1341,5 +1342,14 @@
       "f4": "Ver ley orgánica n°16/027 del 15 de octubre de 2016, artículos 232 y 233.",
       "f5": "Ver orden n°19/001 del 10 de enero de 2019, artículos 50 a 53."
     }
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido principal",
+    "prevSlide": "Diapositiva anterior",
+    "nextSlide": "Diapositiva siguiente",
+    "goToSlide": "Ir a la diapositiva {n}",
+    "backToTop": "Volver arriba",
+    "mobileNav": "Navegación móvil",
+    "breadcrumb": "Ruta de navegación"
   }
 }

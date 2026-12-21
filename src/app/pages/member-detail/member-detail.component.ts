@@ -197,7 +197,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       .role-pill {
         display: inline-block;
         background: rgba(42, 159, 212, 0.12);
-        color: #2a9fd4;
+        color: var(--accent-text);
         text-transform: uppercase;
         letter-spacing: 1px;
         padding: 4px 10px;
@@ -237,7 +237,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       }
 
       .member-meta a {
-        color: #2a9fd4;
+        color: var(--accent-text);
         text-decoration: none;
       }
 
@@ -294,9 +294,9 @@ import { FooterComponent } from '../../components/footer/footer.component';
       :host-context([data-theme="dark"]) .member-photo { background: #2a3d52; }
       :host-context([data-theme="dark"]) .member-details h2 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .role-pill { background: rgba(79,195,247,0.12); color: #4fc3f7; }
-      :host-context([data-theme="dark"]) .member-role { color: #8899aa; }
-      :host-context([data-theme="dark"]) .member-summary { color: #8899aa; }
-      :host-context([data-theme="dark"]) .member-meta dt { color: #6b7d8e; }
+      :host-context([data-theme="dark"]) .member-role { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .member-summary { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .member-meta dt { color: #93a4b6; }
       :host-context([data-theme="dark"]) .member-meta dd { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .member-meta a { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .member-meta a:hover { color: #81d4fa; }

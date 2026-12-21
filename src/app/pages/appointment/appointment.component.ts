@@ -404,7 +404,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     /* Dark Mode */
     :host-context([data-theme="dark"]) .page-container { background: #1a2332; }
     :host-context([data-theme="dark"]) .tabs-section { background: #243447; border-bottom-color: #2d4156; }
-    :host-context([data-theme="dark"]) .tab { color: #8899aa; }
+    :host-context([data-theme="dark"]) .tab { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .tab:hover { color: #e4eaf0; background: #2a3d52; }
     :host-context([data-theme="dark"]) .tab.active { color: #e4eaf0; }
     :host-context([data-theme="dark"]) .form-section { background: #1a2332; }

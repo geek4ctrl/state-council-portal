@@ -496,7 +496,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       width: 50px;
       height: 50px;
       min-width: 50px;
-      color: #1F9BD9;
+      color: var(--accent-text);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -585,7 +585,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
     .contact-btn {
       background-color: transparent;
-      color: #1F9BD9;
+      color: var(--accent-text);
       border: 2px solid #1F9BD9;
       padding: 16px 40px;
       font-size: 0.85rem;
@@ -1063,13 +1063,13 @@ import { FooterComponent } from '../../components/footer/footer.component';
       width:52px;height:52px;border-radius:50%;
       background:radial-gradient(circle,rgba(31,155,217,.25),rgba(31,155,217,.05));
       border:1px solid rgba(31,155,217,.5);
-      display:flex;align-items:center;justify-content:center;color:#1F9BD9;
+      display:flex;align-items:center;justify-content:center;color: var(--accent-text);
       box-shadow:0 0 30px rgba(31,155,217,.3);animation:float 3s ease-in-out infinite;
     }
     .sphere-core svg{width:30px;height:30px;}
     .loader-track{width:220px;height:3px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;}
     .loader-fill{height:100%;background:linear-gradient(90deg,#1F9BD9,#e0b98a);border-radius:99px;animation:fillBar 2s ease-in-out infinite;}
-    .loader-label{font-size:.72rem;font-weight:700;letter-spacing:2px;color:#1F9BD9;animation:labelPulse 2s ease-in-out infinite;}
+    .loader-label{font-size:.72rem;font-weight:700;letter-spacing:2px;color: var(--accent-text);animation:labelPulse 2s ease-in-out infinite;}
 
     .anim-line{animation:lineExpand .8s ease-out both;}
     .anim-line-c{animation:lineCExpand .8s ease-out both;}
@@ -1089,20 +1089,20 @@ import { FooterComponent } from '../../components/footer/footer.component';
     :host-context([data-theme="dark"]) .page-container { background: #1a2332; }
     :host-context([data-theme="dark"]) .stats-section { background: linear-gradient(180deg, #243447 0%, #1a2332 100%); border-bottom-color: #2d4156; }
     :host-context([data-theme="dark"]) .stat-number { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .stat-label { color: #8899aa; }
+    :host-context([data-theme="dark"]) .stat-label { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .networks-section { background: #1a2332; }
     :host-context([data-theme="dark"]) .section-header h2 { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .section-subtitle { color: #8899aa !important; }
+    :host-context([data-theme="dark"]) .section-subtitle { color: #9fb0c3 !important; }
     :host-context([data-theme="dark"]) .network-card { background: #243447; border-color: #2d4156; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
     :host-context([data-theme="dark"]) .network-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
     :host-context([data-theme="dark"]) .network-card h3 { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .network-full-name { color: #8899aa; }
-    :host-context([data-theme="dark"]) .network-description { color: #8899aa; }
+    :host-context([data-theme="dark"]) .network-full-name { color: #9fb0c3; }
+    :host-context([data-theme="dark"]) .network-description { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .cooperation-section { background: linear-gradient(180deg, #243447 0%, #1a2332 100%); }
     :host-context([data-theme="dark"]) .domain-card { background: #243447; border-color: #2d4156; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
     :host-context([data-theme="dark"]) .domain-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.4); border-color: #4fc3f7; }
     :host-context([data-theme="dark"]) .domain-card h3 { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .domain-card p { color: #8899aa; }
+    :host-context([data-theme="dark"]) .domain-card p { color: #9fb0c3; }
   `]
 })
 export class InternationalRelationsComponent implements OnInit, AfterViewInit {

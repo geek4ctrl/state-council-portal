@@ -234,7 +234,8 @@
         "nextMonth": "Mese prossimo"
       },
       "message": "Messaggio *",
-      "submit": "Invia messaggio"
+      "submit": "Invia messaggio",
+      "sending": "Invio in corso..."
     },
     "toast": {
       "reportSent": "Il tuo reclamo è stato inviato con successo.",
@@ -1341,5 +1342,14 @@
       "f4": "Vedi legge organica n°16/027 del 15 ottobre 2016, articoli 232 e 233.",
       "f5": "Vedi ordinanza n°19/001 del 10 gennaio 2019, articoli da 50 a 53."
     }
+  },
+  "a11y": {
+    "skipToContent": "Vai al contenuto principale",
+    "prevSlide": "Diapositiva precedente",
+    "nextSlide": "Diapositiva successiva",
+    "goToSlide": "Vai alla diapositiva {n}",
+    "backToTop": "Torna su",
+    "mobileNav": "Navigazione mobile",
+    "breadcrumb": "Percorso di navigazione"
   }
 }

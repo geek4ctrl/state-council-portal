@@ -109,7 +109,7 @@ const ARTICLE_NUMBERS = [69, 70, 71, 72, 73, 74] as const;
     .intro-title {
       font-size: 1.4rem;
       font-weight: 700;
-      color: #2a9fd4;
+      color: var(--accent-text);
       margin: 0 0 10px;
     }
 
@@ -127,7 +127,7 @@ const ARTICLE_NUMBERS = [69, 70, 71, 72, 73, 74] as const;
 
     .section-title {
       font-size: 1.1rem;
-      color: #2a9fd4;
+      color: var(--accent-text);
       font-weight: 700;
       margin: 6px 0 16px;
       text-transform: uppercase;
@@ -154,7 +154,7 @@ const ARTICLE_NUMBERS = [69, 70, 71, 72, 73, 74] as const;
       flex-shrink: 0;
       width: 48px;
       height: 48px;
-      background: #2a9fd4;
+      background: #146fa3;
       color: white;
       border-radius: 50%;
       display: flex;
@@ -172,7 +172,7 @@ const ARTICLE_NUMBERS = [69, 70, 71, 72, 73, 74] as const;
     .article-title {
       font-size: 1.1rem;
       font-weight: 700;
-      color: #2a9fd4;
+      color: var(--accent-text);
       margin: 0 0 12px;
     }
 
@@ -193,12 +193,12 @@ const ARTICLE_NUMBERS = [69, 70, 71, 72, 73, 74] as const;
     /* Dark Mode */
     :host-context([data-theme="dark"]) .intro-section { background: #1a2332; }
     :host-context([data-theme="dark"]) .intro-box { background: #243447; border-left-color: #4fc3f7; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-    :host-context([data-theme="dark"]) .intro-subtitle { color: #8899aa; }
+    :host-context([data-theme="dark"]) .intro-subtitle { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .articles-section { background: #1a2332; }
     :host-context([data-theme="dark"]) .section-title { color: #4fc3f7; }
     :host-context([data-theme="dark"]) .article-card { background: #243447; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
     :host-context([data-theme="dark"]) .article-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
-    :host-context([data-theme="dark"]) .article-text { color: #8899aa; }
+    :host-context([data-theme="dark"]) .article-text { color: #9fb0c3; }
   `]
 })
 export class AdministrativeTribunalsComponent {

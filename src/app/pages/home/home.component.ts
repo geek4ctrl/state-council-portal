@@ -85,7 +85,9 @@ type HighchartsStatic = typeof import('highcharts');
           <div class="container">
             <div class="hero-controls">
               <button
+                type="button"
                 class="h-arr"
+                [attr.aria-label]="'a11y.prevSlide' | i18n"
                 (click)="prevSlide()"
                 (mouseenter)="arrHover($event, true)"
                 (mouseleave)="arrHover($event, false)"
@@ -100,14 +102,16 @@ type HighchartsStatic = typeof import('highcharts');
               </button>
               <div class="h-dots">
                 @for (s of heroSlides; track s.id; let i = $index) {
-                  <button class="h-dot" [class.on]="i === currentSlide()" (click)="gotoSlide(i)">
+                  <button type="button" class="h-dot" [class.on]="i === currentSlide()" [attr.aria-label]="'a11y.goToSlide' | i18n: { n: i + 1 }" [attr.aria-current]="i === currentSlide() ? 'true' : null" (click)="gotoSlide(i)">
                     <span class="hdot-bar"></span>
                     <span class="hdot-glow"></span>
                   </button>
                 }
               </div>
               <button
+                type="button"
                 class="h-arr"
+                [attr.aria-label]="'a11y.nextSlide' | i18n"
                 (click)="nextSlide()"
                 (mouseenter)="arrHover($event, true)"
                 (mouseleave)="arrHover($event, false)"
@@ -606,8 +610,11 @@ type HighchartsStatic = typeof import('highcharts');
               <div class="pres-dots">
                 @for (s of presSlides; track s.id; let i = $index) {
                   <button
+                    type="button"
                     class="pres-dot"
                     [class.on]="i === currentPresSlide()"
+                    [attr.aria-label]="'a11y.goToSlide' | i18n: { n: i + 1 }"
+                    [attr.aria-current]="i === currentPresSlide() ? 'true' : null"
                     (click)="gotoPresSlide(i)"
                   >
                     <span class="pdot-inner"></span>
@@ -1248,7 +1255,7 @@ type HighchartsStatic = typeof import('highcharts');
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #1F9BD9;
+        color: var(--accent-text);
         box-shadow:
           0 0 30px rgba(184, 134, 11, 0.3),
           inset 0 0 20px rgba(184, 134, 11, 0.1);
@@ -1276,7 +1283,7 @@ type HighchartsStatic = typeof import('highcharts');
         font-size: 0.72rem;
         font-weight: 700;
         letter-spacing: 2px;
-        color: #1F9BD9;
+        color: var(--accent-text);
         text-transform: uppercase;
         animation: labelPulse 2s ease-in-out infinite;
       }
@@ -1345,7 +1352,7 @@ type HighchartsStatic = typeof import('highcharts');
         font-weight: 700;
         letter-spacing: 1px;
         text-transform: none;
-        color: #1F9BD9;
+        color: var(--accent-text);
         margin-bottom: 18px;
         animation: heroTagIn 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both;
       }
@@ -1642,7 +1649,7 @@ type HighchartsStatic = typeof import('highcharts');
       }
       .kf-tag {
         font-size: 0.72rem;
-        color: #82BCDC;
+        color: var(--accent-text);
         text-transform: uppercase;
         letter-spacing: 1px;
         font-weight: 700;
@@ -1801,7 +1808,7 @@ type HighchartsStatic = typeof import('highcharts');
       .flip-back-icon {
         width: 40px;
         height: 40px;
-        color: #1F9BD9;
+        color: var(--accent-text);
       }
       .flip-back-icon svg {
         width: 100%;
@@ -1986,8 +1993,8 @@ type HighchartsStatic = typeof import('highcharts');
         width: 11px; height: 11px; fill: none; stroke: currentColor;
         stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
       }
-      .ce-pill-a { background: #e7f0ff; color: #0a6cff; }
-      .ce-pill-b { background: #fdebe9; color: #d6372b; }
+      .ce-pill-a { background: #e7f0ff; color: #0a57c2; }
+      .ce-pill-b { background: #fdebe9; color: #b02a1f; }
 
       .ce-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
       .ce-item {
@@ -2065,7 +2072,7 @@ type HighchartsStatic = typeof import('highcharts');
         gap: 8px;
         font-size: 0.9rem;
         font-weight: 600;
-        color: #1f9bd9;
+        color: var(--accent-text);
         text-decoration: none;
         border-bottom: 1px solid transparent;
         transition: border-color 0.2s ease, color 0.2s ease;
@@ -2275,7 +2282,7 @@ type HighchartsStatic = typeof import('highcharts');
         height: 56px;
         border-radius: 12px;
         background: linear-gradient(135deg, rgba(0, 127, 255, 0.2), rgba(0, 127, 255, 0.04));
-        color: #1F9BD9;
+        color: var(--accent-text);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2425,7 +2432,7 @@ type HighchartsStatic = typeof import('highcharts');
         height: 52px;
         border-radius: 12px;
         background: linear-gradient(135deg, rgba(0, 127, 255, 0.2), rgba(0, 127, 255, 0.04));
-        color: #1F9BD9;
+        color: var(--accent-text);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2490,7 +2497,7 @@ type HighchartsStatic = typeof import('highcharts');
         padding-top: 14px;
         font-size: 0.78rem;
         font-weight: 700;
-        color: #1F9BD9;
+        color: var(--accent-text);
         text-transform: uppercase;
         letter-spacing: 1px;
         display: flex;
@@ -2557,7 +2564,7 @@ type HighchartsStatic = typeof import('highcharts');
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #1F9BD9;
+        color: var(--accent-text);
         position: relative;
         transform-style: preserve-3d;
         transition:
@@ -2754,7 +2761,7 @@ type HighchartsStatic = typeof import('highcharts');
         gap: 10px;
         padding: 14px 36px;
         background: transparent;
-        color: #1F9BD9;
+        color: var(--accent-text);
         border: 1.5px solid #1F9BD9;
         font-size: 0.88rem;
         font-weight: 700;
@@ -3021,7 +3028,7 @@ type HighchartsStatic = typeof import('highcharts');
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: #1F9BD9;
+        color: var(--accent-text);
         font-size: 0.875rem;
         font-weight: 700;
         text-decoration: none;
@@ -3076,7 +3083,7 @@ type HighchartsStatic = typeof import('highcharts');
       .nl-btn {
         padding: 15px 48px;
         background: transparent;
-        color: #1f9bd9;
+        color: var(--accent-text);
         border: 1.5px solid #1f9bd9;
         border-radius: 6px;
         font-size: 0.92rem;
@@ -3563,7 +3570,7 @@ type HighchartsStatic = typeof import('highcharts');
 
       .key-facts-subtitle {
         font-size: 0.9rem;
-        color: #1F9BD9 !important;
+        color: var(--accent-text) !important;
         margin: 0 0 28px;
         max-width: 720px;
         text-align: left;
@@ -3620,7 +3627,7 @@ type HighchartsStatic = typeof import('highcharts');
 
       .key-fact-note {
         font-size: 0.75rem;
-        color: #1F9BD9;
+        color: var(--accent-text);
         text-transform: uppercase;
         letter-spacing: 1.5px;
         font-weight: 600;
@@ -3824,7 +3831,7 @@ type HighchartsStatic = typeof import('highcharts');
         transition: transform 0.3s ease;
       }
       .quick-link-item:hover .quick-link-action {
-        color: #1F9BD9;
+        color: var(--accent-text);
         gap: 8px;
       }
       .quick-link-item:hover .quick-link-action::after {
@@ -3860,7 +3867,7 @@ type HighchartsStatic = typeof import('highcharts');
       /*
     .style-hr {
       background: #FCD116 !important;
-      color: #1F9BD9 !important;
+      color: var(--accent-text) !important;
       border: none !important;
       height: 1px !important;
       width: auto !important;
@@ -3917,7 +3924,7 @@ type HighchartsStatic = typeof import('highcharts');
         text-align: center;
         margin-left: auto;
         margin-right: auto;
-        color: #1F9BD9 !important;
+        color: var(--accent-text) !important;
       }
 
       .practice-grid {
@@ -3975,7 +3982,7 @@ type HighchartsStatic = typeof import('highcharts');
       .practice-icon {
         width: 54px;
         height: 54px;
-        color: #1F9BD9; /* DRC blue */
+        color: var(--accent-text); /* DRC blue */
         flex-shrink: 0;
         border-radius: 50%; /* Circle */
         background: transparent;
@@ -4306,7 +4313,7 @@ type HighchartsStatic = typeof import('highcharts');
         gap: 10px;
         padding: 14px 38px;
         background-color: transparent;
-        color: #1F9BD9;
+        color: var(--accent-text);
         border: 1px solid #1F9BD9;
         font-size: 0.9rem;
         font-weight: 700;
@@ -4559,7 +4566,7 @@ type HighchartsStatic = typeof import('highcharts');
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: #1F9BD9;
+        color: var(--accent-text);
         font-size: 0.875rem;
         font-weight: 700;
         text-decoration: none;
@@ -4593,7 +4600,7 @@ type HighchartsStatic = typeof import('highcharts');
       .newsletter-learn-btn {
         padding: 16px 50px;
         background: transparent;
-        color: #1F9BD9;
+        color: var(--accent-text);
         border: 1px solid #1F9BD9;
         font-size: 0.95rem;
         font-weight: 700;
@@ -4737,7 +4744,7 @@ type HighchartsStatic = typeof import('highcharts');
       }
 
       .footer-column ul li a:hover {
-        color: #1F9BD9;
+        color: var(--accent-text);
         text-decoration: underline;
         text-underline-offset: 4px;
       }
@@ -4800,7 +4807,7 @@ type HighchartsStatic = typeof import('highcharts');
       }
 
       .privacy-link:hover {
-        color: #1F9BD9;
+        color: var(--accent-text);
       }
 
       /* ========================================
@@ -5567,18 +5574,18 @@ type HighchartsStatic = typeof import('highcharts');
 
       /* Key Facts */
       :host-context([data-theme="dark"]) .kf-section { background: linear-gradient(180deg, #243447, #1a2332); border-color: #2d4156; }
-      :host-context([data-theme="dark"]) .kf-section .sec-sub { color: #8899aa; }
+      :host-context([data-theme="dark"]) .kf-section .sec-sub { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .kf-card { background: linear-gradient(135deg, rgba(36,52,71,0.85), rgba(36,52,71,0.5)); box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
       :host-context([data-theme="dark"]) .kf-meta h3 { color: #e4eaf0; }
 
       /* Section headers */
       :host-context([data-theme="dark"]) .sec-title { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .sec-sub { color: #8899aa; }
+      :host-context([data-theme="dark"]) .sec-sub { color: #9fb0c3; }
 
       /* Quick Links */
       :host-context([data-theme="dark"]) .ql-section { background: #243447; border-color: #2d4156; }
       :host-context([data-theme="dark"]) .ql-info h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .ql-info p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .ql-info p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .ql-cta { color: #4fc3f7; }
 
       /* Quick Link marquee cards */
@@ -5602,30 +5609,30 @@ type HighchartsStatic = typeof import('highcharts');
 
       /* Offer */
       :host-context([data-theme="dark"]) .offer-section { background: #1a2332; }
-      :host-context([data-theme="dark"]) .offer-section .sec-sub { color: #8899aa; }
+      :host-context([data-theme="dark"]) .offer-section .sec-sub { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .o-card { background: #243447; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
       :host-context([data-theme="dark"]) .o-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
       :host-context([data-theme="dark"]) .o-card h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .o-card p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .o-card p { color: #9fb0c3; }
 
       /* Expertise */
-      :host-context([data-theme="dark"]) .exp-section .sec-sub { color: #8899aa; }
+      :host-context([data-theme="dark"]) .exp-section .sec-sub { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .exp-card { background: #243447; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
       :host-context([data-theme="dark"]) .exp-icon-wrap h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .exp-desc { color: #8899aa; }
-      :host-context([data-theme="dark"]) .exp-list li { color: #8899aa; }
+      :host-context([data-theme="dark"]) .exp-desc { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .exp-list li { color: #9fb0c3; }
 
       /* Contact */
       :host-context([data-theme="dark"]) .ct-section { background: #243447; }
       :host-context([data-theme="dark"]) .ct-text h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .ct-text p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .ct-text p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .ct-item:hover { background: rgba(79,195,247,0.05); }
       :host-context([data-theme="dark"]) .ct-sep { background: linear-gradient(to bottom, transparent, rgba(79,195,247,0.4), transparent); }
 
       /* President */
       :host-context([data-theme="dark"]) .pres-section { background: #243447; }
       :host-context([data-theme="dark"]) .pres-title { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .pres-para { color: #8899aa; }
+      :host-context([data-theme="dark"]) .pres-para { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .pres-dot { background: #2d4156; }
       :host-context([data-theme="dark"]) .pres-dot.on { background: #4fc3f7; }
 

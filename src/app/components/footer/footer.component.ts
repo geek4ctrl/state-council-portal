@@ -46,7 +46,7 @@ import { CommonModule } from '@angular/common';
 
             <!-- Quick Links -->
             <div class="footer-column">
-              <h3>{{ 'footer.quickLinks.title' | i18n }}</h3>
+              <h2>{{ 'footer.quickLinks.title' | i18n }}</h2>
               <ul>
                 <li><a routerLink="/presentation">{{ 'footer.quickLinks.about' | i18n }}</a></li>
                 <li><a routerLink="/judges">{{ 'footer.quickLinks.jurisprudence' | i18n }}</a></li>
@@ -58,7 +58,7 @@ import { CommonModule } from '@angular/common';
 
             <!-- Resources -->
             <div class="footer-column">
-              <h3>{{ 'footer.resources.title' | i18n }}</h3>
+              <h2>{{ 'footer.resources.title' | i18n }}</h2>
               <ul>
                 <li><a routerLink="/publications">{{ 'footer.resources.legalDocs' | i18n }}</a></li>
                 <li><a routerLink="/news">{{ 'footer.resources.decisions' | i18n }}</a></li>
@@ -70,7 +70,7 @@ import { CommonModule } from '@angular/common';
 
             <!-- Legal -->
             <div class="footer-column">
-              <h3>{{ 'footer.legal.title' | i18n }}</h3>
+              <h2>{{ 'footer.legal.title' | i18n }}</h2>
               <ul>
                 <li><a routerLink="/presentation">{{ 'footer.legal.terms' | i18n }}</a></li>
                 <li><a routerLink="/presentation">{{ 'footer.legal.privacy' | i18n }}</a></li>
@@ -190,7 +190,7 @@ import { CommonModule } from '@angular/common';
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #1F9BD9;
+        color: var(--accent-text);
         font-weight: 600;
         font-size: 0.85rem;
         margin-bottom: 10px;
@@ -234,11 +234,11 @@ import { CommonModule } from '@angular/common';
       .contact-chip svg {
         width: 14px;
         height: 14px;
-        color: #1F9BD9;
+        color: var(--accent-text);
       }
 
       /* Link Columns */
-      .footer-column h3 {
+      .footer-column h2 {
         color: #1a2942;
         font-size: 0.95rem;
         font-weight: 700;
@@ -262,7 +262,7 @@ import { CommonModule } from '@angular/common';
         display: inline-block;
       }
       .footer-column ul li a:hover {
-        color: #1F9BD9;
+        color: var(--accent-text);
         padding-left: 4px;
       }
 
@@ -326,7 +326,7 @@ import { CommonModule } from '@angular/common';
       }
       .copyright {
         font-size: 0.82rem;
-        color: #7b8594;
+        color: var(--muted-text);
         margin: 0;
       }
       .footer-bottom-links {
@@ -336,13 +336,13 @@ import { CommonModule } from '@angular/common';
         flex-wrap: wrap;
       }
       .footer-bottom-links a {
-        color: #7b8594;
+        color: var(--muted-text);
         text-decoration: none;
         font-size: 0.82rem;
         transition: color 0.2s ease;
       }
       .footer-bottom-links a:hover {
-        color: #1F9BD9;
+        color: var(--accent-text);
       }
       .dot-separator {
         width: 4px;
@@ -352,7 +352,7 @@ import { CommonModule } from '@angular/common';
       }
       .footer-hours {
         font-size: 0.82rem;
-        color: #7b8594;
+        color: var(--muted-text);
       }
 
       /* Responsive */
@@ -417,18 +417,22 @@ import { CommonModule } from '@angular/common';
         .footer-brand-name {
           font-size: 1rem;
         }
-        .footer-column h3 {
+        .footer-column h2 {
           font-size: 0.9rem;
         }
         .footer-column ul li a {
           font-size: 0.85rem;
+          padding: 7px 0;
+        }
+        .footer-column ul li {
+          margin-bottom: 0;
         }
       }
 
       /* Dark Mode */
       :host-context([data-theme="dark"]) .footer-main {
         background: linear-gradient(180deg, #1f2d3f 0%, #1a2332 100%);
-        color: #8899aa;
+        color: #9fb0c3;
       }
       :host-context([data-theme="dark"]) .footer-main::before {
         background: linear-gradient(90deg, transparent, rgba(79, 195, 247, 0.15), transparent);
@@ -437,7 +441,7 @@ import { CommonModule } from '@angular/common';
         color: #e4eaf0;
       }
       :host-context([data-theme="dark"]) .footer-about-text {
-        color: #8899aa;
+        color: #9fb0c3;
       }
       :host-context([data-theme="dark"]) .footer-address-card {
         background: #243447;
@@ -448,23 +452,23 @@ import { CommonModule } from '@angular/common';
         border-bottom-color: rgba(79, 195, 247, 0.1);
       }
       :host-context([data-theme="dark"]) .address-card-body p {
-        color: #8899aa;
+        color: #9fb0c3;
       }
       :host-context([data-theme="dark"]) .contact-chip {
         background: #243447;
         border-color: rgba(79, 195, 247, 0.12);
-        color: #8899aa;
+        color: #9fb0c3;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
       }
       :host-context([data-theme="dark"]) .contact-chip:hover {
         border-color: rgba(79, 195, 247, 0.3);
         color: #e4eaf0;
       }
-      :host-context([data-theme="dark"]) .footer-column h3 {
+      :host-context([data-theme="dark"]) .footer-column h2 {
         color: #e4eaf0;
       }
       :host-context([data-theme="dark"]) .footer-column ul li a {
-        color: #8899aa;
+        color: #9fb0c3;
       }
       :host-context([data-theme="dark"]) .footer-column ul li a:hover {
         color: #4fc3f7;
@@ -478,7 +482,7 @@ import { CommonModule } from '@angular/common';
       :host-context([data-theme="dark"]) .social-icon {
         background: #243447;
         border-color: rgba(79, 195, 247, 0.12);
-        color: #8899aa;
+        color: #9fb0c3;
       }
       :host-context([data-theme="dark"]) .social-icon:hover {
         background: #4fc3f7;
@@ -490,10 +494,10 @@ import { CommonModule } from '@angular/common';
         border-top-color: rgba(79, 195, 247, 0.06);
       }
       :host-context([data-theme="dark"]) .copyright {
-        color: #6b7d8e;
+        color: #93a4b6;
       }
       :host-context([data-theme="dark"]) .footer-bottom-links a {
-        color: #6b7d8e;
+        color: #93a4b6;
       }
       :host-context([data-theme="dark"]) .footer-bottom-links a:hover {
         color: #4fc3f7;
@@ -502,7 +506,7 @@ import { CommonModule } from '@angular/common';
         background: rgba(79, 195, 247, 0.15);
       }
       :host-context([data-theme="dark"]) .footer-hours {
-        color: #6b7d8e;
+        color: #93a4b6;
       }
     `,
   ],
