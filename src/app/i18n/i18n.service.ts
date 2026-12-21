@@ -60,6 +60,11 @@ export class I18nService {
       tap((payload) => {
         this.dictionary.set(payload);
         this.lang.set(resolvedLang);
+        // Tell browsers and screen readers which language the page is in.
+        // 'ts' is used here for Tshiluba, whose standard code is 'lua' ('ts' means Xitsonga).
+        if (typeof document !== 'undefined') {
+          document.documentElement.lang = resolvedLang === 'ts' ? 'lua' : resolvedLang;
+        }
       }),
       map(() => undefined)
     );

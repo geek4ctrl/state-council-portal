@@ -146,49 +146,52 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
             <form class="complaint-form" (submit)="sendReport($event)">
               <div class="form-row">
                 <div class="form-group">
-                  <input type="text" [placeholder]="'steps.forms.fullName' | i18n" required>
+                  <label class="visually-hidden" for="report-name">{{ 'steps.forms.fullName' | i18n }}</label>
+                  <input id="report-name" name="name" type="text" autocomplete="name" [placeholder]="'steps.forms.fullName' | i18n" required>
                 </div>
                 <div class="form-group">
-                  <input type="email" [placeholder]="'steps.forms.email' | i18n" required>
+                  <label class="visually-hidden" for="report-email">{{ 'steps.forms.email' | i18n }}</label>
+                  <input id="report-email" name="email" type="email" autocomplete="email" [placeholder]="'steps.forms.email' | i18n" required>
                 </div>
               </div>
 
               <div class="form-group">
-                <div class="custom-select" (click)="toggleDepartment('report')">
-                  <div class="select-trigger">
+                <div class="custom-select" (click)="toggleDepartment('report')" (keydown.escape)="closeDropdowns()">
+                  <button type="button" class="select-trigger" aria-haspopup="listbox" [attr.aria-expanded]="departmentOpenReport()" [attr.aria-label]="('steps.forms.department' | i18n) + (selectedDepartmentReport() ? ' : ' + selectedDepartmentReport() : '')">
                     <span [class.placeholder]="!selectedDepartmentReport()">
                       {{ selectedDepartmentReport() || ('steps.forms.department' | i18n) }}
                     </span>
                     <svg class="dropdown-arrow" [class.open]="departmentOpenReport()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
-                  </div>
+                  </button>
                   @if (departmentOpenReport()) {
-                    <div class="select-dropdown">
-                      <div class="dropdown-item" (click)="selectDepartment('report', 'criminal', $event)">
+                    <div class="select-dropdown" role="listbox">
+                      <button type="button" class="dropdown-item" role="option" (click)="selectDepartment('report', 'criminal', $event)">
                         {{ 'steps.forms.chambers.criminal' | i18n }}
-                      </div>
-                      <div class="dropdown-item" (click)="selectDepartment('report', 'civil', $event)">
+                      </button>
+                      <button type="button" class="dropdown-item" role="option" (click)="selectDepartment('report', 'civil', $event)">
                         {{ 'steps.forms.chambers.civil' | i18n }}
-                      </div>
-                      <div class="dropdown-item" (click)="selectDepartment('report', 'social', $event)">
+                      </button>
+                      <button type="button" class="dropdown-item" role="option" (click)="selectDepartment('report', 'social', $event)">
                         {{ 'steps.forms.chambers.social' | i18n }}
-                      </div>
-                      <div class="dropdown-item" (click)="selectDepartment('report', 'commercial', $event)">
+                      </button>
+                      <button type="button" class="dropdown-item" role="option" (click)="selectDepartment('report', 'commercial', $event)">
                         {{ 'steps.forms.chambers.commercial' | i18n }}
-                      </div>
+                      </button>
                     </div>
                   }
                 </div>
               </div>
 
               <div class="form-group">
-                <textarea [placeholder]="'steps.forms.message' | i18n" rows="6" required></textarea>
+                <label class="visually-hidden" for="report-message">{{ 'steps.forms.message' | i18n }}</label>
+                <textarea id="report-message" name="message" [placeholder]="'steps.forms.message' | i18n" rows="6" required></textarea>
               </div>
 
               <div class="form-submit">
                 <button type="submit" class="mag-btn" [disabled]="isSendingReport()" (mousemove)="mag($event)" (mouseleave)="magOut($event)" (click)="ripple($event)">
-                  <span>{{ isSendingReport() ? 'Sending...' : ('steps.forms.submit' | i18n) }}</span>
+                  <span>{{ isSendingReport() ? ('steps.forms.sending' | i18n) : ('steps.forms.submit' | i18n) }}</span>
                 </button>
               </div>
             </form>
@@ -205,66 +208,68 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
             <form class="appointment-form" (submit)="sendAppointment($event)">
               <div class="form-row">
                 <div class="form-group">
-                  <input type="text" [placeholder]="'steps.forms.fullName' | i18n" required>
+                  <label class="visually-hidden" for="appointment-name">{{ 'steps.forms.fullName' | i18n }}</label>
+                  <input id="appointment-name" name="name" type="text" autocomplete="name" [placeholder]="'steps.forms.fullName' | i18n" required>
                 </div>
                 <div class="form-group">
-                  <input type="email" [placeholder]="'steps.forms.email' | i18n" required>
+                  <label class="visually-hidden" for="appointment-email">{{ 'steps.forms.email' | i18n }}</label>
+                  <input id="appointment-email" name="email" type="email" autocomplete="email" [placeholder]="'steps.forms.email' | i18n" required>
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
-                  <div class="custom-select" (click)="toggleDepartment('appointment')">
-                    <div class="select-trigger">
+                  <div class="custom-select" (click)="toggleDepartment('appointment')" (keydown.escape)="closeDropdowns()">
+                    <button type="button" class="select-trigger" aria-haspopup="listbox" [attr.aria-expanded]="departmentOpenAppointment()" [attr.aria-label]="('steps.forms.department' | i18n) + (selectedDepartmentAppointment() ? ' : ' + selectedDepartmentAppointment() : '')">
                       <span [class.placeholder]="!selectedDepartmentAppointment()">
                         {{ selectedDepartmentAppointment() || ('steps.forms.department' | i18n) }}
                       </span>
                       <svg class="dropdown-arrow" [class.open]="departmentOpenAppointment()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="6 9 12 15 18 9"></polyline>
                       </svg>
-                    </div>
+                    </button>
                     @if (departmentOpenAppointment()) {
-                      <div class="select-dropdown">
-                        <div class="dropdown-item" (click)="selectDepartment('appointment', 'criminal', $event)">
+                      <div class="select-dropdown" role="listbox">
+                        <button type="button" class="dropdown-item" role="option" (click)="selectDepartment('appointment', 'criminal', $event)">
                           {{ 'steps.forms.chambers.criminal' | i18n }}
-                        </div>
-                        <div class="dropdown-item" (click)="selectDepartment('appointment', 'civil', $event)">
+                        </button>
+                        <button type="button" class="dropdown-item" role="option" (click)="selectDepartment('appointment', 'civil', $event)">
                           {{ 'steps.forms.chambers.civil' | i18n }}
-                        </div>
-                        <div class="dropdown-item" (click)="selectDepartment('appointment', 'social', $event)">
+                        </button>
+                        <button type="button" class="dropdown-item" role="option" (click)="selectDepartment('appointment', 'social', $event)">
                           {{ 'steps.forms.chambers.social' | i18n }}
-                        </div>
-                        <div class="dropdown-item" (click)="selectDepartment('appointment', 'commercial', $event)">
+                        </button>
+                        <button type="button" class="dropdown-item" role="option" (click)="selectDepartment('appointment', 'commercial', $event)">
                           {{ 'steps.forms.chambers.commercial' | i18n }}
-                        </div>
+                        </button>
                       </div>
                     }
                   </div>
                 </div>
                 <div class="form-group">
-                  <div class="custom-select" (click)="toggleMeeting()">
-                    <div class="select-trigger">
+                  <div class="custom-select" (click)="toggleMeeting()" (keydown.escape)="closeDropdowns()">
+                    <button type="button" class="select-trigger" aria-haspopup="listbox" [attr.aria-expanded]="meetingOpen()" [attr.aria-label]="('steps.forms.meeting.placeholder' | i18n) + (selectedMeeting() ? ' : ' + selectedMeeting() : '')">
                       <span [class.placeholder]="!selectedMeeting()">
                         {{ selectedMeeting() || ('steps.forms.meeting.placeholder' | i18n) }}
                       </span>
                       <svg class="dropdown-arrow" [class.open]="meetingOpen()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="6 9 12 15 18 9"></polyline>
                       </svg>
-                    </div>
+                    </button>
                     @if (meetingOpen()) {
-                      <div class="select-dropdown">
-                        <div class="dropdown-item" (click)="selectMeeting('first-president', $event)">
+                      <div class="select-dropdown" role="listbox">
+                        <button type="button" class="dropdown-item" role="option" (click)="selectMeeting('first-president', $event)">
                           {{ 'steps.forms.meeting.firstPresident' | i18n }}
-                        </div>
-                        <div class="dropdown-item" (click)="selectMeeting('chamber-president', $event)">
+                        </button>
+                        <button type="button" class="dropdown-item" role="option" (click)="selectMeeting('chamber-president', $event)">
                           {{ 'steps.forms.meeting.chamberPresident' | i18n }}
-                        </div>
-                        <div class="dropdown-item" (click)="selectMeeting('legal-advisor', $event)">
+                        </button>
+                        <button type="button" class="dropdown-item" role="option" (click)="selectMeeting('legal-advisor', $event)">
                           {{ 'steps.forms.meeting.legalAdvisor' | i18n }}
-                        </div>
-                        <div class="dropdown-item" (click)="selectMeeting('clerk', $event)">
+                        </button>
+                        <button type="button" class="dropdown-item" role="option" (click)="selectMeeting('clerk', $event)">
                           {{ 'steps.forms.meeting.clerk' | i18n }}
-                        </div>
+                        </button>
                       </div>
                     }
                   </div>
@@ -272,41 +277,42 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
               </div>
 
               <div class="form-group">
-                <div class="custom-select" (click)="toggleVisit()">
-                  <div class="select-trigger">
+                <div class="custom-select" (click)="toggleVisit()" (keydown.escape)="closeDropdowns()">
+                  <button type="button" class="select-trigger" aria-haspopup="listbox" [attr.aria-expanded]="visitOpen()" [attr.aria-label]="('steps.forms.visit.placeholder' | i18n) + (selectedVisit() ? ' : ' + selectedVisit() : '')">
                     <span [class.placeholder]="!selectedVisit()">
                       {{ selectedVisit() || ('steps.forms.visit.placeholder' | i18n) }}
                     </span>
                     <svg class="dropdown-arrow" [class.open]="visitOpen()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
-                  </div>
+                  </button>
                   @if (visitOpen()) {
-                    <div class="select-dropdown">
-                      <div class="dropdown-item" (click)="selectVisit('this-week', $event)">
+                    <div class="select-dropdown" role="listbox">
+                      <button type="button" class="dropdown-item" role="option" (click)="selectVisit('this-week', $event)">
                         {{ 'steps.forms.visit.thisWeek' | i18n }}
-                      </div>
-                      <div class="dropdown-item" (click)="selectVisit('next-week', $event)">
+                      </button>
+                      <button type="button" class="dropdown-item" role="option" (click)="selectVisit('next-week', $event)">
                         {{ 'steps.forms.visit.nextWeek' | i18n }}
-                      </div>
-                      <div class="dropdown-item" (click)="selectVisit('this-month', $event)">
+                      </button>
+                      <button type="button" class="dropdown-item" role="option" (click)="selectVisit('this-month', $event)">
                         {{ 'steps.forms.visit.thisMonth' | i18n }}
-                      </div>
-                      <div class="dropdown-item" (click)="selectVisit('next-month', $event)">
+                      </button>
+                      <button type="button" class="dropdown-item" role="option" (click)="selectVisit('next-month', $event)">
                         {{ 'steps.forms.visit.nextMonth' | i18n }}
-                      </div>
+                      </button>
                     </div>
                   }
                 </div>
               </div>
 
               <div class="form-group">
-                <textarea [placeholder]="'steps.forms.message' | i18n" rows="6" required></textarea>
+                <label class="visually-hidden" for="appointment-message">{{ 'steps.forms.message' | i18n }}</label>
+                <textarea id="appointment-message" name="message" [placeholder]="'steps.forms.message' | i18n" rows="6" required></textarea>
               </div>
 
               <div class="form-submit">
                 <button type="submit" class="mag-btn" [disabled]="isSendingAppointment()" (mousemove)="mag($event)" (mouseleave)="magOut($event)" (click)="ripple($event)">
-                  <span>{{ isSendingAppointment() ? 'Sending...' : ('steps.forms.submit' | i18n) }}</span>
+                  <span>{{ isSendingAppointment() ? ('steps.forms.sending' | i18n) : ('steps.forms.submit' | i18n) }}</span>
                 </button>
               </div>
             </form>
@@ -724,7 +730,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
     .form-group input::placeholder,
     .form-group textarea::placeholder {
-      color: #999;
+      color: var(--muted-text);
     }
 
     .form-group textarea {
@@ -741,6 +747,9 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
     .select-trigger {
       width: 100%;
+      font: inherit;
+      text-align: left;
+      color: inherit;
       padding: 15px 20px;
       background: white;
       border: 1px solid #ddd;
@@ -762,7 +771,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
     }
 
     .select-trigger span.placeholder {
-      color: #999;
+      color: var(--muted-text);
     }
 
     .dropdown-arrow {
@@ -803,6 +812,12 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
     }
 
     .dropdown-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      background: transparent;
+      border: 0;
       padding: 14px 20px;
       color: black;
       font-size: 0.95rem;
@@ -815,12 +830,20 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       border-bottom: none;
     }
 
-    .dropdown-item:hover {
-      background-color: #6a6a6a;
+    .dropdown-item:hover,
+    .dropdown-item:focus-visible {
+      background-color: #cfdeeb;
+      outline: none;
     }
 
     .dropdown-item:active {
-      background-color: #5a5a5a;
+      background-color: #bcd0e2;
+    }
+
+    .select-trigger:focus-visible,
+    .dropdown-item:focus-visible {
+      outline: 3px solid var(--accent-text);
+      outline-offset: 2px;
     }
 
     .form-submit {
@@ -830,7 +853,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
     .form-submit button {
       background: white;
-      color: #1F9BD9;
+      color: var(--accent-text);
       border: 1px solid #1F9BD9;
       padding: 15px 50px;
       font-size: 0.9rem;
@@ -842,7 +865,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
     .form-submit button:hover {
       background: transparent;
-      color: #1F9BD9;
+      color: var(--accent-text);
     }
 
     /* Appeal Tab: Steps, Email CTA, FAQs */
@@ -916,7 +939,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
     .email-cta {
       display: inline-block;
       background: white;
-      color: #1F9BD9;
+      color: var(--accent-text);
       border: 1px solid #1F9BD9;
       padding: 14px 36px;
       font-size: 0.9rem;
@@ -982,7 +1005,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       height: 18px;
       flex-shrink: 0;
       transition: transform 0.3s ease;
-      color: #1F9BD9;
+      color: var(--accent-text);
     }
     .faq-item.open .faq-chevron {
       transform: rotate(180deg);
@@ -1139,7 +1162,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       width: 26px;
       height: 26px;
       flex-shrink: 0;
-      color: #1F9BD9;
+      color: var(--accent-text);
       margin-top: 2px;
     }
 
@@ -1333,11 +1356,11 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
     .r1{inset:10px;animation:rOrbit1 2.5s linear infinite;}
     .r2{inset:0;animation:rOrbit2 3.5s linear infinite;}
     .r3{inset:-12px;animation:rOrbit3 5s linear infinite;}
-    .sphere-core{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,rgba(31,155,217,.25),rgba(31,155,217,.05));border:1px solid rgba(31,155,217,.5);display:flex;align-items:center;justify-content:center;color:#1F9BD9;box-shadow:0 0 30px rgba(31,155,217,.3);animation:float 3s ease-in-out infinite;}
+    .sphere-core{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,rgba(31,155,217,.25),rgba(31,155,217,.05));border:1px solid rgba(31,155,217,.5);display:flex;align-items:center;justify-content:center;color: var(--accent-text);box-shadow:0 0 30px rgba(31,155,217,.3);animation:float 3s ease-in-out infinite;}
     .sphere-core svg{width:30px;height:30px;}
     .loader-track{width:220px;height:3px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;}
     .loader-fill{height:100%;background:linear-gradient(90deg,#1F9BD9,#e0b98a);border-radius:99px;animation:fillBar 2s ease-in-out infinite;}
-    .loader-label{font-size:.72rem;font-weight:700;letter-spacing:2px;color:#1F9BD9;text-transform:uppercase;animation:labelPulse 2s ease-in-out infinite;}
+    .loader-label{font-size:.72rem;font-weight:700;letter-spacing:2px;color: var(--accent-text);text-transform:uppercase;animation:labelPulse 2s ease-in-out infinite;}
     .anim-line{animation:lineExpand .8s ease-out both;}
     .anim-up{animation:upFade .7s cubic-bezier(.23,1,.32,1) both;opacity:0;}
     .a-d1{animation-delay:.15s;}
@@ -1349,13 +1372,13 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
     /* Dark mode overrides */
     :host-context([data-theme="dark"]) .page-container { background: #1a2332; }
     :host-context([data-theme="dark"]) .tabs-section { background: #243447; border-bottom-color: #2d4156; }
-    :host-context([data-theme="dark"]) .tab { color: #8899aa; }
+    :host-context([data-theme="dark"]) .tab { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .tab:hover { color: #e4eaf0; background: #2a3d52; }
     :host-context([data-theme="dark"]) .tab.active { color: #e4eaf0; border-bottom-color: #4fc3f7; }
     :host-context([data-theme="dark"]) .tab-separator { background: #2d4156; }
     :host-context([data-theme="dark"]) .form-section { background: #1a2332; }
     :host-context([data-theme="dark"]) .form-header h2 { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .form-subtitle { color: #8899aa !important; }
+    :host-context([data-theme="dark"]) .form-subtitle { color: #9fb0c3 !important; }
     :host-context([data-theme="dark"]) .form-group input,
     :host-context([data-theme="dark"]) .form-group textarea { background: #243447; border-color: #2d4156; color: #e4eaf0; }
     :host-context([data-theme="dark"]) .form-group input:focus,
@@ -1369,17 +1392,18 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
     :host-context([data-theme="dark"]) .dropdown-arrow { stroke: #8899aa; }
     :host-context([data-theme="dark"]) .select-dropdown { background: #2a3d52; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
     :host-context([data-theme="dark"]) .dropdown-item { color: #e4eaf0; border-bottom-color: #2d4156; }
-    :host-context([data-theme="dark"]) .dropdown-item:hover { background-color: #2d4156; }
+    :host-context([data-theme="dark"]) .dropdown-item:hover,
+    :host-context([data-theme="dark"]) .dropdown-item:focus-visible { background-color: #36506b; }
     :host-context([data-theme="dark"]) .dropdown-item:active { background-color: #2d4156; }
     :host-context([data-theme="dark"]) .form-submit button { background: #243447; color: #4fc3f7; border-color: #4fc3f7; }
     :host-context([data-theme="dark"]) .form-submit button:hover { background: transparent; color: #81d4fa; }
     :host-context([data-theme="dark"]) .appeal-step { background: #243447; border-left-color: #4fc3f7; }
     :host-context([data-theme="dark"]) .appeal-step:hover { background: #2a3d52; }
     :host-context([data-theme="dark"]) .step-body h3 { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .step-body p { color: #8899aa; }
+    :host-context([data-theme="dark"]) .step-body p { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .have-questions { background: rgba(79,195,247,0.08); }
     :host-context([data-theme="dark"]) .have-questions h3 { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .have-questions p { color: #8899aa; }
+    :host-context([data-theme="dark"]) .have-questions p { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .email-cta { background: #243447; color: #4fc3f7; border-color: #4fc3f7; }
     :host-context([data-theme="dark"]) .email-cta:hover { background: #4fc3f7; color: #1a2332; }
     :host-context([data-theme="dark"]) .faq-item { background: #243447; border-color: #2d4156; }
@@ -1388,12 +1412,12 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
     :host-context([data-theme="dark"]) .faq-question { color: #e4eaf0; }
     :host-context([data-theme="dark"]) .faq-question:hover { background: #2a3d52; }
     :host-context([data-theme="dark"]) .faq-item.open .faq-question { background: rgba(79,195,247,0.08); }
-    :host-context([data-theme="dark"]) .faq-answer p { color: #8899aa; border-top-color: #2d4156; }
+    :host-context([data-theme="dark"]) .faq-answer p { color: #9fb0c3; border-top-color: #2d4156; }
     :host-context([data-theme="dark"]) .map-section { background: linear-gradient(180deg, #1a2332 0%, #243447 50%, #1a2332 100%); }
     :host-context([data-theme="dark"]) .map-header h2 { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .map-subtitle { color: #8899aa; }
+    :host-context([data-theme="dark"]) .map-subtitle { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .address-card { background: #243447; border-color: #2d4156; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
-    :host-context([data-theme="dark"]) .address-text p { color: #8899aa; }
+    :host-context([data-theme="dark"]) .address-text p { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .address-line1 { color: #e4eaf0 !important; }
     :host-context([data-theme="dark"]) .map-container { box-shadow: 0 24px 60px rgba(0,0,0,0.4); border-color: #2d4156; }
   `]
@@ -1504,6 +1528,14 @@ export class StepsComponent implements OnInit, AfterViewInit {
       this.departmentOpenReport.set(false);
       this.departmentOpenAppointment.set(false);
     }
+    this.meetingOpen.set(false);
+    this.visitOpen.set(false);
+  }
+
+  closeDropdowns() {
+    this.departmentOpenReport.set(false);
+    this.departmentOpenAppointment.set(false);
+    this.departmentOpenAppeal.set(false);
     this.meetingOpen.set(false);
     this.visitOpen.set(false);
   }

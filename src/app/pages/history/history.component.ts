@@ -20,7 +20,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       padding: 3rem 1rem;
     }
     h1 {
-      color: #FCD116;
+      color: var(--ink-heading);
       margin-bottom: 1rem;
     }
   `]

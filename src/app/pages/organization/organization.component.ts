@@ -369,7 +369,7 @@ type HighchartsStatic = typeof import('highcharts');
               >
                 <span class="service-icon">📋</span>
                 <div class="service-text">
-                  <h4>{{ 'organization.services.divisions.title' | i18n }}</h4>
+                  <h3>{{ 'organization.services.divisions.title' | i18n }}</h3>
                   <ol>
                     <li>{{ 'organization.services.divisions.rooms' | i18n }}</li>
                     <li>{{ 'organization.services.divisions.council' | i18n }}</li>
@@ -385,7 +385,7 @@ type HighchartsStatic = typeof import('highcharts');
               >
                 <span class="service-icon">🏛️</span>
                 <div class="service-text">
-                  <h4>{{ 'organization.services.rooms.title' | i18n }}</h4>
+                  <h3>{{ 'organization.services.rooms.title' | i18n }}</h3>
                   <p>{{ 'organization.services.rooms.body' | i18n }}</p>
                 </div>
               </div>
@@ -397,7 +397,7 @@ type HighchartsStatic = typeof import('highcharts');
               >
                 <span class="service-icon">⚖️</span>
                 <div class="service-text">
-                  <h4>{{ 'organization.services.council.title' | i18n }}</h4>
+                  <h3>{{ 'organization.services.council.title' | i18n }}</h3>
                   <p>{{ 'organization.services.council.body' | i18n }}</p>
                 </div>
               </div>
@@ -409,7 +409,7 @@ type HighchartsStatic = typeof import('highcharts');
               >
                 <span class="service-icon">📚</span>
                 <div class="service-text">
-                  <h4>{{ 'organization.services.registers.title' | i18n }}</h4>
+                  <h3>{{ 'organization.services.registers.title' | i18n }}</h3>
                   <p>{{ 'organization.services.registers.body' | i18n }}</p>
                 </div>
               </div>
@@ -421,7 +421,7 @@ type HighchartsStatic = typeof import('highcharts');
                 <div class="detail-box active reveal-on-scroll">
                   <span class="detail-icon">📋</span>
                   <div class="detail-content">
-                    <h4>{{ 'organization.services.details.chambers.title' | i18n }}</h4>
+                    <h3>{{ 'organization.services.details.chambers.title' | i18n }}</h3>
                     <ol>
                       <li>{{ 'organization.services.details.chambers.item1' | i18n }}</li>
                       <li>{{ 'organization.services.details.chambers.item2' | i18n }}</li>
@@ -438,7 +438,7 @@ type HighchartsStatic = typeof import('highcharts');
                 <div class="detail-box active reveal-on-scroll">
                   <span class="detail-icon">🏛️</span>
                   <div class="detail-content">
-                    <h4>{{ 'organization.services.details.rooms.title' | i18n }}</h4>
+                    <h3>{{ 'organization.services.details.rooms.title' | i18n }}</h3>
                     <p>{{ 'organization.services.details.rooms.body1' | i18n }}</p>
                     <p>{{ 'organization.services.details.rooms.body2' | i18n }}</p>
                     <p>{{ 'organization.services.details.rooms.body3' | i18n }}</p>
@@ -451,7 +451,7 @@ type HighchartsStatic = typeof import('highcharts');
                 <div class="detail-box active reveal-on-scroll">
                   <span class="detail-icon">⚖️</span>
                   <div class="detail-content">
-                    <h4>{{ 'organization.services.details.council.title' | i18n }}</h4>
+                    <h3>{{ 'organization.services.details.council.title' | i18n }}</h3>
                     <p>{{ 'organization.services.details.council.body1' | i18n }}</p>
                     <p>{{ 'organization.services.details.council.body2' | i18n }}</p>
                     <p>{{ 'organization.services.details.council.body3' | i18n }}</p>
@@ -464,7 +464,7 @@ type HighchartsStatic = typeof import('highcharts');
                 <div class="detail-box active reveal-on-scroll">
                   <span class="detail-icon">📚</span>
                   <div class="detail-content">
-                    <h4>{{ 'organization.services.details.registers.title' | i18n }}</h4>
+                    <h3>{{ 'organization.services.details.registers.title' | i18n }}</h3>
                     <p>{{ 'organization.services.details.registers.body1' | i18n }}</p>
                     <p>{{ 'organization.services.details.registers.body2' | i18n }}</p>
                     <p>{{ 'organization.services.details.registers.body3' | i18n }}</p>
@@ -783,7 +783,7 @@ type HighchartsStatic = typeof import('highcharts');
       .senior-label {
         font-size: 0.8rem;
         font-weight: 700;
-        color: #1f9bd9;
+        color: var(--accent-text);
         letter-spacing: 3px;
         margin-bottom: 0;
         padding-bottom: 20px;
@@ -1176,7 +1176,7 @@ type HighchartsStatic = typeof import('highcharts');
         font-size: 0.95rem;
         font-weight: 700;
         letter-spacing: 0.6px;
-        color: #1f9bd9;
+        color: var(--accent-text);
       }
 
       .first-president-slot .member-info {
@@ -1317,7 +1317,7 @@ type HighchartsStatic = typeof import('highcharts');
 
       .learn-more {
         font-size: 0.78rem;
-        color: #1f9bd9;
+        color: var(--accent-text);
         text-decoration: none;
         font-weight: 700;
         letter-spacing: 1.5px;
@@ -1337,7 +1337,7 @@ type HighchartsStatic = typeof import('highcharts');
       }
 
       .learn-more:hover {
-        color: #1f9bd9;
+        color: var(--accent-text);
       }
 
       .learn-more:hover::after {
@@ -1466,7 +1466,7 @@ type HighchartsStatic = typeof import('highcharts');
       }
 
       .service-link:hover {
-        color: #1f9bd9;
+        color: var(--accent-text);
         transform: translateX(3px);
       }
 
@@ -1569,7 +1569,7 @@ type HighchartsStatic = typeof import('highcharts');
         /* background: radial-gradient(circle at 30% 30%, #b59b7a, #6d5a43); */
       }
 
-      .service-text h4 {
+      .service-text h3 {
         font-size: 1.05rem;
         font-weight: 600;
         color: #1a1a1a;
@@ -2008,7 +2008,7 @@ type HighchartsStatic = typeof import('highcharts');
           font-size: 1rem;
         }
 
-        .service-text h4,
+        .service-text h3,
         .detail-content h4 {
           font-size: 0.98rem;
         }
@@ -2294,7 +2294,7 @@ type HighchartsStatic = typeof import('highcharts');
           font-size: 0.98rem;
         }
 
-        .service-text h4,
+        .service-text h3,
         .detail-content h4 {
           font-size: 0.92rem;
           margin-bottom: 12px;
@@ -2502,7 +2502,7 @@ type HighchartsStatic = typeof import('highcharts');
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #1f9bd9;
+        color: var(--accent-text);
         box-shadow: 0 0 30px rgba(31, 155, 217, 0.3);
         animation: float 3s ease-in-out infinite;
       }
@@ -2527,7 +2527,7 @@ type HighchartsStatic = typeof import('highcharts');
         font-size: 0.72rem;
         font-weight: 700;
         letter-spacing: 2px;
-        color: #1f9bd9;
+        color: var(--accent-text);
         animation: labelPulse 2s ease-in-out infinite;
       }
       .org-header-line,
@@ -2627,18 +2627,18 @@ type HighchartsStatic = typeof import('highcharts');
       :host-context([data-theme="dark"]) .president-card-large { background: #243447; }
       :host-context([data-theme="dark"]) .president-info-large { background: #243447; }
       :host-context([data-theme="dark"]) .president-title-underlined { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .president-description { color: #8899aa; }
+      :host-context([data-theme="dark"]) .president-description { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .president-description strong { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .section-tag span { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .section-title { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .section-title-white { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .section-heading { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .section-subheading { color: #8899aa; }
-      :host-context([data-theme="dark"]) .section-description { color: #8899aa; }
+      :host-context([data-theme="dark"]) .section-subheading { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .section-description { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .president-info { background: #243447; }
       :host-context([data-theme="dark"]) .president-name { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .president-title-text { color: #8899aa; }
-      :host-context([data-theme="dark"]) .president-bio { color: #8899aa; }
+      :host-context([data-theme="dark"]) .president-title-text { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .president-bio { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .about-section { background: radial-gradient(circle at 12% 18%, rgba(88,166,255,0.06), transparent 45%), radial-gradient(circle at 88% 12%, rgba(139,148,158,0.06), transparent 48%), linear-gradient(180deg, #1a2332 0%, #243447 100%); border-bottom-color: #2d4156; }
       :host-context([data-theme="dark"]) .about-card { background: #243447; border-color: #2d4156; box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .about-card:hover { border-color: rgba(88,166,255,0.3); box-shadow: 0 12px 26px rgba(0,0,0,0.5); }
@@ -2648,33 +2648,33 @@ type HighchartsStatic = typeof import('highcharts');
       :host-context([data-theme="dark"]) .members-section { background: #1a2332; }
       :host-context([data-theme="dark"]) .members-filter-section { background: #1a2332; }
       :host-context([data-theme="dark"]) .members-filter { background: #243447; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
-      :host-context([data-theme="dark"]) .filter-group label { color: #8899aa; }
+      :host-context([data-theme="dark"]) .filter-group label { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .filter-group input,
       :host-context([data-theme="dark"]) .filter-group select { background: #1a2332; color: #e4eaf0; border-color: #2d4156; }
       :host-context([data-theme="dark"]) .filter-group input:focus,
       :host-context([data-theme="dark"]) .filter-group select:focus { background: #243447; border-color: #4fc3f7; }
-      :host-context([data-theme="dark"]) .filter-summary { color: #8899aa; }
+      :host-context([data-theme="dark"]) .filter-summary { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .org-chart-section { background: linear-gradient(180deg, #1a2332 0%, #243447 100%); border-bottom-color: #2d4156; }
       :host-context([data-theme="dark"]) .org-chart-section.org-chart-names { background: linear-gradient(180deg, #1a2332 0%, #243447 100%); }
       :host-context([data-theme="dark"]) .org-chart-section .section-title { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .org-node { background: #2a3d52; border-color: #2d4156; color: #e4eaf0; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
       :host-context([data-theme="dark"]) .org-node.muted { background: linear-gradient(135deg, rgba(31,155,217,0.15) 0%, rgba(31,155,217,0.1) 100%); border-color: rgba(31,155,217,0.3); color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .org-chart-subtitle { color: #8899aa; }
+      :host-context([data-theme="dark"]) .org-chart-subtitle { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .org-chart-connector { background: linear-gradient(to bottom, rgba(139,148,158,0.3), rgba(139,148,158,0.1)); }
       :host-context([data-theme="dark"]) .leadership-photo-card { background: #243447; border-color: #2d4156; box-shadow: 0 10px 28px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .leadership-photo-role { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .leadership-photo-name { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .leadership-photo-detail { color: #8899aa; }
+      :host-context([data-theme="dark"]) .leadership-photo-detail { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .chart-card { background: #243447; border-color: rgba(240,246,252,0.1); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .chart-card .chart-name { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .chart-card .chart-role { color: #8899aa; }
+      :host-context([data-theme="dark"]) .chart-card .chart-role { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .member-card { background: #243447; border-color: #2d4156; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .member-card:hover { box-shadow: 0 12px 35px rgba(0,0,0,0.5); border-color: rgba(88,166,255,0.4); }
       :host-context([data-theme="dark"]) .member-image { background: linear-gradient(135deg, #2a3d52 0%, #2d4156 100%); }
       :host-context([data-theme="dark"]) .member-info { background: #243447; border-top-color: #4fc3f7; }
       :host-context([data-theme="dark"]) .member-info h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .member-title { color: #8899aa; }
-      :host-context([data-theme="dark"]) .member-email { color: #8899aa; }
+      :host-context([data-theme="dark"]) .member-title { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .member-email { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .first-president-slot { background: #243447; border-color: #2d4156; box-shadow: 0 10px 28px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .presidents-section .member-card,
       :host-context([data-theme="dark"]) .advisors-section .member-card { background: #243447; border-color: #2d4156; box-shadow: 0 10px 28px rgba(0,0,0,0.4); }
@@ -2682,31 +2682,31 @@ type HighchartsStatic = typeof import('highcharts');
       :host-context([data-theme="dark"]) .service-box { background: linear-gradient(145deg, #243447, #2a3d52); border-color: #2d4156; box-shadow: 0 18px 40px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .service-box:hover { border-color: rgba(88,166,255,0.3); box-shadow: 0 22px 46px rgba(0,0,0,0.5); }
       :host-context([data-theme="dark"]) .service-box h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .service-box p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .service-box p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .service-link { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .services-section { background: #1a2332; }
       :host-context([data-theme="dark"]) .service-item { background: linear-gradient(135deg, #243447 0%, #2a3d52 100%); border-color: #2d4156; box-shadow: 0 16px 32px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .service-item:hover { border-color: rgba(88,166,255,0.35); box-shadow: 0 20px 36px rgba(0,0,0,0.5); }
       :host-context([data-theme="dark"]) .service-item.active { border-color: #4fc3f7; }
-      :host-context([data-theme="dark"]) .service-text h4 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .service-text p { color: #8899aa; }
-      :host-context([data-theme="dark"]) .service-text ol { color: #8899aa; }
+      :host-context([data-theme="dark"]) .service-text h3 { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .service-text p { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .service-text ol { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .detail-box { background: linear-gradient(140deg, #243447 0%, #2a3d52 100%); border-color: #2d4156; box-shadow: 0 18px 36px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .detail-content h4 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .detail-content p { color: #8899aa; }
-      :host-context([data-theme="dark"]) .detail-content ol { color: #8899aa; }
+      :host-context([data-theme="dark"]) .detail-content p { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .detail-content ol { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .jurisdiction-section { background: #243447; }
       :host-context([data-theme="dark"]) .jurisdiction-card { background: #2a3d52; border-color: rgba(240,246,252,0.1); }
       :host-context([data-theme="dark"]) .jurisdiction-card h4 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .jurisdiction-card p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .jurisdiction-card p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .greffe-section { background: #1a2332; }
       :host-context([data-theme="dark"]) .greffe-card { background: #243447; border-color: rgba(240,246,252,0.1); }
       :host-context([data-theme="dark"]) .greffe-card h4 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .greffe-card p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .greffe-card p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .rubric-card { background: #243447; border-color: rgba(240,246,252,0.1); }
       :host-context([data-theme="dark"]) .rubric-card h3 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .rubric-card p,
-      :host-context([data-theme="dark"]) .rubric-card li { color: #8899aa; }
+      :host-context([data-theme="dark"]) .rubric-card li { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .highcharts-container .highcharts-background { fill: transparent; }
     `,
   ],

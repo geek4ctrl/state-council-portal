@@ -53,7 +53,7 @@ const ORG_CHILD_SECTIONS = new Set([
   imports: [RouterLink, I18nPipe],
   template: `
     @if (breadcrumbs().length > 0) {
-      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <nav class="breadcrumb-nav" [attr.aria-label]="'a11y.breadcrumb' | i18n">
         <div class="container">
           <ol class="breadcrumb-list">
             <li class="breadcrumb-item">
@@ -132,6 +132,9 @@ const ORG_CHILD_SECTIONS = new Set([
         border-radius: 6px;
         transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
         position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
       }
 
       .breadcrumb-link::after {
@@ -149,7 +152,7 @@ const ORG_CHILD_SECTIONS = new Set([
       }
 
       .breadcrumb-link:hover {
-        color: #1F9BD9;
+        color: var(--accent-text);
         background: rgba(31, 155, 217, 0.06);
       }
 
@@ -207,7 +210,7 @@ const ORG_CHILD_SECTIONS = new Set([
 
       /* Dark Mode */
       :host-context([data-theme="dark"]) .breadcrumb-nav { background: #1a2332; border-bottom-color: #2d4156; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
-      :host-context([data-theme="dark"]) .breadcrumb-link { color: #8899aa; }
+      :host-context([data-theme="dark"]) .breadcrumb-link { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .breadcrumb-link:hover { color: #4fc3f7; background: rgba(79,195,247,0.08); }
       :host-context([data-theme="dark"]) .breadcrumb-separator { color: #484f58; }
       :host-context([data-theme="dark"]) .breadcrumb-current { color: #e4eaf0; background: linear-gradient(135deg, rgba(79,195,247,0.1) 0%, rgba(79,195,247,0.05) 100%); border-color: rgba(79,195,247,0.2); }

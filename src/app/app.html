@@ -2,14 +2,15 @@
 <div class="cur-ring" #curRing></div>
 <div class="cur-trail" #curTrail></div>
 <div class="scroll-progress" [style.width.%]="scrollProgress()"></div>
+<a class="skip-link" href="#main-content" (click)="skipToMain($event)">{{ 'a11y.skipToContent' | i18n }}</a>
 <app-header></app-header>
 <app-breadcrumb></app-breadcrumb>
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
   <router-outlet></router-outlet>
 </main>
 
-<nav class="mobile-nav" aria-label="Mobile navigation">
+<nav class="mobile-nav" [attr.aria-label]="'a11y.mobileNav' | i18n">
   <a
     class="mobile-nav-item"
     routerLink="/"
@@ -77,7 +78,7 @@
   class="back-to-top"
   [class.visible]="showBackToTop()"
   (click)="scrollToTop()"
-  aria-label="Back to top">
+  [attr.aria-label]="'a11y.backToTop' | i18n">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M18 15l-6-6-6 6"/>
   </svg>

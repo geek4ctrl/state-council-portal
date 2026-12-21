@@ -325,7 +325,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     :host-context([data-theme="dark"]) .page-container { background: #1a2332; }
     :host-context([data-theme="dark"]) .coming-soon-section { background: #1a2332; }
     :host-context([data-theme="dark"]) .coming-soon-title { color: #4fc3f7; }
-    :host-context([data-theme="dark"]) .coming-soon-description { color: #8899aa; }
+    :host-context([data-theme="dark"]) .coming-soon-description { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .btn-home { background: #4fc3f7; border-color: #4fc3f7; color: #1a2332; }
     :host-context([data-theme="dark"]) .btn-home:hover { background: #81d4fa; border-color: #81d4fa; }
   `]

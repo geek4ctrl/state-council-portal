@@ -88,10 +88,15 @@ body {
   --radius-lg: 22px;
   --shadow-soft: 0 12px 30px rgba(19, 27, 23, 0.08);
   --shadow-lift: 0 18px 45px rgba(19, 27, 23, 0.12);
+  /* Readable text colours (WCAG AA, at least 4.5:1 on light backgrounds) */
+  --accent-text: #146fa3;
+  --muted-text: #5f6b7a;
 }
 
 /* ───── Dark Theme ───── */
 [data-theme="dark"] {
+  --accent-text: #4fc3f7;
+  --muted-text: #9fb0c3;
   --surface-0: #1a2332;
   --surface-1: #243447;
   --surface-2: #2a3d52;
@@ -200,7 +205,7 @@ body {
 [data-theme="dark"] .key-fact-note,
 [data-theme="dark"] .form-subtitle,
 [data-theme="dark"] .hero-category {
-  color: #8899aa !important;
+  color: #9fb0c3 !important;
 }
 
 /* Dark mode info cards */
@@ -213,7 +218,7 @@ body {
 }
 
 [data-theme="dark"] .info-card p {
-  color: #8899aa !important;
+  color: #9fb0c3 !important;
 }
 
 /* Dark mode quick links */
@@ -287,9 +292,16 @@ body.menu-open {
   overflow: hidden;
 }
 
-/* ===== GLOBAL CUSTOM CURSOR (Home page style - consistent across all pages) ===== */
-body {
+/* ===== GLOBAL CUSTOM CURSOR (Home page style - consistent across all pages) =====
+   The normal pointer is hidden only once the script has the dot moving (html.custom-cursor),
+   so visitors with "Reduce motion", touch screens or a failed script still see a cursor. */
+html.custom-cursor body {
   cursor: none;
+}
+html:not(.custom-cursor) .cur-dot,
+html:not(.custom-cursor) .cur-ring,
+html:not(.custom-cursor) .cur-trail {
+  display: none !important;
 }
 
 .cur-dot {
@@ -341,7 +353,7 @@ body:has(a:hover) .cur-ring {
 }
 
 @media (max-width: 767px) {
-  body {
+  html.custom-cursor body {
     cursor: auto;
   }
   .cur-dot,
@@ -457,6 +469,29 @@ main {
 }
 
 /* Accessibility Utilities */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100000;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: #0b2545;
+  color: #ffffff !important;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid #f7c600;
+  outline-offset: 2px;
+}
+#main-content:focus {
+  outline: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -630,14 +665,14 @@ img[loading='lazy'] {
   text-underline-offset: 4px !important;
   padding: 0 !important;
   font-weight: 700 !important;
-  color: #1F9BD9 !important;
+  color: var(--accent-text) !important;
   display: inline-flex !important;
   align-items: center;
   gap: 6px;
 }
 
 .read-more-link {
-  color: #1F9BD9 !important;
+  color: var(--accent-text) !important;
 }
 
 .practice-cta {
@@ -648,7 +683,7 @@ img[loading='lazy'] {
 }
 
 .card-link {
-  color: #82BCDC !important;
+  color: var(--accent-text) !important;
   font-size: 0.9rem;
 }
 
@@ -680,7 +715,7 @@ button[type='submit'] {
   border-color: #1F9BD9 !important;
   border-radius: 6px !important;
   background: transparent !important;
-  color: #1F9BD9 !important;
+  color: var(--accent-text) !important;
   padding: 14px 38px !important;
   font-size: 0.9rem !important;
   font-weight: 700 !important;

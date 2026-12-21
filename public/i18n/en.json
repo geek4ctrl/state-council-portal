@@ -234,7 +234,8 @@
         "nextMonth": "Next Month"
       },
       "message": "Message *",
-      "submit": "Send message"
+      "submit": "Send message",
+      "sending": "Sending..."
     },
     "toast": {
       "reportSent": "Your complaint has been sent successfully.",
@@ -1337,5 +1338,14 @@
       "f4": "See organic law No. 16/027 of 15 October 2016, articles 232 and 233.",
       "f5": "See order No. 19/001 of 10 January 2019, articles 50 to 53."
     }
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "prevSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "goToSlide": "Go to slide {n}",
+    "backToTop": "Back to top",
+    "mobileNav": "Mobile navigation",
+    "breadcrumb": "Breadcrumb"
   }
 }
