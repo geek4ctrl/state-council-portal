@@ -593,6 +593,42 @@
           "title": "Comprendere i propri diritti nel processo di ricorso"
         }
       }
+    },
+    "explainer": {
+      "eyebrow": "Repubblica Democratica del Congo",
+      "title": "Il Consiglio di Stato",
+      "subtitle": "spiegato in modo semplice",
+      "definitionLabel": "Definizione generale",
+      "definitionLead": "È ",
+      "definitionStrong": "l'istituzione suprema dell'ordinamento amministrativo",
+      "definitionTail": " nella Repubblica Democratica del Congo.",
+      "missionCaption": "Una duplice missione",
+      "missionAdvise": "Consigliare",
+      "missionJudge": "Giudicare",
+      "items": {
+        "1": {
+          "title": "Il suo ruolo consultivo",
+          "body": "Esprime pareri al Governo sui disegni di legge, sui decreti e sulle ordinanze prima della loro adozione."
+        },
+        "2": {
+          "title": "La sua funzione giurisdizionale",
+          "body": "In qualità di tribunale supremo, risolve le controversie tra i cittadini e l'amministrazione."
+        },
+        "3": {
+          "title": "Garante della legalità",
+          "body": "Verifica che gli atti dell'amministrazione rispettino le leggi e tutela così i diritti dei cittadini."
+        },
+        "4": {
+          "title": "Una composizione indipendente",
+          "body": "Composto da magistrati e alti funzionari, agisce in modo imparziale e sovrano."
+        }
+      },
+      "aside": {
+        "title": "Capire il Consiglio di Stato",
+        "body": "Consigliare il Governo, giudicare le controversie con l'amministrazione, tutelare i diritti dei cittadini: scopri a colpo d'occhio il ruolo della più alta giurisdizione amministrativa del Paese.",
+        "cta": "Scopri l'istituzione",
+        "download": "Scarica la scheda (PDF, in francese)"
+      }
     }
   },
   "about": {

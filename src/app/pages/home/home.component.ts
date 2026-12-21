@@ -221,12 +221,95 @@ type HighchartsStatic = typeof import('highcharts');
       <!-- ═══ FEATURE IMAGE ═══ -->
       <section class="feature-img-section">
         <div class="container">
-          <div class="feature-img-frame anim-up">
-            <img
-              src="https://res.cloudinary.com/dhqvb8wbn/image/upload/v1790801423/WhatsApp_Image_2026-09-25_at_15.38.01_yhvmji.jpg"
-              alt="Conseil d'État"
-              loading="lazy"
-            />
+          <div #ceLayout class="ce-layout">
+            <article class="ce-card" aria-labelledby="ce-card-title">
+              <header class="ce-head">
+                <div class="ce-eyebrow">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" /></svg>
+                  {{ 'home.explainer.eyebrow' | i18n }}
+                </div>
+                <h2 id="ce-card-title" class="ce-title">{{ 'home.explainer.title' | i18n }}</h2>
+                <p class="ce-subtitle">{{ 'home.explainer.subtitle' | i18n }}</p>
+              </header>
+              <div class="ce-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+
+              <div class="ce-body">
+                <section class="ce-def">
+                  <div class="ce-def-text">
+                    <div class="ce-label">{{ 'home.explainer.definitionLabel' | i18n }}</div>
+                    <p>{{ 'home.explainer.definitionLead' | i18n }}<strong>{{ 'home.explainer.definitionStrong' | i18n }}</strong>{{ 'home.explainer.definitionTail' | i18n }}</p>
+                  </div>
+                  <div class="ce-mission">
+                    <div class="ce-mission-cap">{{ 'home.explainer.missionCaption' | i18n }}</div>
+                    <span class="ce-pill ce-pill-a">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg>
+                      {{ 'home.explainer.missionAdvise' | i18n }}
+                    </span>
+                    <span class="ce-pill ce-pill-b">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6M11 7l6 6M8 10l6-6M14 16l6-6M12 12L4 20" /></svg>
+                      {{ 'home.explainer.missionJudge' | i18n }}
+                    </span>
+                  </div>
+                </section>
+
+                <ol class="ce-list">
+                  <li class="ce-item ce-c1">
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="14.5" r="2.3" /><path d="M1 22.5v-1a4 4 0 0 1 8 0v1" /><circle cx="19" cy="14.5" r="2.3" /><path d="M15 22.5v-1a4 4 0 0 1 8 0v1" /><path d="M2.5 1.5h6A1.5 1.5 0 0 1 10 3v2.5A1.5 1.5 0 0 1 8.5 7H6l-2 2V7h-1.5A1.5 1.5 0 0 1 1 5.5V3a1.5 1.5 0 0 1 1.5-1.5z" /><path d="M15.5 3.5h6A1.5 1.5 0 0 1 23 5v2.5A1.5 1.5 0 0 1 21.5 9H20v2l-2-2h-2.5A1.5 1.5 0 0 1 14 7.5V5a1.5 1.5 0 0 1 1.5-1.5z" /></svg></div>
+                    <div class="ce-text">
+                      <h3>{{ 'home.explainer.items.1.title' | i18n }}</h3>
+                      <p>{{ 'home.explainer.items.1.body' | i18n }}</p>
+                    </div>
+                    <div class="ce-num" aria-hidden="true">01</div>
+                  </li>
+                  <li class="ce-item ce-c2">
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18" /><path d="M4 10h16" /><path d="M12 3l8 4H4z" /><path d="M6 10v8M10 10v8M14 10v8M18 10v8" /></svg></div>
+                    <div class="ce-text">
+                      <h3>{{ 'home.explainer.items.2.title' | i18n }}</h3>
+                      <p>{{ 'home.explainer.items.2.body' | i18n }}</p>
+                    </div>
+                    <div class="ce-num" aria-hidden="true">02</div>
+                  </li>
+                  <li class="ce-item ce-c3">
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" /><path d="M7 21h10" /><path d="M5 7h14" /><path d="M5 7l-3 7a3 3 0 0 0 6 0z" /><path d="M19 7l-3 7a3 3 0 0 0 6 0z" /></svg></div>
+                    <div class="ce-text">
+                      <h3>{{ 'home.explainer.items.3.title' | i18n }}</h3>
+                      <p>{{ 'home.explainer.items.3.body' | i18n }}</p>
+                    </div>
+                    <div class="ce-num" aria-hidden="true">03</div>
+                  </li>
+                  <li class="ce-item ce-c4">
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3" /><path d="M6 21v-2a6 6 0 0 1 12 0v2" /><circle cx="4.5" cy="10" r="2" /><path d="M1.5 19v-1a3.5 3.5 0 0 1 4-3.4" /><circle cx="19.5" cy="10" r="2" /><path d="M22.5 19v-1a3.5 3.5 0 0 0-4-3.4" /></svg></div>
+                    <div class="ce-text">
+                      <h3>{{ 'home.explainer.items.4.title' | i18n }}</h3>
+                      <p>{{ 'home.explainer.items.4.body' | i18n }}</p>
+                    </div>
+                    <div class="ce-num" aria-hidden="true">04</div>
+                  </li>
+                </ol>
+              </div>
+            </article>
+
+            <div class="ce-aside">
+              <div class="sec-head">
+                <div class="sec-line"></div>
+                <h2 class="sec-title">{{ 'home.explainer.aside.title' | i18n }}</h2>
+              </div>
+              <p class="sec-sub">{{ 'home.explainer.aside.body' | i18n }}</p>
+              <div class="ce-actions">
+                <a routerLink="/presentation" class="nl-btn mag-btn ce-cta" (click)="ripple($event)">
+                  <span>{{ 'home.explainer.aside.cta' | i18n }}</span>
+                </a>
+                <a
+                  class="ce-download"
+                  href="/fiches/conseil-d-etat-explique-simplement.pdf"
+                  download="conseil-d-etat-explique-simplement.pdf"
+                  type="application/pdf"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                  {{ 'home.explainer.aside.download' | i18n }}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1810,24 +1893,253 @@ type HighchartsStatic = typeof import('highcharts');
         position: relative;
         overflow: hidden;
       }
-      .feature-img-frame {
-        width: fit-content;
-        max-width: 100%;
-        border-radius: 20px;
+      /* "Le Conseil d'État expliqué simplement" card */
+      .ce-card {
+        max-width: 440px;
+        border-radius: 18px;
         overflow: hidden;
+        background: #f6f4ef;
+        color: #0e1b2e;
         box-shadow: 0 18px 42px rgba(26, 41, 66, 0.16);
       }
-      .feature-img-frame img {
-        display: block;
-        width: auto;
-        max-width: 100%;
-        max-height: 560px;
+      .ce-head {
+        position: relative;
+        overflow: hidden;
+        background: #0b2545;
+        color: #fff;
+        padding: 22px 22px 18px;
+      }
+      .ce-head::after {
+        content: '';
+        position: absolute;
+        right: -80px;
+        top: -80px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, rgba(10, 108, 255, 0.55), rgba(10, 108, 255, 0) 70%);
+        pointer-events: none;
+      }
+      .ce-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #f7c600;
+      }
+      .ce-eyebrow svg { width: 10px; height: 10px; flex-shrink: 0; }
+      .ce-title {
+        margin: 8px 0 0;
+        font-size: clamp(24px, 5vw, 29px);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: #fff;
+      }
+      .ce-subtitle {
+        margin: 4px 0 0;
+        font-size: clamp(15px, 3vw, 17px);
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .ce-stripe { display: flex; height: 4px; }
+      .ce-stripe span:nth-child(1) { flex: 6; background: #0a6cff; }
+      .ce-stripe span:nth-child(2) { flex: 1; background: #f7c600; }
+      .ce-stripe span:nth-child(3) { flex: 2; background: #d6372b; }
+
+      .ce-body { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+      .ce-def {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #e6e1d6;
+        border-radius: 12px;
+        padding: 13px 14px;
+      }
+      .ce-label {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #0a6cff;
+      }
+      .ce-def p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: #0e1b2e; }
+      .ce-def strong { font-weight: 600; }
+      .ce-mission { display: flex; flex-direction: column; gap: 5px; }
+      .ce-mission-cap { font-size: 9px; font-weight: 600; color: #4a5568; text-align: center; }
+      .ce-pill {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .ce-pill svg {
+        width: 11px; height: 11px; fill: none; stroke: currentColor;
+        stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      }
+      .ce-pill-a { background: #e7f0ff; color: #0a6cff; }
+      .ce-pill-b { background: #fdebe9; color: #d6372b; }
+
+      .ce-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .ce-item {
+        display: grid;
+        grid-template-columns: 36px 1fr auto;
+        gap: 12px;
+        align-items: center;
+        border: 1px solid;
+        border-radius: 12px;
+        padding: 11px 14px 11px 11px;
+      }
+      .ce-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; }
+      .ce-icon svg {
+        width: 20px; height: 20px; fill: none; stroke: #fff;
+        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+      }
+      .ce-text h3 { margin: 0; font-size: 13.5px; font-weight: 700; color: #0e1b2e; }
+      .ce-text p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.5; color: #3f4a5a; }
+      .ce-num { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+
+      .ce-c1 { background: #e7f0ff; border-color: #cfe0ff; }
+      .ce-c1 .ce-icon { background: #6aa6ff; }
+      .ce-c1 .ce-num { color: rgba(10, 108, 255, 0.28); }
+      .ce-c2 { background: #fdebe9; border-color: #f8d3cf; }
+      .ce-c2 .ce-icon { background: #ec8178; }
+      .ce-c2 .ce-num { color: rgba(214, 55, 43, 0.28); }
+      .ce-c3 { background: #fff6d6; border-color: #f6e5a8; }
+      .ce-c3 .ce-icon { background: #edc23c; }
+      .ce-c3 .ce-num { color: rgba(184, 143, 0, 0.32); }
+      .ce-c4 { background: #e8edf5; border-color: #d3dcea; }
+      .ce-c4 .ce-icon { background: #5c7397; }
+      .ce-c4 .ce-num { color: rgba(11, 37, 69, 0.25); }
+
+      /* Dark mode: deeper navy card on the #1a2332 section, tinted rows kept as soft accents */
+      :host-context([data-theme="dark"]) .ce-card {
+        background: #111a27;
+        color: #e4eaf0;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      }
+      :host-context([data-theme="dark"]) .ce-head { background: #0a1424; }
+      :host-context([data-theme="dark"]) .ce-def { background: #182436; border-color: #26364c; }
+      :host-context([data-theme="dark"]) .ce-label { color: #6aa6ff; }
+      :host-context([data-theme="dark"]) .ce-def p,
+      :host-context([data-theme="dark"]) .ce-text h3 { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .ce-mission-cap,
+      :host-context([data-theme="dark"]) .ce-text p { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .ce-pill-a { background: rgba(10, 108, 255, 0.18); color: #8dbbff; }
+      :host-context([data-theme="dark"]) .ce-pill-b { background: rgba(214, 55, 43, 0.2); color: #f39a92; }
+      :host-context([data-theme="dark"]) .ce-c1 { background: rgba(10, 108, 255, 0.12); border-color: rgba(106, 166, 255, 0.28); }
+      :host-context([data-theme="dark"]) .ce-c1 .ce-icon { background: #3d7fe0; }
+      :host-context([data-theme="dark"]) .ce-c1 .ce-num { color: rgba(106, 166, 255, 0.4); }
+      :host-context([data-theme="dark"]) .ce-c2 { background: rgba(214, 55, 43, 0.12); border-color: rgba(236, 129, 120, 0.28); }
+      :host-context([data-theme="dark"]) .ce-c2 .ce-icon { background: #d0645a; }
+      :host-context([data-theme="dark"]) .ce-c2 .ce-num { color: rgba(236, 129, 120, 0.42); }
+      :host-context([data-theme="dark"]) .ce-c3 { background: rgba(237, 194, 60, 0.1); border-color: rgba(237, 194, 60, 0.28); }
+      :host-context([data-theme="dark"]) .ce-c3 .ce-icon { background: #c9a12a; }
+      :host-context([data-theme="dark"]) .ce-c3 .ce-num { color: rgba(237, 194, 60, 0.42); }
+      :host-context([data-theme="dark"]) .ce-c4 { background: rgba(140, 165, 200, 0.1); border-color: rgba(140, 165, 200, 0.26); }
+      :host-context([data-theme="dark"]) .ce-c4 .ce-icon { background: #5c7397; }
+      :host-context([data-theme="dark"]) .ce-c4 .ce-num { color: rgba(160, 182, 212, 0.4); }
+
+      .ce-layout {
+        display: grid;
+        grid-template-columns: 440px minmax(0, 1fr);
+        gap: 64px;
+        align-items: center;
+      }
+      .ce-card { width: 100%; }
+      .ce-aside .sec-sub { margin-bottom: 28px; max-width: 520px; }
+      .ce-aside .ce-cta { display: inline-block; text-decoration: none; text-transform: none; }
+      .ce-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+      .ce-download {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #1f9bd9;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+      .ce-download:hover { border-bottom-color: currentColor; color: #157db0; }
+      .ce-download svg {
+        width: 18px; height: 18px; fill: none; stroke: currentColor;
+        stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      }
+      :host-context([data-theme="dark"]) .ce-download { color: #4fc3f7; }
+      @media (max-width: 991px) {
+        .ce-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+        .ce-aside { order: -1; }
+        .ce-card { margin: 0 auto; }
       }
 
-      @media (max-width: 767px) {
-        .feature-img-frame {
-          margin: 0 auto;
-        }
+      /* Staggered reveal: .ce-ready is added from code only when motion is allowed,
+         .ce-in when the card scrolls into view. */
+      .ce-ready .ce-card,
+      .ce-ready .ce-aside,
+      .ce-ready .ce-head,
+      .ce-ready .ce-def,
+      .ce-ready .ce-item {
+        opacity: 0;
+      }
+      .ce-ready .ce-aside,
+      .ce-ready .ce-head,
+      .ce-ready .ce-def,
+      .ce-ready .ce-item {
+        transform: translateY(16px);
+      }
+      .ce-ready .ce-stripe { clip-path: inset(0 100% 0 0); }
+      .ce-ready .ce-icon { opacity: 0; transform: scale(0.5); }
+
+      .ce-in .ce-card { opacity: 1; transition: opacity 0.4s ease; }
+      .ce-in .ce-aside,
+      .ce-in .ce-head,
+      .ce-in .ce-def,
+      .ce-in .ce-item {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity 0.55s ease,
+          transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .ce-in .ce-stripe {
+        clip-path: inset(0 0 0 0);
+        transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.25s;
+      }
+      .ce-in .ce-icon {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity 0.3s ease,
+          transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .ce-in .ce-def { transition-delay: 0.45s; }
+      .ce-in .ce-aside { transition-delay: 0.3s; }
+      .ce-in .ce-item:nth-child(1) { transition-delay: 0.6s; }
+      .ce-in .ce-item:nth-child(2) { transition-delay: 0.72s; }
+      .ce-in .ce-item:nth-child(3) { transition-delay: 0.84s; }
+      .ce-in .ce-item:nth-child(4) { transition-delay: 0.96s; }
+      .ce-in .ce-item:nth-child(1) .ce-icon { transition-delay: 0.78s; }
+      .ce-in .ce-item:nth-child(2) .ce-icon { transition-delay: 0.9s; }
+      .ce-in .ce-item:nth-child(3) .ce-icon { transition-delay: 1.02s; }
+      .ce-in .ce-item:nth-child(4) .ce-icon { transition-delay: 1.14s; }
+      @media (max-width: 520px) {
+        .ce-head { padding: 20px 18px 16px; }
+        .ce-body { padding: 12px; }
+        .ce-def { grid-template-columns: 1fr; }
+        .ce-mission { flex-direction: row; flex-wrap: wrap; align-items: center; }
+        .ce-mission-cap { width: 100%; text-align: left; }
+        .ce-item { grid-template-columns: 36px 1fr; gap: 12px; padding: 11px; }
+        .ce-num { display: none; }
       }
 
       .offer-section {
@@ -5340,6 +5652,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   private charts: Chart[] = [];
   private highchartsRoot?: HighchartsStatic;
   private chartLoadObserver?: IntersectionObserver;
+  private ceCardObserver?: IntersectionObserver;
   private chartsInitialized = false;
   private readonly onVisibility = () => {
     if (!document.hidden) this.charts.forEach((c) => c.reflow());
@@ -5359,6 +5672,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   @ViewChild('caseVolumeChart', { static: true }) chartA!: ElementRef<HTMLDivElement>;
   @ViewChild('processingTimeChart', { static: true }) chartB!: ElementRef<HTMLDivElement>;
   @ViewChild('decisionsTypeChart', { static: true }) chartC!: ElementRef<HTMLDivElement>;
+  @ViewChild('ceLayout') ceLayout?: ElementRef<HTMLElement>;
   currentSlide = signal(0);
   prevHeroSlide = signal(0);
   isSlideTransitioning = signal(false);
@@ -5424,6 +5738,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     this.setupObservers();
     this.initChartsOnView();
+    this.initCeCardReveal();
 
     this.themeObserver = new MutationObserver(() => {
       this.charts.forEach((c) => c.destroy());
@@ -5442,6 +5757,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.themeObserver?.disconnect();
       this.chartLoadObserver?.disconnect();
       this.chartLoadObserver = undefined;
+      this.ceCardObserver?.disconnect();
+      this.ceCardObserver = undefined;
       document.removeEventListener('visibilitychange', this.onVisibility);
       this.resizeObserver?.disconnect();
     });
@@ -5580,6 +5897,26 @@ export class HomeComponent implements OnInit, AfterViewInit {
       );
     }
     document.addEventListener('visibilitychange', this.onVisibility);
+  }
+
+  /** Plays the "Conseil d'État expliqué simplement" card's staggered reveal once it scrolls into view. */
+  private initCeCardReveal() {
+    const card = this.ceLayout?.nativeElement;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (!card || reduceMotion || typeof IntersectionObserver === 'undefined') return;
+
+    card.classList.add('ce-ready');
+    this.ceCardObserver = new IntersectionObserver(
+      (entries, observer) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          this.ceCardObserver = undefined;
+          card.classList.add('ce-in');
+        }
+      },
+      { threshold: 0.2 },
+    );
+    this.ceCardObserver.observe(card);
   }
 
   private initChartsOnView() {
