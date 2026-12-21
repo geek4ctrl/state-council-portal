@@ -180,7 +180,7 @@ import { CommonModule } from '@angular/common';
       }
       .footer-address-card {
         background: #ffffff;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         padding: 16px;
         box-shadow: 0 4px 16px rgba(26, 41, 66, 0.06);
         border: 1px solid rgba(31, 155, 217, 0.1);
@@ -218,7 +218,7 @@ import { CommonModule } from '@angular/common';
         gap: 8px;
         padding: 8px 14px;
         background: #ffffff;
-        border-radius: 8px;
+        border-radius: var(--radius-sm);
         border: 1px solid rgba(31, 155, 217, 0.12);
         color: #4f5b66;
         font-size: 0.82rem;
@@ -292,7 +292,7 @@ import { CommonModule } from '@angular/common';
         align-items: center;
         justify-content: center;
         background: #ffffff;
-        border-radius: 10px;
+        border-radius: var(--radius-sm);
         color: #5c6773;
         border: 1px solid rgba(26, 41, 66, 0.1);
         text-decoration: none;

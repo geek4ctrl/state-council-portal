@@ -33,8 +33,8 @@ import { OrganizationComponent } from '../organization/organization.component';
     .hero-section {
       position: relative;
       height: 400px;
-      background: linear-gradient(rgba(10, 25, 41, 0.85), rgba(26, 41, 66, 0.9)),
-                  url('https://images.unsplash.com/photo-1444628838545-ac100e7d4ecf?auto=format&fit=crop&w=1920&h=400&q=60') center/cover no-repeat;
+      background: var(--banner-overlay),
+                  url('https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_1920,q_auto,f_auto/v1772545211/BATIMENTS.jpg_gbz5ea.jpg') center/cover no-repeat;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -153,6 +153,13 @@ import { OrganizationComponent } from '../organization/organization.component';
 
     /* ── Dark Mode ── */
     :host-context([data-theme="dark"]) .page-container { background: #1a2332; }
+      /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
+      @media (min-width: 992px) {
+        .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
+        .hero-title { font-size: var(--banner-title-size); text-align: left; }
+        .hero-section * { text-align: left; }
+      }
+
   `]
 })
 export class PresentationComponent implements OnInit {

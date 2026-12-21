@@ -90,12 +90,35 @@ body {
   --shadow-lift: 0 18px 45px rgba(19, 27, 23, 0.12);
   /* Readable text colours (WCAG AA, at least 4.5:1 on light backgrounds) */
   --accent-text: #146fa3;
+  /* Shared shape and button tokens: one place to change the whole site */
+  --radius-sm: 8px;   /* buttons, inputs, tags */
+  --radius-md: 16px;  /* cards */
+  --radius-lg: 24px;  /* large panels */
+  --btn-height: 48px;
+  /* Page banners: same photo overlay, height and title size on every page */
+  --banner-overlay: linear-gradient(135deg, rgba(26, 41, 66, 0.9) 0%, rgba(44, 62, 80, 0.82) 100%);
+  --banner-min-height: 380px;
+  --banner-title-size: 2.875rem;
+  --btn-height-sm: 40px;
+  --btn-radius: var(--radius-sm);
+  --btn-font-size: 0.95rem;
+  --btn-font-weight: 600;
+  --btn-primary-bg: #146fa3;
+  --btn-primary-bg-hover: #0f5a85;
+  --btn-primary-text: #ffffff;
+  --btn-outline: #146fa3;
+  --btn-outline-hover-text: #ffffff;
   --muted-text: #5f6b7a;
 }
 
 /* ───── Dark Theme ───── */
 [data-theme="dark"] {
   --accent-text: #4fc3f7;
+  --btn-primary-bg: #4fc3f7;
+  --btn-primary-bg-hover: #81d4fa;
+  --btn-primary-text: #0b1a2a;
+  --btn-outline: #4fc3f7;
+  --btn-outline-hover-text: #0b1a2a;
   --muted-text: #9fb0c3;
   --surface-0: #1a2332;
   --surface-1: #243447;
@@ -418,7 +441,7 @@ button {
     .key-fact-card,
     .info-card
   ) {
-  border-radius: 6px !important;
+  border-radius: var(--radius-sm) !important;
   box-shadow: var(--shadow-soft);
 }
 
@@ -435,7 +458,7 @@ button {
   );
   backdrop-filter: var(--glass-blur, blur(14px) saturate(130%));
   -webkit-backdrop-filter: var(--glass-blur, blur(14px) saturate(130%));
-  border-radius: 6px !important;
+  border-radius: var(--radius-sm) !important;
 }
 
 :where(
@@ -475,7 +498,7 @@ main {
   left: 12px;
   z-index: 100000;
   padding: 12px 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: #0b2545;
   color: #ffffff !important;
   font-weight: 700;
@@ -626,7 +649,7 @@ img[loading='lazy'] {
   background: transparent !important;
   background-color: transparent !important;
   border: 1px solid #1F9BD9 !important;
-  border-radius: 4px !important;
+  border-radius: var(--radius-sm) !important;
   overflow: hidden;
   padding: 8px;
 }
@@ -691,7 +714,7 @@ img[loading='lazy'] {
 .hero-button,
 .hero-btn {
   border-style: solid;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -703,7 +726,7 @@ img[loading='lazy'] {
 .download-btn,
 button[type='submit'] {
   border-style: solid;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 
 /* ===== LEARN MORE / APPOINTMENT BUTTONS (1PX BORDER LIKE ICONS) ===== */
@@ -713,7 +736,7 @@ button[type='submit'] {
   border-width: 1px !important;
   border-style: solid !important;
   border-color: #1F9BD9 !important;
-  border-radius: 6px !important;
+  border-radius: var(--radius-sm) !important;
   background: transparent !important;
   color: var(--accent-text) !important;
   padding: 14px 38px !important;
@@ -750,7 +773,7 @@ img,
 }
 
 .president-image-wrapper {
-  border-radius: 6px !important;
+  border-radius: var(--radius-sm) !important;
   overflow: hidden;
 }
 

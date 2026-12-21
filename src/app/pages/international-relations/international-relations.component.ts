@@ -216,13 +216,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       left: 0;
       right: 0;
       bottom: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(30, 46, 69, 0.92) 0%,
-        rgba(44, 62, 80, 0.88) 35%,
-        rgba(52, 73, 94, 0.85) 70%,
-        rgba(30, 46, 69, 0.88) 100%
-      );
+      background: var(--banner-overlay);
       z-index: 1;
     }
 
@@ -475,7 +469,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       padding: 30px;
       transition: all 0.3s ease;
       border: 1px solid #e0e0e0;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
@@ -590,7 +584,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       padding: 16px 40px;
       font-size: 0.85rem;
       font-weight: 600;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all 0.3s ease;
       letter-spacing: 1px;
@@ -1103,6 +1097,29 @@ import { FooterComponent } from '../../components/footer/footer.component';
     :host-context([data-theme="dark"]) .domain-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.4); border-color: #4fc3f7; }
     :host-context([data-theme="dark"]) .domain-card h3 { color: #e4eaf0; }
     :host-context([data-theme="dark"]) .domain-card p { color: #9fb0c3; }
+      /* ── Shared button look (variables live in styles.css) ── */
+      .contact-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: var(--btn-height); padding: 0 28px; border-radius: var(--btn-radius);
+        font-size: var(--btn-font-size); font-weight: var(--btn-font-weight);
+        letter-spacing: normal; text-transform: none; text-decoration: none; line-height: 1.2;
+        background: var(--btn-primary-bg); background-image: none; color: var(--btn-primary-text);
+        border: 1.5px solid var(--btn-primary-bg); box-shadow: none;
+      }
+      .contact-btn:hover {
+        background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover);
+        color: var(--btn-primary-text); box-shadow: 0 8px 20px rgba(15, 90, 133, 0.25);
+      }
+      :host-context([data-theme="dark"]) .contact-btn { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
+      :host-context([data-theme="dark"]) .contact-btn:hover { background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover); color: var(--btn-primary-text); }
+      /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
+      @media (min-width: 992px) {
+        .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
+        .intl-hero-title { font-size: var(--banner-title-size); text-align: left; }
+      }
+
+
+
   `]
 })
 export class InternationalRelationsComponent implements OnInit, AfterViewInit {

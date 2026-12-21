@@ -449,7 +449,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       align-items: center;
       gap: 12px;
       padding: 16px 20px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
       font-size: 0.95rem;
       font-weight: 500;
@@ -546,7 +546,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       left: 0;
       right: 0;
       bottom: 0;
-      background: linear-gradient(135deg, rgba(44, 62, 80, 0.92) 0%, rgba(52, 73, 94, 0.88) 50%, rgba(30, 46, 68, 0.90) 100%);
+      background: var(--banner-overlay);
       z-index: 1;
     }
 
@@ -793,7 +793,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       left: 0;
       right: 0;
       background: #eaf1f7;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
       z-index: 1000;
       overflow: hidden;
@@ -886,7 +886,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       padding: 24px 28px;
       margin-top: 16px;
       background: #fafafa;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       border-left: 4px solid #1F9BD9;
       transition: background 0.2s ease;
     }
@@ -922,7 +922,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       text-align: center;
       padding: 40px 24px;
       background: linear-gradient(135deg, rgba(31, 155, 217, 0.08), rgba(31, 155, 217, 0.08));
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       margin-bottom: 50px;
     }
     .have-questions h3 {
@@ -968,7 +968,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
     .faq-item {
       background: #fff;
       border: 1px solid #e0e0e0;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       overflow: hidden;
       transition: border-color 0.2s ease;
     }
@@ -1047,7 +1047,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       width: 120px;
       height: 4px;
       background: linear-gradient(90deg, transparent, #1F9BD9, transparent);
-      border-radius: 0 0 4px 4px;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
     }
 
     .map-container {
@@ -1055,7 +1055,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       max-width: 1200px;
       margin: 0 auto;
       height: 420px;
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow:
         0 24px 60px rgba(15, 35, 70, 0.12),
@@ -1065,7 +1065,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
     .map-container iframe {
       display: block;
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
     }
 
     .map-header {
@@ -1087,7 +1087,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
     .map-icon-badge {
       width: 52px;
       height: 52px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: linear-gradient(135deg, #1F9BD9 0%, #0d7ab8 100%);
       display: flex;
       align-items: center;
@@ -1138,7 +1138,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       gap: 14px;
       background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
       padding: 18px 24px;
-      border-radius: 16px;
+      border-radius: var(--radius-md);
       box-shadow:
         0 8px 24px rgba(15, 35, 70, 0.08),
         0 2px 6px rgba(31, 155, 217, 0.06);
@@ -1155,7 +1155,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       width: 4px;
       height: 100%;
       background: linear-gradient(180deg, #1F9BD9 0%, #0d7ab8 100%);
-      border-radius: 16px 0 0 16px;
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
     }
 
     .address-card svg {
@@ -1203,13 +1203,13 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
       .map-container {
         height: 320px;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         margin: 0 16px;
         width: calc(100% - 32px);
       }
 
       .map-container iframe {
-        border-radius: 16px;
+        border-radius: var(--radius-md);
       }
     }
 
@@ -1420,6 +1420,29 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
     :host-context([data-theme="dark"]) .address-text p { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .address-line1 { color: #e4eaf0 !important; }
     :host-context([data-theme="dark"]) .map-container { box-shadow: 0 24px 60px rgba(0,0,0,0.4); border-color: #2d4156; }
+      /* ── Shared button look (variables live in styles.css) ── */
+      .form-submit button, .email-cta {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: var(--btn-height); padding: 0 28px; border-radius: var(--btn-radius);
+        font-size: var(--btn-font-size); font-weight: var(--btn-font-weight);
+        letter-spacing: normal; text-transform: none; text-decoration: none; line-height: 1.2;
+        background: var(--btn-primary-bg); background-image: none; color: var(--btn-primary-text);
+        border: 1.5px solid var(--btn-primary-bg); box-shadow: none;
+      }
+      .form-submit button:hover, .email-cta:hover {
+        background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover);
+        color: var(--btn-primary-text); box-shadow: 0 8px 20px rgba(15, 90, 133, 0.25);
+      }
+      :host-context([data-theme="dark"]) .form-submit button, :host-context([data-theme="dark"]) .email-cta { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
+      :host-context([data-theme="dark"]) .form-submit button:hover, :host-context([data-theme="dark"]) .email-cta:hover { background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover); color: var(--btn-primary-text); }
+      .form-submit button:disabled, .form-submit button:disabled:hover { background: var(--btn-primary-bg); opacity: 0.6; box-shadow: none; }
+      /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
+      @media (min-width: 992px) {
+        .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
+        .report-hero-title, .appointment-hero-title, .appeal-hero-title { font-size: var(--banner-title-size); text-align: left; }
+      }
+
+
   `]
 })
 export class StepsComponent implements OnInit, AfterViewInit {

@@ -265,7 +265,7 @@ import { DECISIONS } from './decisions.data';
 
       .hero-section {
         background:
-          linear-gradient(135deg, rgba(26, 41, 66, 0.92), rgba(44, 62, 80, 0.88)),
+          var(--banner-overlay),
           url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=600&fit=crop&auto=format&q=60') center/cover;
         color: #ffffff;
         padding: 120px 0;
@@ -355,7 +355,7 @@ import { DECISIONS } from './decisions.data';
         align-items: center;
         gap: 28px;
         padding: 28px 32px;
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         border: 1px solid rgba(255, 255, 255, 0.9);
         background: #ffffff;
         box-shadow:
@@ -374,7 +374,7 @@ import { DECISIONS } from './decisions.data';
         bottom: 0;
         width: 5px;
         background: linear-gradient(180deg, #1f9bd9, #1a5fa8);
-        border-radius: 20px 0 0 20px;
+        border-radius: var(--radius-lg) 0 0 var(--radius-lg);
       }
 
       .pub-icon-col {
@@ -384,7 +384,7 @@ import { DECISIONS } from './decisions.data';
       .pub-doc-icon {
         width: 56px;
         height: 56px;
-        border-radius: 14px;
+        border-radius: var(--radius-md);
         background: linear-gradient(135deg, #e8f4fd, #d0eaf9);
         border: 1px solid rgba(31, 155, 217, 0.2);
         display: flex;
@@ -482,7 +482,7 @@ import { DECISIONS } from './decisions.data';
         text-align: center;
         padding: 48px 24px;
         border: 1px solid rgba(26, 41, 66, 0.12);
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         background: #ffffff;
         box-shadow:
           0 1px 2px rgba(15, 23, 42, 0.04),
@@ -670,7 +670,7 @@ import { DECISIONS } from './decisions.data';
         align-items: center;
         gap: 20px;
         padding: 22px 24px;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         border: 1px solid rgba(255, 255, 255, 0.9);
         background: #ffffff;
         box-shadow:
@@ -694,7 +694,7 @@ import { DECISIONS } from './decisions.data';
         justify-content: center;
         width: 64px;
         height: 72px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         background: linear-gradient(135deg, #e8f4fd, #d0eaf9);
         border: 1px solid rgba(31, 155, 217, 0.2);
         color: var(--accent-text);
@@ -894,7 +894,7 @@ import { DECISIONS } from './decisions.data';
           left: 0;
           right: 0;
           bottom: auto;
-          border-radius: 20px 20px 0 0;
+          border-radius: var(--radius-lg) var(--radius-lg) 0 0;
         }
 
         .download-button {
@@ -1001,6 +1001,30 @@ import { DECISIONS } from './decisions.data';
       :host-context([data-theme="dark"]) .pagination-page:hover:not(.active) { background: rgba(79,195,247,0.12); color: #4fc3f7; }
       :host-context([data-theme="dark"]) .pagination-page.active { background: linear-gradient(135deg, #1f9bd9, #4fc3f7); color: #ffffff; box-shadow: 0 4px 12px rgba(31, 155, 217, 0.35); }
       :host-context([data-theme="dark"]) .pagination-ellipsis { color: #9fb0c3; }
+      /* ── Shared button look (variables live in styles.css) ── */
+      .download-button {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: var(--btn-height); padding: 0 28px; border-radius: var(--btn-radius);
+        font-size: var(--btn-font-size); font-weight: var(--btn-font-weight);
+        letter-spacing: normal; text-transform: none; text-decoration: none; line-height: 1.2;
+        background: var(--btn-primary-bg); background-image: none; color: var(--btn-primary-text);
+        border: 1.5px solid var(--btn-primary-bg); box-shadow: none;
+      }
+      .download-button:hover {
+        background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover);
+        color: var(--btn-primary-text); box-shadow: 0 8px 20px rgba(15, 90, 133, 0.25);
+      }
+      :host-context([data-theme="dark"]) .download-button { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
+      :host-context([data-theme="dark"]) .download-button:hover { background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover); color: var(--btn-primary-text); }
+      .download-button { min-height: var(--btn-height-sm); padding: 0 18px; font-size: 0.875rem; }
+      /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
+      @media (min-width: 992px) {
+        .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
+        .hero-section h1 { font-size: var(--banner-title-size); text-align: left; }
+      }
+
+
+
     `,
   ],
 })

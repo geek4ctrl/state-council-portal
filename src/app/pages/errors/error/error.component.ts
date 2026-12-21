@@ -78,7 +78,7 @@ import { FooterComponent } from '../../../components/footer/footer.component';
         text-decoration: none;
         font-weight: 600;
         padding: 12px 22px;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         font-size: 0.9rem;
       }
 

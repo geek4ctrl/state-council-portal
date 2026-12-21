@@ -57,8 +57,8 @@ const ARTICLE_NUMBERS = [69, 70, 71, 72, 73, 74] as const;
     .hero-section {
       position: relative;
       height: 380px;
-      background: linear-gradient(rgba(10, 25, 41, 0.85), rgba(26, 41, 66, 0.9)),
-                  url('https://placehold.co/1920x400/1a2942/ffffff?text=Administrative+Tribunals') center/cover;
+      background: var(--banner-overlay),
+                  url('https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_1920,q_auto,f_auto/v1772545434/BATIMENT_2.jpg_rvmjqd.jpg') center/cover;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -142,7 +142,7 @@ const ARTICLE_NUMBERS = [69, 70, 71, 72, 73, 74] as const;
       padding: 36px 48px;
       margin-bottom: 20px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
       transition: box-shadow 0.2s;
     }
 
@@ -199,6 +199,15 @@ const ARTICLE_NUMBERS = [69, 70, 71, 72, 73, 74] as const;
     :host-context([data-theme="dark"]) .article-card { background: #243447; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
     :host-context([data-theme="dark"]) .article-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
     :host-context([data-theme="dark"]) .article-text { color: #9fb0c3; }
+      /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
+      @media (min-width: 992px) {
+        .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
+        .hero-title { font-size: var(--banner-title-size); text-align: left; }
+        .hero-section * { text-align: left; }
+        .hero-section .hero-overlay { width: 100%; }
+        .hero-section p { margin-left: 0; margin-right: 0; }
+      }
+
   `]
 })
 export class AdministrativeTribunalsComponent {

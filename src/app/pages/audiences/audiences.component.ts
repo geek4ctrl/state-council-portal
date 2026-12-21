@@ -311,7 +311,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         left: 0;
         right: 0;
         bottom: 0;
-        background: linear-gradient(135deg, rgba(44, 62, 80, 0.88) 0%, rgba(52, 73, 94, 0.85) 100%);
+        background: var(--banner-overlay);
         z-index: 1;
       }
 
@@ -522,7 +522,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         padding: 60px 20px;
         margin-bottom: 80px;
         background: #f8fafc;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         border: 1px dashed rgba(26, 41, 66, 0.15);
       }
 
@@ -829,7 +829,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         align-items: stretch;
         gap: 20px;
         padding: 22px 24px;
-        border-radius: 16px;
+        border-radius: var(--radius-md);
         border: 1px solid rgba(255, 255, 255, 0.9);
         background: white;
         box-shadow:
@@ -853,7 +853,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         justify-content: center;
         width: 64px;
         height: 72px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         background: linear-gradient(135deg, #e8f4fd, #d0eaf9);
         border: 1px solid rgba(31, 155, 217, 0.2);
         color: var(--accent-text);
@@ -1994,6 +1994,30 @@ import { FooterComponent } from '../../components/footer/footer.component';
       :host-context([data-theme="dark"]) .assistance-content p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .contact-btn { background: #e4eaf0; color: #1a2332; }
       :host-context([data-theme="dark"]) .contact-btn:hover { background: #fff; }
+      /* ── Shared button look (variables live in styles.css) ── */
+      .download-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: var(--btn-height); padding: 0 28px; border-radius: var(--btn-radius);
+        font-size: var(--btn-font-size); font-weight: var(--btn-font-weight);
+        letter-spacing: normal; text-transform: none; text-decoration: none; line-height: 1.2;
+        background: var(--btn-primary-bg); background-image: none; color: var(--btn-primary-text);
+        border: 1.5px solid var(--btn-primary-bg); box-shadow: none;
+      }
+      .download-btn:hover {
+        background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover);
+        color: var(--btn-primary-text); box-shadow: 0 8px 20px rgba(15, 90, 133, 0.25);
+      }
+      :host-context([data-theme="dark"]) .download-btn { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
+      :host-context([data-theme="dark"]) .download-btn:hover { background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover); color: var(--btn-primary-text); }
+      .download-btn { min-height: var(--btn-height-sm); padding: 0 18px; font-size: 0.875rem; }
+      /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
+      @media (min-width: 992px) {
+        .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
+        .hearings-roll-hero-title { font-size: var(--banner-title-size); text-align: left; }
+      }
+
+
+
     `,
   ],
 })

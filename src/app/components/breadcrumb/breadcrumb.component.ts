@@ -129,7 +129,7 @@ const ORG_CHILD_SECTIONS = new Set([
         text-decoration: none;
         font-weight: 500;
         padding: 4px 8px;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
         position: relative;
         display: inline-flex;
@@ -187,7 +187,7 @@ const ORG_CHILD_SECTIONS = new Set([
         font-weight: 600;
         padding: 4px 10px;
         background: linear-gradient(135deg, rgba(31, 155, 217, 0.08) 0%, rgba(31, 155, 217, 0.04) 100%);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         border: 1px solid rgba(31, 155, 217, 0.12);
         font-size: 0.82rem;
         letter-spacing: 0.2px;

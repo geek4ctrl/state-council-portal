@@ -286,13 +286,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       left: 0;
       right: 0;
       bottom: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(30, 46, 69, 0.92) 0%,
-        rgba(44, 62, 80, 0.88) 35%,
-        rgba(52, 73, 94, 0.85) 70%,
-        rgba(30, 46, 69, 0.88) 100%
-      );
+      background: var(--banner-overlay);
       z-index: 1;
     }
 
@@ -484,7 +478,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     .step-content {
       background: white;
       padding: 30px 25px;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
       text-align: center;
       transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -502,7 +496,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     .step-icon-wrapper {
       width: 70px;
       height: 70px;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -535,7 +529,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     .step-badge {
       display: inline-block;
       padding: 6px 14px;
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.5px;
@@ -1291,6 +1285,12 @@ import { FooterComponent } from '../../components/footer/footer.component';
     :host-context([data-theme="dark"]) .stakeholder-info { background: #243447; }
     :host-context([data-theme="dark"]) .stakeholder-info h3 { color: #e4eaf0; }
     :host-context([data-theme="dark"]) .stakeholder-role { color: #4fc3f7; }
+      /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
+      @media (min-width: 992px) {
+        .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
+        .reforms-hero-title { font-size: var(--banner-title-size); text-align: left; }
+      }
+
   `]
 })
 export class ReformsComponent implements AfterViewInit {
