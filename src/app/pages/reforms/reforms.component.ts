@@ -233,14 +233,14 @@ import { FooterComponent } from '../../components/footer/footer.component';
       width:52px;height:52px;border-radius:50%;
       background:radial-gradient(circle,rgba(31,155,217,.25),rgba(31,155,217,.05));
       border:1px solid rgba(31,155,217,.5);
-      display:flex;align-items:center;justify-content:center;color:#1F9BD9;
+      display:flex;align-items:center;justify-content:center;color: var(--accent-text);
       box-shadow:0 0 30px rgba(31,155,217,.3),inset 0 0 20px rgba(31,155,217,.1);
       animation:float 3s ease-in-out infinite;
     }
     .sphere-core svg{width:30px;height:30px;}
     .loader-track{width:220px;height:3px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;}
     .loader-fill{height:100%;background:linear-gradient(90deg,#1F9BD9,#e0b98a,#1F9BD9);background-size:200%;animation:fillBar 2s ease-in-out infinite;border-radius:99px;}
-    .loader-label{font-size:.72rem;font-weight:700;letter-spacing:2px;color:#1F9BD9;text-transform:uppercase;animation:labelPulse 2s ease-in-out infinite;}
+    .loader-label{font-size:.72rem;font-weight:700;letter-spacing:2px;color: var(--accent-text);text-transform:uppercase;animation:labelPulse 2s ease-in-out infinite;}
 
     /* General Reset */
     * {
@@ -391,7 +391,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
     .section-tag span {
       font-size: 0.75rem;
-      color: #1F9BD9;
+      color: var(--accent-text);
       letter-spacing: 2px;
       font-weight: 600;
     }
@@ -443,7 +443,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     .section-subtitle {
       text-align: center;
       font-size: 0.85rem;
-      color: #999;
+      color: var(--muted-text);
       margin: -10px 0 20px 0;
     }
 
@@ -548,12 +548,12 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
     .step-badge.high {
       background: #fff3e0;
-      color: #f39c12;
+      color: #9a5800;
     }
 
     .step-badge.medium {
       background: #e8f5e9;
-      color: #4caf50;
+      color: #2e7d32;
     }
 
     .arrow-connector {
@@ -609,7 +609,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     .section-subtitle {
       text-align: center;
       font-size: 0.9rem;
-      color: #82BCDC;
+      color: var(--accent-text);
       margin: 0 0 50px 0;
       letter-spacing: 2px;
       font-weight: 500;
@@ -686,7 +686,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
     .stakeholder-role {
       font-size: 0.85rem;
-      color: #82BCDC;
+      color: var(--accent-text);
       font-weight: 500;
       margin: 0;
     }
@@ -1271,21 +1271,21 @@ import { FooterComponent } from '../../components/footer/footer.component';
     :host-context([data-theme="dark"]) .page-container { background: #1a2332; }
     :host-context([data-theme="dark"]) .building-section { background: #1a2332; }
     :host-context([data-theme="dark"]) .building-section .section-title { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .building-section .section-description { color: #8899aa; }
+    :host-context([data-theme="dark"]) .building-section .section-description { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .section-tag span { color: #4fc3f7; }
     :host-context([data-theme="dark"]) .tag-line { background: linear-gradient(90deg, transparent, #4fc3f7); }
     :host-context([data-theme="dark"]) .initiatives-section { background: linear-gradient(180deg, #1a2332, #243447); }
     :host-context([data-theme="dark"]) .initiatives-section .section-title { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .initiatives-section .section-description { color: #8899aa; }
+    :host-context([data-theme="dark"]) .initiatives-section .section-description { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .step-content { background: #243447; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
     :host-context([data-theme="dark"]) .step-content h3 { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .step-content p { color: #8899aa; }
-    :host-context([data-theme="dark"]) .step-badge.critical { background: rgba(196,30,58,0.15); color: #f85149; }
+    :host-context([data-theme="dark"]) .step-content p { color: #9fb0c3; }
+    :host-context([data-theme="dark"]) .step-badge.critical { background: rgba(196,30,58,0.15); color: #ff7b72; }
     :host-context([data-theme="dark"]) .step-badge.high { background: rgba(243,156,18,0.15); color: #f0c040; }
     :host-context([data-theme="dark"]) .step-badge.medium { background: rgba(76,175,80,0.15); color: #56d364; }
     :host-context([data-theme="dark"]) .stakeholders-section { background: linear-gradient(180deg, #243447, #2a3d52); }
     :host-context([data-theme="dark"]) .section-title-stakeholders { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .section-subtitle { color: #8899aa; }
+    :host-context([data-theme="dark"]) .section-subtitle { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .stakeholder-card { background: #243447; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
     :host-context([data-theme="dark"]) .stakeholder-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.55); }
     :host-context([data-theme="dark"]) .stakeholder-info { background: #243447; }

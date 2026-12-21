@@ -234,7 +234,8 @@
         "nextMonth": "Mwezi ujao"
       },
       "message": "Ujumbe *",
-      "submit": "Tuma ujumbe"
+      "submit": "Tuma ujumbe",
+      "sending": "Inatuma..."
     },
     "toast": {
       "reportSent": "Malalamiko yako yametumwa kikamilifu.",
@@ -1341,5 +1342,14 @@
       "f4": "Tazama sheria ya msingi namba 16/027 ya 15 Oktoba 2016, vifungu 232 na 233.",
       "f5": "Tazama amri namba 19/001 ya 10 Januari 2019, vifungu 50 hadi 53."
     }
+  },
+  "a11y": {
+    "skipToContent": "Ruka hadi maudhui makuu",
+    "prevSlide": "Slaidi iliyotangulia",
+    "nextSlide": "Slaidi inayofuata",
+    "goToSlide": "Nenda kwenye slaidi {n}",
+    "backToTop": "Rudi juu",
+    "mobileNav": "Urambazaji wa simu",
+    "breadcrumb": "Njia ya urambazaji"
   }
 }

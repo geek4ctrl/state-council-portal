@@ -365,15 +365,15 @@ import { FooterComponent } from '../../components/footer/footer.component';
     :host-context([data-theme="dark"]) .content-section { background: #1a2332; }
     :host-context([data-theme="dark"]) .section-heading { color: #e4eaf0; }
     :host-context([data-theme="dark"]) .intro-box { background: #243447; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
-    :host-context([data-theme="dark"]) .intro-text p { color: #8899aa; }
+    :host-context([data-theme="dark"]) .intro-text p { color: #9fb0c3; }
     :host-context([data-theme="dark"]) .legal-section { background: #243447; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
     :host-context([data-theme="dark"]) .doc-item { background: #2a3d52; }
     :host-context([data-theme="dark"]) .doc-item:hover { background: #2d4156; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
     :host-context([data-theme="dark"]) .doc-text h3 { color: #e4eaf0; }
     :host-context([data-theme="dark"]) .detailed-text { background: #2a3d52; border-left-color: #4fc3f7; }
     :host-context([data-theme="dark"]) .text-block h4 { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .text-block p { color: #8899aa; }
-    :host-context([data-theme="dark"]) .text-block li { color: #8899aa; }
+    :host-context([data-theme="dark"]) .text-block p { color: #9fb0c3; }
+    :host-context([data-theme="dark"]) .text-block li { color: #9fb0c3; }
   `]
 })
 export class AboutComponent implements OnInit {

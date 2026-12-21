@@ -234,7 +234,8 @@
         "nextMonth": "Le mois prochain"
       },
       "message": "Message *",
-      "submit": "Envoyer le message"
+      "submit": "Envoyer le message",
+      "sending": "Envoi en cours..."
     },
     "toast": {
       "reportSent": "Votre plainte a bien été envoyée.",
@@ -1337,5 +1338,14 @@
       "f4": "Voir la loi organique n°16/027 du 15 octobre 2016, articles 232 et 233.",
       "f5": "Voir l'ordonnance n°19/001 du 10 janvier 2019, articles 50 à 53."
     }
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu principal",
+    "prevSlide": "Diapositive précédente",
+    "nextSlide": "Diapositive suivante",
+    "goToSlide": "Aller à la diapositive {n}",
+    "backToTop": "Retour en haut",
+    "mobileNav": "Navigation mobile",
+    "breadcrumb": "Fil d'Ariane"
   }
 }

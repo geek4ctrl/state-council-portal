@@ -115,7 +115,7 @@ type OrganisationTile = {
             </div>
 
             <div class="chart-names" aria-label="{{ 'organization.chart.peopleTitle' | i18n }}">
-              <h3>{{ 'organization.chart.peopleTitle' | i18n }}</h3>
+              <h2>{{ 'organization.chart.peopleTitle' | i18n }}</h2>
               <div class="leadership-photo-layout" role="list">
                 <article class="leadership-photo-card top" role="listitem">
                   <div class="leadership-photo-frame">
@@ -280,6 +280,7 @@ type OrganisationTile = {
       } @else if (isOrganisation()) {
         <section class="org-hero presentation-hero" style="background: linear-gradient(90deg, rgba(16,27,43,0.55) 0%, rgba(16,27,43,0.35) 55%, rgba(16,27,43,0.25) 100%), url('assets/hero-group-photo.webp') center/cover no-repeat; image-rendering: auto;">
           <div class="container">
+            <h1 class="visually-hidden">{{ titleKey() | i18n }}</h1>
             <button class="back-link" type="button" (click)="goBack()">
               {{ backLabelKey() | i18n }}
             </button>
@@ -323,7 +324,7 @@ type OrganisationTile = {
                     }
                     <span>{{ 'organization.about.imageLabel' | i18n }}</span>
                   </div>
-                  <h3>{{ tile.titleKey | i18n }}</h3>
+                  <h2>{{ tile.titleKey | i18n }}</h2>
                 </a>
               }
             </div>
@@ -865,7 +866,7 @@ type OrganisationTile = {
         text-align: center;
       }
 
-      .chart-names h3 {
+      .chart-names h2 {
         margin: 0 0 12px;
         font-size: 1.2rem;
         letter-spacing: 1px;
@@ -1240,7 +1241,7 @@ type OrganisationTile = {
 
       .fp-honorary-years {
         font-size: 0.95rem;
-        color: #888;
+        color: var(--muted-text);
         margin: 0;
       }
 
@@ -1334,7 +1335,7 @@ type OrganisationTile = {
         font-size: 1rem;
         font-weight: 700;
         letter-spacing: 2px;
-        color: #1f9bd9;
+        color: var(--accent-text);
       }
 
       .org-hero-body {
@@ -1617,7 +1618,7 @@ type OrganisationTile = {
       .greffe-coming-soon .coming-soon-title {
         font-size: 2rem;
         font-weight: 700;
-        color: #3bb4e5;
+        color: var(--accent-text);
         margin-bottom: 16px;
       }
 
@@ -1845,7 +1846,7 @@ type OrganisationTile = {
         pointer-events: none;
       }
 
-      .org-tile h3 {
+      .org-tile h2 {
         margin: 16px 20px 22px;
         font-size: 0.95rem;
         letter-spacing: 1.6px;
@@ -2002,11 +2003,11 @@ type OrganisationTile = {
       /* Generic section body */
       :host-context([data-theme="dark"]) .section-card { background: #243447; box-shadow: 0 14px 30px rgba(0,0,0,0.35); }
       :host-context([data-theme="dark"]) .section-card h2 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .section-card p { color: #8899aa; }
-      :host-context([data-theme="dark"]) .section-card li { color: #8899aa; }
+      :host-context([data-theme="dark"]) .section-card p { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .section-card li { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .procedures-section-title { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .procedures-sub-title { color: #81d4fa; }
-      :host-context([data-theme="dark"]) .procedures-list { color: #8899aa; }
+      :host-context([data-theme="dark"]) .procedures-list { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .procedures-footnotes { border-top-color: #2d4156; }
       :host-context([data-theme="dark"]) .procedures-footnotes p { color: #6b7f8f; }
       :host-context([data-theme="dark"]) .procedures-footnotes sup { color: #4fc3f7; }
@@ -2015,33 +2016,33 @@ type OrganisationTile = {
       /* Org chart page */
       :host-context([data-theme="dark"]) .chart-body { background: #1a2332; }
       :host-context([data-theme="dark"]) .chart-card { background: #243447; box-shadow: 0 14px 30px rgba(0,0,0,0.35); }
-      :host-context([data-theme="dark"]) .chart-card p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .chart-card p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .chart-structure { background: #243447; box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
       :host-context([data-theme="dark"]) .org-node { background: #2a3d52; border-color: #2d4156; color: #e4eaf0; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
       :host-context([data-theme="dark"]) .org-node.primary { background: linear-gradient(135deg, #1ea2dd 0%, #0d7ab8 100%); color: #fff; border-color: #1ea2dd; }
       :host-context([data-theme="dark"]) .org-node.muted { background: linear-gradient(135deg, rgba(31,155,217,0.15) 0%, rgba(31,155,217,0.1) 100%); border-color: rgba(31,155,217,0.3); color: #e4eaf0; }
       :host-context([data-theme="dark"]) .org-chart-connector { background: linear-gradient(to bottom, rgba(136,153,170,0.3), rgba(136,153,170,0.1)); }
       :host-context([data-theme="dark"]) .chart-section-title { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .chart-names h3 { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .chart-names h2 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .leadership-photo-card { background: #243447; border-color: #2d4156; box-shadow: 0 10px 28px rgba(0,0,0,0.3); }
       :host-context([data-theme="dark"]) .leadership-photo-name { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .leadership-photo-role { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .leadership-photo-detail { color: #8899aa; }
+      :host-context([data-theme="dark"]) .leadership-photo-detail { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .role-block h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .role-block p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .role-block p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .roles-descriptions { border-top-color: #2d4156; }
 
       /* First President page */
       :host-context([data-theme="dark"]) .fp-intro { background: #1a2332; }
       :host-context([data-theme="dark"]) .fp-intro-card { background: #243447; }
       :host-context([data-theme="dark"]) .fp-intro-body h2 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .fp-intro-body p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .fp-intro-body p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .fp-biography { background: #1a2332; }
       :host-context([data-theme="dark"]) .fp-bio-text h2 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .fp-bio-text p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .fp-bio-text p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .fp-career { background: #243447; }
       :host-context([data-theme="dark"]) .fp-career h2 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .fp-career-list li { color: #8899aa; border-bottom-color: #2d4156; }
+      :host-context([data-theme="dark"]) .fp-career-list li { color: #9fb0c3; border-bottom-color: #2d4156; }
       :host-context([data-theme="dark"]) .fp-career-list li::before { background: #4fc3f7; }
       :host-context([data-theme="dark"]) .fp-honorary { background: #1a2332; }
       :host-context([data-theme="dark"]) .fp-honorary h2 { color: #e4eaf0; }
@@ -2049,22 +2050,22 @@ type OrganisationTile = {
       :host-context([data-theme="dark"]) .fp-honorary-item:hover,
       :host-context([data-theme="dark"]) .fp-honorary-item:focus-within { box-shadow: 0 12px 28px rgba(0,0,0,0.4); border-color: rgba(79,195,247,0.3); }
       :host-context([data-theme="dark"]) .fp-honorary-info h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .fp-honorary-years { color: #8899aa; }
+      :host-context([data-theme="dark"]) .fp-honorary-years { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .fp-honorary-link::after { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .fp-honorary-item:hover .fp-honorary-link { color: #4fc3f7; text-decoration-color: rgba(79,195,247,0.55); }
 
       /* Organisation tiles page */
       :host-context([data-theme="dark"]) .org-hero-summary { background: transparent; }
       :host-context([data-theme="dark"]) .org-detail-card { background: linear-gradient(135deg, #243447 0%, #2a3d52 100%); border-color: #2d4156; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
-      :host-context([data-theme="dark"]) .org-detail-card p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .org-detail-card p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .org-detail-card p strong { color: #e4eaf0; border-left-color: #4fc3f7; }
-      :host-context([data-theme="dark"]) .org-detail-card li { color: #8899aa; }
-      :host-context([data-theme="dark"]) .org-detail-card ul { color: #8899aa; }
+      :host-context([data-theme="dark"]) .org-detail-card li { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .org-detail-card ul { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .org-tiles { background: radial-gradient(circle at 15% 20%, rgba(79,195,247,0.06), transparent 45%), radial-gradient(circle at 85% 10%, rgba(250,204,84,0.06), transparent 50%), linear-gradient(180deg, #1a2332 0%, #243447 100%); }
       :host-context([data-theme="dark"]) .org-tile { background: linear-gradient(180deg, #243447 0%, #2a3d52 100%); border-color: #2d4156; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
       :host-context([data-theme="dark"]) .org-tile:hover { box-shadow: 0 18px 36px rgba(0,0,0,0.45); border-color: rgba(79,195,247,0.35); }
-      :host-context([data-theme="dark"]) .org-tile h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .org-tile-media { background: linear-gradient(140deg, rgba(79,195,247,0.1), rgba(136,153,170,0.05)); border-bottom-color: #2d4156; color: #8899aa; }
+      :host-context([data-theme="dark"]) .org-tile h2 { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .org-tile-media { background: linear-gradient(140deg, rgba(79,195,247,0.1), rgba(136,153,170,0.05)); border-bottom-color: #2d4156; color: #9fb0c3; }
       :host-context([data-theme="dark"]) .org-tile-media.has-image { background-color: #1a2332; background-size: contain; background-position: center; background-repeat: no-repeat; }
       :host-context([data-theme="dark"]) .org-tile:nth-child(1) .org-tile-media.has-image { background-size: 115%; }
       :host-context([data-theme="dark"]) .org-tile-media.has-image::after { background: linear-gradient(180deg, transparent 60%, rgba(26,35,50,0.6) 100%); }
@@ -2072,24 +2073,24 @@ type OrganisationTile = {
       /* Greffe page */
       :host-context([data-theme="dark"]) .greffe-list { background: #1a2332; }
       :host-context([data-theme="dark"]) .greffe-coming-soon { background: #1a2332; }
-      :host-context([data-theme="dark"]) .greffe-coming-soon .coming-soon-description { color: #8899aa; }
+      :host-context([data-theme="dark"]) .greffe-coming-soon .coming-soon-description { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .greffe-section-title { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .greffe-placeholder { background: #243447; color: #8899aa; box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
+      :host-context([data-theme="dark"]) .greffe-placeholder { background: #243447; color: #9fb0c3; box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
       :host-context([data-theme="dark"]) .greffe-item { background: #243447; box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
-      :host-context([data-theme="dark"]) .greffe-text p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .greffe-text p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .greffe-photo { background: #2a3d52; }
       :host-context([data-theme="dark"]) .greffe-card { background: #243447; box-shadow: 0 14px 30px rgba(0,0,0,0.35); }
-      :host-context([data-theme="dark"]) .greffe-card-image { background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(136,153,170,0.05)); color: #8899aa; }
-      :host-context([data-theme="dark"]) .greffe-card-body p { color: #8899aa; }
-      :host-context([data-theme="dark"]) .greffe-tab { color: #8899aa; }
+      :host-context([data-theme="dark"]) .greffe-card-image { background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(136,153,170,0.05)); color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .greffe-card-body p { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .greffe-tab { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .greffe-tab.active { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .coming-soon { color: #8899aa; }
-      :host-context([data-theme="dark"]) .org-list p { color: #8899aa; }
-      :host-context([data-theme="dark"]) .chart-media { background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(136,153,170,0.05)); color: #8899aa; }
+      :host-context([data-theme="dark"]) .coming-soon { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .org-list p { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .chart-media { background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(136,153,170,0.05)); color: #9fb0c3; }
       :host-context([data-theme="dark"]) .org-hero-body { background: #1a2332; }
       :host-context([data-theme="dark"]) .org-hero-card { background: #243447; box-shadow: 0 16px 34px rgba(0,0,0,0.35); }
       :host-context([data-theme="dark"]) .org-hero-title { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .org-hero-body p { color: #8899aa; }
+      :host-context([data-theme="dark"]) .org-hero-body p { color: #9fb0c3; }
     `,
   ],
 })

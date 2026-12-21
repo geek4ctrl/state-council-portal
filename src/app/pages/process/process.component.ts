@@ -138,7 +138,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     :host-context([data-theme="dark"]) .page-container { background: #1a2332; }
     :host-context([data-theme="dark"]) .content-card { background: #243447; border-color: #2d4156; box-shadow: 0 16px 40px rgba(0,0,0,0.4); color: #e4eaf0; }
     :host-context([data-theme="dark"]) .content-card h2 { color: #e4eaf0; }
-    :host-context([data-theme="dark"]) .content-card p { color: #8899aa; }
+    :host-context([data-theme="dark"]) .content-card p { color: #9fb0c3; }
   `]
 })
 export class ProcessComponent {}

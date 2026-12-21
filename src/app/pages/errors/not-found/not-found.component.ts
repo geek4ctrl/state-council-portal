@@ -50,7 +50,7 @@ import { FooterComponent } from '../../../components/footer/footer.component';
       .error-code {
         font-size: 4.5rem;
         font-weight: 700;
-        color: #007FFF;
+        color: #4da3ff;
         margin: 0 0 10px 0;
         letter-spacing: 3px;
       }

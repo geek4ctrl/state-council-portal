@@ -290,7 +290,7 @@ function cloudSrc(url: string): string {
     .member-text .role-badge {
       font-size: 0.82rem;
       font-weight: 600;
-      color: #1F9BD9;
+      color: var(--accent-text);
       letter-spacing: 0.3px;
       line-height: 1.4;
     }
@@ -321,7 +321,7 @@ function cloudSrc(url: string): string {
     :host-context([data-theme="dark"]) .member-card:hover { box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
     :host-context([data-theme="dark"]) .member-text h3 { color: #e4eaf0; }
     :host-context([data-theme="dark"]) .member-text .role-badge { color: #4fc3f7; }
-    :host-context([data-theme="dark"]) .member-text .role-plain { color: #8899aa; }
+    :host-context([data-theme="dark"]) .member-text .role-plain { color: #9fb0c3; }
     .empty-state {
       text-align: center;
       padding: 40px 20px;
@@ -336,7 +336,7 @@ function cloudSrc(url: string): string {
       margin: 0;
     }
     :host-context([data-theme="dark"]) .empty-state { background: #243447; border-color: rgba(240,246,252,0.15); }
-    :host-context([data-theme="dark"]) .empty-state p { color: #8899aa; }
+    :host-context([data-theme="dark"]) .empty-state p { color: #9fb0c3; }
   `]
 })
 export class JudgesComponent {

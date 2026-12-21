@@ -234,7 +234,8 @@
         "nextMonth": "Ngondo udi ulonda"
       },
       "message": "Mukenji *",
-      "submit": "Tuma mukende"
+      "submit": "Tuma mukende",
+      "sending": "Bidi bituma..."
     },
     "toast": {
       "reportSent": "Dilomba diebe dia bilumbu ditumibue bimpe.",
@@ -1342,5 +1343,14 @@
       "f4": "Voir la loi organique n°16/027 du 15 octobre 2016, articles 232 et 233.",
       "f5": "Voir l'ordonnance n°19/001 du 10 janvier 2019, articles 50 à 53."
     }
+  },
+  "a11y": {
+    "skipToContent": "Ya ku malu manene",
+    "prevSlide": "Tshimfuanyi tshia kumpala",
+    "nextSlide": "Tshimfuanyi tshilonda",
+    "goToSlide": "Ya ku tshimfuanyi {n}",
+    "backToTop": "Pingana kulu",
+    "mobileNav": "Njila ya telefone",
+    "breadcrumb": "Njila ya kuendela"
   }
 }

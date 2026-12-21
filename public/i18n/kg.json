@@ -234,7 +234,8 @@
         "nextMonth": "Sanza yina ke landa"
       },
       "message": "Message *",
-      "submit": "Tinda message"
+      "submit": "Tinda message",
+      "sending": "Ke tindama..."
     },
     "toast": {
       "reportSent": "Mampova na nge me tindama mbote.",
@@ -1341,5 +1342,14 @@
       "f4": "Voir la loi organique n°16/027 du 15 octobre 2016, articles 232 et 233.",
       "f5": "Voir l'ordonnance n°19/001 du 10 janvier 2019, articles 50 à 53."
     }
+  },
+  "a11y": {
+    "skipToContent": "Kwenda na mambu ya nene",
+    "prevSlide": "Kifwanisu ya ntete",
+    "nextSlide": "Kifwanisu ya ke landa",
+    "goToSlide": "Kwenda na kifwanisu {n}",
+    "backToTop": "Vutuka na zulu",
+    "mobileNav": "Nzila ya telefone",
+    "breadcrumb": "Nzila ya kutambula"
   }
 }

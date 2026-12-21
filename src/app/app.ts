@@ -67,6 +67,8 @@ export class App implements AfterViewInit {
       my = e.clientY;
       dot.style.left = mx + 'px';
       dot.style.top = my + 'px';
+      // Hide the normal pointer only now that the dot is under the mouse.
+      document.documentElement.classList.add('custom-cursor');
     };
     document.addEventListener('mousemove', onMouseMove);
 
@@ -129,6 +131,14 @@ export class App implements AfterViewInit {
       document.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     });
+  }
+
+  /** Skip link: move keyboard focus to the page content (a plain #hash link would navigate home because of <base href="/">). */
+  skipToMain(event: Event): void {
+    event.preventDefault();
+    const main = document.getElementById('main-content');
+    main?.focus();
+    main?.scrollIntoView();
   }
 
   scrollToTop(): void {

@@ -234,7 +234,8 @@
         "nextMonth": "Sanza oyo elandi"
       },
       "message": "Message *",
-      "submit": "Tindá message"
+      "submit": "Tindá message",
+      "sending": "Ezali kotindama..."
     },
     "toast": {
       "reportSent": "Komplente na yo etindami malamu.",
@@ -1341,5 +1342,14 @@
       "f4": "Tala loi organique n°16/027 ya 15 octobre 2016, articles 232 mpe 233.",
       "f5": "Tala ordonnance n°19/001 ya 10 janvier 2019, articles 50 kino 53."
     }
+  },
+  "a11y": {
+    "skipToContent": "Kende na makambo ya ntina",
+    "prevSlide": "Elilingi ya liboso",
+    "nextSlide": "Elilingi oyo elandi",
+    "goToSlide": "Kende na elilingi {n}",
+    "backToTop": "Zonga likolo",
+    "mobileNav": "Nzela ya telefone",
+    "breadcrumb": "Nzela ya bokei"
   }
 }
