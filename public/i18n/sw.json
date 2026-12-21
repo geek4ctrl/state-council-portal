@@ -430,7 +430,13 @@
         "decisions": {
           "title": "Maamuzi kwa Aina",
           "note": "Mwaka huu",
-          "aria": "Maamuzi kwa aina"
+          "aria": "Maamuzi kwa aina",
+          "types": {
+            "civil": "Madai",
+            "public": "Umma",
+            "labor": "Kazi",
+            "other": "Mengine"
+          }
         }
       }
     },
@@ -600,7 +606,11 @@
           "date": "12 Okt 2025 | Taarifa ya Kisheria",
           "title": "Kuelewa Haki Zako Katika Mchakato wa Rufaa"
         }
-      }
+      },
+      "loading": "Inapakia habari…",
+      "unavailable": "Habari haziwezi kuonyeshwa kwa sasa.",
+      "empty": "Bado hakuna habari. Rudi hivi karibuni.",
+      "retry": "Jaribu tena"
     },
     "explainer": {
       "eyebrow": "Jamhuri ya Kidemokrasia ya Kongo",

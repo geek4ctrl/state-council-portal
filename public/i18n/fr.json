@@ -430,7 +430,13 @@
         "decisions": {
           "title": "Décisions par type",
           "note": "Annee en cours",
-          "aria": "Décisions par type"
+          "aria": "Décisions par type",
+          "types": {
+            "civil": "Civil",
+            "public": "Public",
+            "labor": "Travail",
+            "other": "Autres"
+          }
         }
       }
     },
@@ -600,7 +606,11 @@
           "date": "12 oct 2025 | Mise à jour juridique",
           "title": "Comprendre vos droits dans la procédure de recours"
         }
-      }
+      },
+      "loading": "Chargement des actualités…",
+      "unavailable": "Les actualités ne peuvent pas être affichées pour le moment.",
+      "empty": "Aucune actualité pour le moment. Revenez bientôt.",
+      "retry": "Réessayer"
     },
     "explainer": {
       "eyebrow": "République démocratique du Congo",

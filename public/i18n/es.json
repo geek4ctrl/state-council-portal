@@ -430,7 +430,13 @@
         "decisions": {
           "title": "Decisiones por tipo",
           "note": "Año corriente",
-          "aria": "Decisiones por tipo"
+          "aria": "Decisiones por tipo",
+          "types": {
+            "civil": "Civil",
+            "public": "Público",
+            "labor": "Laboral",
+            "other": "Otros"
+          }
         }
       }
     },
@@ -600,7 +606,11 @@
           "date": "12 oct 2025 | Actualización legal",
           "title": "Comprender sus derechos en el proceso de apelación"
         }
-      }
+      },
+      "loading": "Cargando noticias…",
+      "unavailable": "Las noticias no se pueden mostrar en este momento.",
+      "empty": "Aún no hay noticias. Vuelva pronto.",
+      "retry": "Reintentar"
     },
     "explainer": {
       "eyebrow": "República Democrática del Congo",

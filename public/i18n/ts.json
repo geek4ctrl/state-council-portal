@@ -430,7 +430,13 @@
         "decisions": {
           "title": "Mapangadika bilondeshile mishindu",
           "note": "Tshidimu etshi",
-          "aria": "Mapangadika bilondeshile mishindu"
+          "aria": "Mapangadika bilondeshile mishindu",
+          "types": {
+            "civil": "Civil",
+            "public": "Mbulamatadi",
+            "labor": "Mudimu",
+            "other": "Bikuabo"
+          }
         }
       }
     },
@@ -600,7 +606,11 @@
           "date": "12/10/2025 | Malu mapiamapia a mikenji",
           "title": "Kumvua makokeshi ebe mu tshilumbu tshia dilomba dia dilumbuluisha"
         }
-      }
+      },
+      "loading": "Mapangadika a lumu adi alua…",
+      "unavailable": "Mapangadika a lumu kaena mua kumueneka katataka.",
+      "empty": "Kakuena lumu katataka. Pingana kabidi.",
+      "retry": "Teta kabidi"
     },
     "explainer": {
       "eyebrow": "Ditunga dia Kongu wa Ditunga",

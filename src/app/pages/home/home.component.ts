@@ -6,8 +6,10 @@ import {
   ElementRef,
   OnInit,
   ViewChild,
+  effect,
   inject,
   signal,
+  untracked,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -137,6 +139,28 @@ type HighchartsStatic = typeof import('highcharts');
             <h2 class="anim-up">{{ 'home.newsletter.title' | i18n }}</h2>
             <div class="nl-line anim-line-c"></div>
           </div>
+          @if (newsState() === 'loading') {
+            <div class="nl-skeletons" aria-busy="true" [attr.aria-label]="'home.newsletter.loading' | i18n">
+              @for (n of [1, 2, 3, 4]; track n) {
+                <div class="nl-skel-card" aria-hidden="true">
+                  <div class="nl-skel-img"></div>
+                  <div class="nl-skel-line"></div>
+                  <div class="nl-skel-line short"></div>
+                </div>
+              }
+            </div>
+          } @else if (newsState() !== 'ready') {
+            <div class="nl-message" role="status">
+              <svg class="nl-message-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5h13a2 2 0 0 1 2 2v11a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5z" />
+                <path d="M8 9h7M8 13h7M8 17h4" />
+              </svg>
+              <p>{{ (newsState() === 'error' ? 'home.newsletter.unavailable' : 'home.newsletter.empty') | i18n }}</p>
+              @if (newsState() === 'error') {
+                <button type="button" class="nl-retry" (click)="retryNews()">{{ 'home.newsletter.retry' | i18n }}</button>
+              }
+            </div>
+          } @else {
           <div class="nl-grid">
             <div class="nl-track">
               @for (post of newsletterPosts(); track post.id) {
@@ -209,6 +233,7 @@ type HighchartsStatic = typeof import('highcharts');
               }
             </div>
           </div>
+          }
           <div class="nl-action">
             <a
               routerLink="/news"
@@ -5646,6 +5671,79 @@ type HighchartsStatic = typeof import('highcharts');
       :host-context([data-theme="dark"]) .nl-body h3 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .nl-link { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .nl-link:hover { color: #81d4fa; }
+      /* News area: placeholder cards while loading, message when nothing can be shown */
+      .nl-skeletons {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+        margin: 55px 0 44px;
+      }
+      .nl-skel-card {
+        border-radius: 20px;
+        background: #ffffff;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        padding-bottom: 22px;
+      }
+      .nl-skel-img,
+      .nl-skel-line {
+        background: linear-gradient(90deg, #eef2f6 0%, #f7f9fb 50%, #eef2f6 100%);
+        background-size: 200% 100%;
+        animation: nlShimmer 1.4s ease-in-out infinite;
+      }
+      .nl-skel-img { height: 190px; }
+      .nl-skel-line { height: 14px; border-radius: 7px; margin: 20px 20px 0; }
+      .nl-skel-line.short { width: 45%; margin-top: 12px; }
+      @keyframes nlShimmer {
+        from { background-position: 200% 0; }
+        to { background-position: -200% 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nl-skel-img, .nl-skel-line { animation: none; }
+      }
+      .nl-message {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        max-width: 520px;
+        margin: 48px auto 36px;
+        padding: 36px 28px;
+        border: 1px dashed #c9d6e3;
+        border-radius: 16px;
+        background: #f7f9fb;
+        text-align: center;
+      }
+      .nl-message-icon { width: 40px; height: 40px; color: var(--accent-text); }
+      .nl-message p { margin: 0; color: #4a5565; font-size: 1rem; line-height: 1.6; }
+      .nl-retry {
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--accent-text);
+        background: none;
+        border: 0;
+        padding: 8px 12px;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      @media (max-width: 991px) {
+        .nl-skeletons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .nl-skel-card:nth-child(n + 3) { display: none; }
+      }
+      @media (max-width: 575px) {
+        .nl-skeletons { grid-template-columns: 1fr; margin: 40px 0 36px; }
+        .nl-skel-card:nth-child(n + 2) { display: none; }
+      }
+      :host-context([data-theme="dark"]) .nl-skel-card { background: #243447; box-shadow: none; }
+      :host-context([data-theme="dark"]) .nl-skel-img,
+      :host-context([data-theme="dark"]) .nl-skel-line {
+        background-image: linear-gradient(90deg, #2d4156 0%, #36506b 50%, #2d4156 100%);
+      }
+      :host-context([data-theme="dark"]) .nl-message { background: #1f2d3d; border-color: #36506b; }
+      :host-context([data-theme="dark"]) .nl-message p { color: #c3cfdb; }
+
     `,
   ],
 })
@@ -5671,6 +5769,16 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
   private readonly i18n = inject(I18nService);
   private readonly http = inject(HttpClient);
+  private readonly redrawChartsOnLanguageChange = effect(() => {
+    this.i18n.activeLang();
+    untracked(() => {
+      if (!this.charts.length) return;
+      this.charts.forEach((c) => c.destroy());
+      this.charts = [];
+      this.chartsInitialized = false;
+      void this.renderCharts();
+    });
+  });
   private readonly destroyRef = inject(DestroyRef);
   private readonly apiUrl = 'https://patient-wonder-production.up.railway.app/api/posts';
   private readonly fallbackImage =
@@ -5686,6 +5794,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
   currentPresSlide = signal(0);
   isPageLoaded = signal(false);
   readonly newsletterPosts = signal<HomeNewsPost[]>([]);
+  /** What the home news area shows: placeholder cards, the ticker, or a short message. */
+  readonly newsState = signal<'loading' | 'ready' | 'empty' | 'error'>('loading');
 
   ql = [
     {
@@ -6062,9 +6172,14 @@ export class HomeComponent implements OnInit, AfterViewInit {
         title: { text: undefined },
         credits: { enabled: false },
         legend: {
+          enabled: true,
           align: 'center',
           verticalAlign: 'bottom',
+          symbolRadius: 3,
+          itemDistance: 14,
+          labelFormat: '{name} {percentage:.0f}%',
           itemStyle: { color: dark ? '#e4eaf0' : '#1f2937', fontWeight: '600', fontSize: '12px' },
+          itemHoverStyle: { color: dark ? '#ffffff' : '#000000' },
         },
         tooltip: {
           backgroundColor: '#1a2942',
@@ -6087,12 +6202,13 @@ export class HomeComponent implements OnInit, AfterViewInit {
         series: [
           {
             type: 'pie',
-            name: 'Decisions',
+            name: this.i18n.translate('home.keyFacts.cards.decisions.title'),
+            showInLegend: true,
             data: [
-              { name: 'Civil', y: 38, color: '#1F9BD9' },
-              { name: 'Public', y: 27, color: '#4A9FFF' },
-              { name: 'Labor', y: 18, color: '#CE1126' },
-              { name: 'Other', y: 17, color: '#82BCDC' },
+              { name: this.i18n.translate('home.keyFacts.cards.decisions.types.civil'), y: 38, color: '#1F9BD9' },
+              { name: this.i18n.translate('home.keyFacts.cards.decisions.types.public'), y: 27, color: '#4A9FFF' },
+              { name: this.i18n.translate('home.keyFacts.cards.decisions.types.labor'), y: 18, color: '#CE1126' },
+              { name: this.i18n.translate('home.keyFacts.cards.decisions.types.other'), y: 17, color: '#82BCDC' },
             ],
           },
         ],
@@ -6100,7 +6216,12 @@ export class HomeComponent implements OnInit, AfterViewInit {
     ];
   }
 
+  retryNews() {
+    this.loadNewsletterPosts();
+  }
+
   private loadNewsletterPosts() {
+    this.newsState.set('loading');
     this.http.get<PostsResponse>(this.apiUrl).subscribe({
       next: (response) => {
         const posts = (response?.posts ?? [])
@@ -6108,9 +6229,11 @@ export class HomeComponent implements OnInit, AfterViewInit {
           .slice(0, 8)
           .map((post) => this.mapPostToHomePost(post));
         this.newsletterPosts.set(posts);
+        this.newsState.set(posts.length ? 'ready' : 'empty');
       },
       error: () => {
         this.newsletterPosts.set([]);
+        this.newsState.set('error');
       },
     });
   }

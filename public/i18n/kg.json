@@ -430,7 +430,13 @@
         "decisions": {
           "title": "Mikano na mutindu",
           "note": "Mbula oyo",
-          "aria": "Mikano na mutindu"
+          "aria": "Mikano na mutindu",
+          "types": {
+            "civil": "Civil",
+            "public": "Leta",
+            "labor": "Kisalu",
+            "other": "Ya nkaka"
+          }
         }
       }
     },
@@ -600,7 +606,11 @@
           "date": "12 Okt 2025 | Ndimbola ya Mibeko",
           "title": "Kuzaba mikumba na nge na processus ya rufaa"
         }
-      }
+      },
+      "loading": "Bansangu ke kwisa…",
+      "unavailable": "Bansangu lenda monana ve ntangu yai.",
+      "empty": "Nsangu ve ntangu yai. Vutuka nswalu.",
+      "retry": "Meka diaka"
     },
     "explainer": {
       "eyebrow": "Repubilika demokratiki ya Kongo",
