@@ -896,7 +896,8 @@
       "legendMember": "Tshilumbuluishi tshia mu AHJUCAF",
       "hint": "Kokayi globe bua kuyinyungulula. Lenga point bua kumona ditunga.",
       "listToggle": "Mona matunga {count} manabu",
-      "source": "Muaba udi malu mafumine: liste wa ba membre ba AHJUCAF,"
+      "source": "Muaba udi malu mafumine: liste wa ba membre ba AHJUCAF,",
+      "listHint": "Lenga ditunga dimue bua kudimona pa globe."
     }
   },
   "audiences": {

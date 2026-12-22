@@ -896,7 +896,8 @@
       "legendMember": "Tribinale membre ya AHJUCAF",
       "hint": "Benda globe sambu na kubalula yo. Simba point sambu na kumona nsi.",
       "listToggle": "Tala bansi {count} ya bakinduku",
-      "source": "Kisika bansangu me katuka: liste ya ba membre ya AHJUCAF,"
+      "source": "Kisika bansangu me katuka: liste ya ba membre ya AHJUCAF,",
+      "listHint": "Simba ntoto mosi sambu na kumona yo na globe."
     }
   },
   "audiences": {

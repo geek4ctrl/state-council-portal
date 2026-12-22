@@ -1,6 +1,6 @@
 import {
   AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef,
-  ElementRef, OnInit, ViewChild, computed, inject,
+  ElementRef, OnInit, ViewChild, computed, inject, signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -74,9 +74,21 @@ import { I18nService } from '../../i18n/i18n.service';
               <p class="globe-hint">{{ 'international.globe.hint' | i18n }}</p>
               <details class="globe-list">
                 <summary>{{ 'international.globe.listToggle' | i18n: { count: partnerCount } }}</summary>
+                <p class="globe-list-hint">{{ 'international.globe.listHint' | i18n }}</p>
                 <ul>
-                  @for (name of partnerNames(); track name) {
-                    <li>{{ name }}</li>
+                  @for (partner of partnerNames(); track partner.code) {
+                    <li>
+                      <button
+                        type="button"
+                        class="globe-country"
+                        [attr.aria-pressed]="pinnedCode() === partner.code"
+                        (mouseenter)="hoverCode.set(partner.code)"
+                        (mouseleave)="hoverCode.set(null)"
+                        (focus)="hoverCode.set(partner.code)"
+                        (blur)="hoverCode.set(null)"
+                        (click)="togglePin(partner.code)"
+                      >{{ partner.name }}</button>
+                    </li>
                   }
                 </ul>
                 <p class="globe-source">
@@ -85,7 +97,7 @@ import { I18nService } from '../../i18n/i18n.service';
                 </p>
               </details>
             </div>
-            <app-cooperation-globe></app-cooperation-globe>
+            <app-cooperation-globe #coopGlobe [focus]="focusCode()"></app-cooperation-globe>
           </div>
         </div>
       </section>
@@ -1181,7 +1193,22 @@ import { I18nService } from '../../i18n/i18n.service';
       .globe-list summary { cursor: pointer; padding: 14px 0; font-weight: 600; color: var(--accent-text); }
       .globe-list summary:focus-visible { outline: 3px solid var(--btn-outline); outline-offset: 4px; border-radius: 4px; }
       .globe-list ul { list-style: none; padding: 0 0 8px; margin: 0; columns: 2; column-gap: 24px; font-size: 0.9rem; }
-      .globe-list li { padding: 3px 0; break-inside: avoid; }
+      .globe-list li { padding: 0; break-inside: avoid; }
+      .globe-list-hint { margin: 0 0 8px; font-size: 0.85rem; color: var(--muted-text); }
+      .globe-country {
+        display: block; width: 100%; text-align: left;
+        min-height: 32px; padding: 4px 8px; margin: 0 -8px;
+        border: 0; border-radius: var(--radius-sm); background: transparent;
+        font: inherit; color: inherit; cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .globe-country:hover, .globe-country:focus-visible { background: rgba(20, 111, 163, 0.08); color: var(--accent-text); }
+      .globe-country:focus-visible { outline: 2px solid var(--btn-outline); outline-offset: 1px; }
+      .globe-country[aria-pressed="true"] { background: rgba(20, 111, 163, 0.14); color: var(--accent-text); font-weight: 600; }
+      :host-context([data-theme="dark"]) .globe-country:hover,
+      :host-context([data-theme="dark"]) .globe-country:focus-visible { background: rgba(79, 195, 247, 0.1); }
+      :host-context([data-theme="dark"]) .globe-country[aria-pressed="true"] { background: rgba(79, 195, 247, 0.18); }
+      @media (max-width: 767px) { .globe-country { min-height: 40px; } }
       .globe-source { font-size: 0.8rem; color: var(--muted-text); margin: 4px 0 14px; }
       .globe-source a { color: var(--accent-text); }
       :host-context([data-theme="dark"]) .globe-list { background: #1e2d3f; }
@@ -1216,9 +1243,28 @@ export class InternationalRelationsComponent implements OnInit, AfterViewInit {
     }
     return PARTNERS.map((p) => {
       const n = names?.of(p.code);
-      return n && n !== p.code ? n : p.nameFr;
-    }).sort((a, b) => a.localeCompare(b, locale));
+      return { code: p.code, name: n && n !== p.code ? n : p.nameFr };
+    }).sort((a, b) => a.name.localeCompare(b.name, locale));
   });
+
+  /** A country from the list shown on the globe: the one under the pointer/focus, else the one clicked. */
+  readonly hoverCode = signal<string | null>(null);
+  readonly pinnedCode = signal<string | null>(null);
+  readonly focusCode = computed(() => this.hoverCode() ?? this.pinnedCode());
+  @ViewChild('coopGlobe', { read: ElementRef }) private coopGlobeRef?: ElementRef<HTMLElement>;
+
+  togglePin(code: string): void {
+    const pinning = this.pinnedCode() !== code;
+    this.pinnedCode.set(pinning ? code : null);
+    // Touch screens never send mouseleave, so a second tap must release the hover too.
+    if (!pinning) this.hoverCode.set(null);
+    // On narrow screens the globe sits below the list: bring it into view.
+    const globeEl = this.coopGlobeRef?.nativeElement;
+    if (pinning && globeEl && window.matchMedia('(max-width: 900px)').matches) {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      globeEl.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+    }
+  }
 
   private destroyRef = inject(DestroyRef);
 
