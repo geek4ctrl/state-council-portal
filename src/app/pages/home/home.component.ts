@@ -1804,9 +1804,9 @@ type HighchartsStatic = typeof import('highcharts');
       .ce-c3 { background: #fff6d6; border-color: #f6e5a8; }
       .ce-c3 .ce-icon { background: #edc23c; }
       .ce-c3 .ce-num { color: rgba(184, 143, 0, 0.32); }
-      .ce-c4 { background: #e8edf5; border-color: #d3dcea; }
-      .ce-c4 .ce-icon { background: #5c7397; }
-      .ce-c4 .ce-num { color: rgba(11, 37, 69, 0.25); }
+      .ce-c4 { background: #e6f5ec; border-color: #c8e8d4; }
+      .ce-c4 .ce-icon { background: #4caf7a; }
+      .ce-c4 .ce-num { color: rgba(30, 130, 76, 0.3); }
 
       /* Dark mode: deeper navy card on the #1a2332 section, tinted rows kept as soft accents */
       :host-context([data-theme="dark"]) .ce-card {
@@ -1832,9 +1832,9 @@ type HighchartsStatic = typeof import('highcharts');
       :host-context([data-theme="dark"]) .ce-c3 { background: rgba(237, 194, 60, 0.1); border-color: rgba(237, 194, 60, 0.28); }
       :host-context([data-theme="dark"]) .ce-c3 .ce-icon { background: #c9a12a; }
       :host-context([data-theme="dark"]) .ce-c3 .ce-num { color: rgba(237, 194, 60, 0.42); }
-      :host-context([data-theme="dark"]) .ce-c4 { background: rgba(140, 165, 200, 0.1); border-color: rgba(140, 165, 200, 0.26); }
-      :host-context([data-theme="dark"]) .ce-c4 .ce-icon { background: #5c7397; }
-      :host-context([data-theme="dark"]) .ce-c4 .ce-num { color: rgba(160, 182, 212, 0.4); }
+      :host-context([data-theme="dark"]) .ce-c4 { background: rgba(46, 160, 96, 0.12); border-color: rgba(92, 196, 138, 0.28); }
+      :host-context([data-theme="dark"]) .ce-c4 .ce-icon { background: #3f9d68; }
+      :host-context([data-theme="dark"]) .ce-c4 .ce-num { color: rgba(92, 196, 138, 0.42); }
 
       .ce-layout {
         display: grid;
