@@ -1,9 +1,11 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { Location, NgOptimizedImage } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { MemberService, type Member } from '../../services/members.service';
+import { SeoService } from '../../services/seo.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 const SECTION_MAP = {
   missions: {
@@ -2117,11 +2119,22 @@ export class PresentationSectionComponent implements OnInit {
   private router = inject(Router);
   private location = inject(Location);
   private memberService = inject(MemberService);
+  private seo = inject(SeoService);
+  private i18n = inject(I18nService);
   private sectionKey = signal<SectionKey>('missions');
   private greffeSection = signal<GreffeSection>('presidents');
 
   readonly titleKey = computed(() => SECTION_MAP[this.sectionKey()].titleKey);
   readonly bodyKey = computed(() => SECTION_MAP[this.sectionKey()].bodyKey);
+
+  /** Each section has its own title and description (the route leaves this to the page). */
+  private readonly sectionSeo = effect(() => {
+    this.i18n.activeLang();
+    this.seo.updateMetadata({
+      title: this.i18n.translate(this.titleKey()).replace(/<br\s*\/?>/gi, ' '),
+      description: this.i18n.translate(this.bodyKey()),
+    });
+  });
   readonly isOrganigramme = computed(() => this.sectionKey() === 'organigramme');
   readonly isPremierePresidente = computed(() => this.sectionKey() === 'premiere-presidente');
   readonly isOrganisation = computed(() => this.sectionKey() === 'organisations');

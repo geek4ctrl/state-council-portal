@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { SeoService } from '../../services/seo.service';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { FooterComponent } from '../../components/footer/footer.component';
 
@@ -226,11 +225,4 @@ const ARTICLE_NUMBERS = [69, 70, 71, 72, 73, 74] as const;
 })
 export class AdministrativeTribunalsComponent {
   readonly articleNumbers = ARTICLE_NUMBERS;
-
-  constructor() {
-    inject(SeoService).updateMetadata({
-      title: 'Administrative Tribunals | State Council DRC',
-      description: 'Organization, composition and functioning of Administrative Tribunals, Articles 69 to 74.'
-    });
-  }
 }
