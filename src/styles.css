@@ -1421,3 +1421,13 @@ img,
     content: none !important;
   }
 }
+
+/* Phones: iOS zooms into any form field under 16px, so keep fields at 16px.
+   !important because each page styles its own fields with class selectors. */
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

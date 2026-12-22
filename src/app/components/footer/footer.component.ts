@@ -421,8 +421,16 @@ import { CommonModule } from '@angular/common';
           font-size: 0.9rem;
         }
         .footer-column ul li a {
-          font-size: 0.85rem;
-          padding: 7px 0;
+          font-size: 0.875rem;
+          padding: 11px 0;
+        }
+        .footer-bottom-links a {
+          display: inline-block;
+          padding: 12px 4px;
+        }
+        .social-icon {
+          width: 44px;
+          height: 44px;
         }
         .footer-column ul li {
           margin-bottom: 0;

@@ -1142,14 +1142,14 @@ import { FooterComponent } from '../../components/footer/footer.component';
       }
 
       .step-content p {
-        font-size: 0.75rem;
+        font-size: 0.85rem;
         line-height: 1.6;
         margin-bottom: 12px;
       }
 
       .step-badge {
         padding: 4px 10px;
-        font-size: 0.6rem;
+        font-size: 0.7rem;
       }
 
       .stakeholders-header {
@@ -1161,7 +1161,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       }
 
       .section-subtitle {
-        font-size: 0.75rem;
+        font-size: 0.8rem;
         margin-bottom: 25px;
       }
 
@@ -1175,7 +1175,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       }
 
       .stakeholder-role {
-        font-size: 0.75rem;
+        font-size: 0.8rem;
       }
     }
 

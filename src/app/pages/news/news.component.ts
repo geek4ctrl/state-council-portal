@@ -900,10 +900,10 @@ export interface VideoItem {
           flex-wrap: nowrap;
         }
         .pagination-btn {
-          min-width: 40px;
+          min-width: 44px;
           padding: 10px;
-          width: 40px;
-          height: 40px;
+          width: 44px;
+          height: 44px;
           background: transparent !important;
           border: none !important;
         }
@@ -916,9 +916,9 @@ export interface VideoItem {
         .pagination-number {
           padding: 10px;
           font-size: 0.85rem;
-          min-width: 40px;
-          width: 40px;
-          height: 40px;
+          min-width: 44px;
+          width: 44px;
+          height: 44px;
           background: transparent !important;
           border: none !important;
         }
@@ -1028,10 +1028,10 @@ export interface VideoItem {
           flex-wrap: nowrap;
         }
         .pagination-btn {
-          min-width: 38px;
+          min-width: 44px;
           padding: 9px;
-          width: 38px;
-          height: 38px;
+          width: 44px;
+          height: 44px;
           background: transparent !important;
           border: none !important;
         }
@@ -1044,9 +1044,9 @@ export interface VideoItem {
         .pagination-number {
           padding: 9px;
           font-size: 0.8rem;
-          min-width: 38px;
-          width: 38px;
-          height: 38px;
+          min-width: 44px;
+          width: 44px;
+          height: 44px;
           background: transparent !important;
           border: none !important;
         }
