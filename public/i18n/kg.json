@@ -1378,5 +1378,17 @@
     "backToTop": "Vutuka na zulu",
     "mobileNav": "Nzila ya telefone",
     "breadcrumb": "Nzila ya kutambula"
+  },
+  "courtsMap": {
+    "title": "Tribunal ya appel administratif na konso provinse",
+    "body": "Article 60 ya nsiku organique ke tuba nde Tribunal mosi to mingi ya appel administratif ta vanda na konso provinse ti na mbanza Kinshasa. Karte yai ke monisa mutindu nsiku me kubikisa yo; kisika ti kimfumu ya konso Tribunal ke tulama na décret.",
+    "legendHome": "Kinshasa, kisika ya Conseil d'État",
+    "legendCapital": "Mbanza-mfumu ya provinse",
+    "hint": "Simba provinse sambu na kumona zina na yo ti mbanza-mfumu na yo.",
+    "listToggle": "Tala ba provinse 26 ti ba mbanza-mfumu na yo",
+    "tipHome": "Kisika ya Conseil d'État",
+    "tipCapital": "Mbanza-mfumu : {city}",
+    "tipCourt": "Tribunal ya appel administratif (art. 60)",
+    "credit": "Bandilu ya ba provinse :"
   }
 }

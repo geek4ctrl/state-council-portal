@@ -751,11 +751,11 @@
   "administrativeTribunals": {
     "hero": {
       "title": "Tribunaux<br>administratifs",
-      "body": "Organisation, composition et fonctionnement des Tribunaux administratifs conformément a la loi organique."
+      "body": "Organisation, composition et fonctionnement des Tribunaux administratifs conformément à la loi organique."
     },
     "intro": {
-      "title": "Articles 69 a 74",
-      "subtitle": "Tribunaux administratifs : creation, composition et organisation"
+      "title": "Articles 69 à 74",
+      "subtitle": "Tribunaux administratifs : création, composition et organisation"
     },
     "section": {
       "title": "Paragraphe : De la composition et de l'organisation"
@@ -763,27 +763,27 @@
     "articles": {
       "69": {
         "title": "Article 69",
-        "body": "Il est cree un ou plusieurs Tribunaux administratifs dans la ville de Kinshasa, dans chaque ville et dans chaque territoire.\nToutefois, il peut etre cree un seul Tribunal administratif pour deux ou plusieurs territoires.\nLe ressort et le siege ordinaire des Tribunaux administratifs sont fixes par decret du Premier ministre delibere en Conseil des ministres."
+        "body": "Il est créé un ou plusieurs Tribunaux administratifs dans la ville de Kinshasa, dans chaque ville et dans chaque territoire.\nToutefois, il peut être créé un seul Tribunal administratif pour deux ou plusieurs territoires.\nLe ressort et le siège ordinaire des Tribunaux administratifs sont fixés par décret du Premier ministre délibéré en Conseil des ministres."
       },
       "70": {
         "title": "Article 70",
-        "body": "Le Tribunal administratif comprend une section consultative et une section du contentieux.\nChaque section est subdivisee en chambres."
+        "body": "Le Tribunal administratif comprend une section consultative et une section du contentieux.\nChaque section est subdivisée en chambres."
       },
       "71": {
         "title": "Article 71",
-        "body": "Le Tribunal administratif est compose d'un President, des Presidents de section, des Presidents de chambre et des juges.\nEn matiere contentieuse, le Tribunal administratif siege au nombre de trois juges au moins. A titre exceptionnel, il peut sieger au nombre de cinq juges pour examiner les affaires delicates, complexes ou lorsque la necessite l'exige ; dans ce cas, le Tribunal administratif est preside par le chef de la juridiction.\nEn matiere consultative, le Tribunal administratif siege en formation pleniere mixte, composee des magistrats de la section et du parquet, sous la direction du President de la section."
+        "body": "Le Tribunal administratif est composé d'un Président, des Présidents de section, des Présidents de chambre et des juges.\nEn matière contentieuse, le Tribunal administratif siège au nombre de trois juges au moins. À titre exceptionnel, il peut siéger au nombre de cinq juges pour examiner les affaires délicates, complexes ou lorsque la nécessité l'exige ; dans ce cas, le Tribunal administratif est présidé par le chef de la juridiction.\nEn matière consultative, le Tribunal administratif siège en formation plénière mixte, composée des magistrats de la section et du parquet, sous la direction du Président de la section."
       },
       "72": {
         "title": "Article 72",
-        "body": "En cas d'absence ou d'empêchement, le President est remplace par le juge le plus ancien.\nDans le cas ou l'effectif des juges du Tribunal administratif present au lieu ou le tribunal tient une audience ne permet pas de composer le siege, le President du tribunal peut assumer au titre de juge assesseur, sur requisition motivee du Procureur de la Republique, un magistrat du parquet pres le Tribunal administratif, un avocat ayant au moins cinq ans d'anciennete ou tout autre titulaire du grade de licencie justifiant d'une experience en matiere administrative.\nLe juge assesseur autre que le Ministere public prete entre les mains du President le serment suivant : « Je jure de respecter la Constitution et les lois de la Republique Democratique du Congo et de remplir loyalement et fidelement, avec honneur et dignite, les fonctions qui me sont confiees ».\nLe juge assesseur est choisi en fonction de son impartialite, notamment par l'exclusion de tout conflit d'interet resultant d'une connaissance prealable du dossier a titre professionnel.\nLe President ou celui qui le remplace est charge de la repartition du service."
+        "body": "En cas d'absence ou d'empêchement, le Président est remplacé par le juge le plus ancien.\nDans le cas où l'effectif des juges du Tribunal administratif présent au lieu où le tribunal tient une audience ne permet pas de composer le siège, le Président du tribunal peut assumer au titre de juge assesseur, sur réquisition motivée du Procureur de la République, un magistrat du parquet près le Tribunal administratif, un avocat ayant au moins cinq ans d'ancienneté ou tout autre titulaire du grade de licencié justifiant d'une expérience en matière administrative.\nLe juge assesseur autre que le Ministère public prête entre les mains du Président le serment suivant : « Je jure de respecter la Constitution et les lois de la République Démocratique du Congo et de remplir loyalement et fidèlement, avec honneur et dignité, les fonctions qui me sont confiées ».\nLe juge assesseur est choisi en fonction de son impartialité, notamment par l'exclusion de tout conflit d'intérêt résultant d'une connaissance préalable du dossier à titre professionnel.\nLe Président ou celui qui le remplace est chargé de la répartition du service."
       },
       "73": {
         "title": "Article 73",
-        "body": "Il y a dans chaque Tribunal administratif un greffier divisionnaire, assiste d'un ou de plusieurs greffiers ainsi que des huissiers."
+        "body": "Il y a dans chaque Tribunal administratif un greffier divisionnaire, assisté d'un ou de plusieurs greffiers ainsi que des huissiers."
       },
       "74": {
         "title": "Article 74",
-        "body": "Le Tribunal administratif siege avec le concours du Ministere public et l'assistance d'un greffier."
+        "body": "Le Tribunal administratif siège avec le concours du Ministère public et l'assistance d'un greffier."
       }
     }
   },
@@ -1374,5 +1374,17 @@
     "backToTop": "Retour en haut",
     "mobileNav": "Navigation mobile",
     "breadcrumb": "Fil d'Ariane"
+  },
+  "courtsMap": {
+    "title": "Une Cour administrative d'appel dans chaque province",
+    "body": "L'article 60 de la loi organique prévoit une ou plusieurs Cours administratives d'appel dans le ressort de chaque province et dans la ville de Kinshasa. La carte illustre ce maillage prévu par la loi ; le ressort et le siège de chaque Cour sont fixés par décret.",
+    "legendHome": "Kinshasa, siège du Conseil d'État",
+    "legendCapital": "Chef-lieu de province",
+    "hint": "Survolez ou touchez une province pour voir son nom et son chef-lieu.",
+    "listToggle": "Voir les 26 provinces et leurs chefs-lieux",
+    "tipHome": "Siège du Conseil d'État",
+    "tipCapital": "Chef-lieu : {city}",
+    "tipCourt": "Cour administrative d'appel prévue (art. 60)",
+    "credit": "Limites des provinces :"
   }
 }
