@@ -439,7 +439,9 @@
             "other": "Ya nkaka"
           }
         }
-      }
+      },
+      "quarter": "T{n}",
+      "days": "mikolo"
     },
     "offer": {
       "title": "Oyo topesaka",

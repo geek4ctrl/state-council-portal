@@ -43,7 +43,7 @@
     }
   },
   "hero": {
-    "titleOpening2025": "L'annee judiciaire s'ouvre au Conseil d'État pour l'exercise 2025 - 2026"
+    "titleOpening2025": "L'année judiciaire s'ouvre au Conseil d'État pour l'exercice 2025 - 2026"
   },
   "mobileNav": {
     "home": "Accueil",
@@ -430,7 +430,7 @@
         },
         "decisions": {
           "title": "Décisions par type",
-          "note": "Annee en cours",
+          "note": "Année en cours",
           "aria": "Décisions par type",
           "types": {
             "civil": "Civil",
@@ -439,7 +439,9 @@
             "other": "Autres"
           }
         }
-      }
+      },
+      "quarter": "T{n}",
+      "days": "jours"
     },
     "offer": {
       "title": "Ce que nous offrons",

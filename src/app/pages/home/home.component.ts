@@ -5684,6 +5684,22 @@ export class HomeComponent implements OnInit, AfterViewInit {
     const dark = this.isDarkMode();
     const s = { color: dark ? '#a0b0c0' : '#4b5563', fontSize: '12px', fontWeight: '600' };
     const gridLine = dark ? 'rgba(255,255,255,.08)' : 'rgba(26,41,66,.12)';
+    // Month and quarter labels in the visitor's language (Lingala, Kikongo and Tshiluba use French dates)
+    const lang = this.i18n.activeLang();
+    const locale = ['ln', 'kg', 'ts'].includes(lang) ? 'fr' : lang;
+    let monthFmt: Intl.DateTimeFormat;
+    try {
+      monthFmt = new Intl.DateTimeFormat([locale, 'fr'], { month: 'short' });
+    } catch {
+      monthFmt = new Intl.DateTimeFormat('fr', { month: 'short' });
+    }
+    const monthLabel = (m: number) => {
+      const name = monthFmt.format(new Date(2025, m, 15));
+      return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+    };
+    const months = [8, 9, 10, 11, 0, 1].map(monthLabel); // September to February
+    const quarters = [1, 2, 3, 4].map((n) => this.i18n.translate('home.keyFacts.quarter', { n }));
+    const daysUnit = this.i18n.translate('home.keyFacts.days');
     const axisLine = dark ? 'rgba(255,255,255,.12)' : 'rgba(26,41,66,.2)';
     this.charts = [
       Highcharts.chart(this.chartA.nativeElement, {
@@ -5697,7 +5713,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
         credits: { enabled: false },
         legend: { enabled: false },
         xAxis: {
-          categories: ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'],
+          categories: months,
           labels: { style: s },
           lineColor: axisLine,
           tickColor: axisLine,
@@ -5711,7 +5727,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
         series: [
           {
             type: 'column',
-            name: 'Cases',
+            name: this.i18n.translate('home.keyFacts.cards.volume.title'),
             data: [420, 460, 510, 470, 530, 590],
             color: '#1F9BD9',
             borderRadius: 4,
@@ -5729,7 +5745,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
         credits: { enabled: false },
         legend: { enabled: false },
         xAxis: {
-          categories: ['Q1', 'Q2', 'Q3', 'Q4'],
+          categories: quarters,
           labels: { style: s },
           lineColor: axisLine,
           tickColor: axisLine,
@@ -5743,12 +5759,12 @@ export class HomeComponent implements OnInit, AfterViewInit {
           backgroundColor: '#1a2942',
           style: { color: '#fff' },
           borderColor: '#1a2942',
-          valueSuffix: ' days',
+          valueSuffix: ' ' + daysUnit,
         },
         series: [
           {
             type: 'line',
-            name: 'Processing',
+            name: this.i18n.translate('home.keyFacts.cards.processing.title'),
             data: [92, 84, 76, 68],
             color: '#82BCDC',
             marker: { radius: 4 },
