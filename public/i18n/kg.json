@@ -140,7 +140,8 @@
       "related": "Mikanda ya kuvwalana",
       "share": "Partager",
       "share.copied": "Lien copié!",
-      "readTime": "{count} min ya kuvovota"
+      "readTime": "{count} min ya kuvovota",
+      "linkCopied": "Lien me kopiwa"
     },
     "pagination": {
       "label": "Pagination ya bansangu",

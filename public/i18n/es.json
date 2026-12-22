@@ -140,7 +140,8 @@
       "related": "Artículos relacionados",
       "share": "Compartir",
       "share.copied": "¡Enlace copiado!",
-      "readTime": "{count} min de lectura"
+      "readTime": "{count} min de lectura",
+      "linkCopied": "Enlace copiado"
     },
     "pagination": {
       "label": "Paginación de noticias",

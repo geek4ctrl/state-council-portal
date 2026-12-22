@@ -146,7 +146,8 @@
       "related": "Timhaka leti humelelanaka",
       "share": "Avelana",
       "share.copied": "Xihlanganiso xi kopiwe!",
-      "readTime": "{count} min ya kuvovota"
+      "readTime": "{count} min ya kuvovota",
+      "linkCopied": "Lien mukopiibue"
     },
     "empty": {
       "title": "Kakuena lumu nansha lumue to",
