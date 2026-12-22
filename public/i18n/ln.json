@@ -888,6 +888,15 @@
       "title": "Olingi boyokani?",
       "body": "Tozali na mposa ya boyokani na ba institutions ya mokili.",
       "cta": "Benga biso"
+    },
+    "globe": {
+      "title": "Bosangani na biso na mokili mobimba",
+      "body": "Conseil d'État ezali membre ya AHJUCAF, oyo esangisaka ba tribinale minene ya ba mboka mosusu {count} oyo balobaka Lifalanse. Molɔngɔ moko na moko ekangisi Kinshasa na tribinale moninga.",
+      "legendHome": "Kinshasa, esika ya Conseil d'État",
+      "legendMember": "Tribinale membre ya AHJUCAF",
+      "hint": "Benda globe mpo na kobalusa yango. Tia mosapi na point mpo na komona mboka.",
+      "listToggle": "Tala ba mboka {count} baninga",
+      "source": "Esika makambo euti: liste ya ba membre ya AHJUCAF,"
     }
   },
   "audiences": {

@@ -884,6 +884,15 @@
       "title": "Interested in Collaboration?",
       "body": "We are open to institutional partnerships and exchanges with other national and international jurisdictions committed to strengthening justice systems.",
       "cta": "Contact us"
+    },
+    "globe": {
+      "title": "Our network around the world",
+      "body": "The Council of State is a member of AHJUCAF, which brings together the highest courts of {count} other French-speaking countries. Each arc links Kinshasa to a partner court.",
+      "legendHome": "Kinshasa, seat of the Council of State",
+      "legendMember": "AHJUCAF member court",
+      "hint": "Drag the globe to turn it. Hover over or tap a point to see the country.",
+      "listToggle": "See the {count} partner countries",
+      "source": "Source: AHJUCAF member list,"
     }
   },
   "audiences": {

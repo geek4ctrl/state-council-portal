@@ -888,6 +888,15 @@
       "title": "¿Interesado en la colaboración?",
       "body": "Estamos abiertos a asociaciones e intercambios institucionales con otras jurisdicciones nacionales e internacionales comprometidas con el fortalecimiento de los sistemas de justicia.",
       "cta": "Contáctanos"
+    },
+    "globe": {
+      "title": "Nuestra red en el mundo",
+      "body": "El Consejo de Estado es miembro de la AHJUCAF, que reúne a las altas jurisdicciones de otros {count} países francófonos. Cada arco une Kinshasa con una jurisdicción asociada.",
+      "legendHome": "Kinshasa, sede del Consejo de Estado",
+      "legendMember": "Jurisdicción miembro de la AHJUCAF",
+      "hint": "Arrastre el globo para girarlo. Pase el cursor o toque un punto para ver el país.",
+      "listToggle": "Ver los {count} países asociados",
+      "source": "Fuente: lista de miembros de la AHJUCAF,"
     }
   },
   "audiences": {

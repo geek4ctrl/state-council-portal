@@ -888,6 +888,15 @@
       "title": "An Zusammenarbeit interessiert?",
       "body": "Wir sind offen für institutionelle Partnerschaften und Austausche mit anderen nationalen und internationalen Gerichtsbarkeiten, die sich der Stärkung von Justizsystemen verpflichten.",
       "cta": "Kontaktieren sie uns"
+    },
+    "globe": {
+      "title": "Unser Netzwerk in der Welt",
+      "body": "Der Staatsrat ist Mitglied der AHJUCAF, die die obersten Gerichte von {count} weiteren französischsprachigen Ländern vereint. Jeder Bogen verbindet Kinshasa mit einem Partnergericht.",
+      "legendHome": "Kinshasa, Sitz des Staatsrats",
+      "legendMember": "Mitgliedsgericht der AHJUCAF",
+      "hint": "Ziehen Sie den Globus, um ihn zu drehen. Fahren Sie über einen Punkt oder tippen Sie darauf, um das Land zu sehen.",
+      "listToggle": "Die {count} Partnerländer anzeigen",
+      "source": "Quelle: Mitgliederliste der AHJUCAF,"
     }
   },
   "audiences": {

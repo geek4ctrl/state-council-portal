@@ -884,6 +884,15 @@
       "title": "Intéressé par une collaboration ?",
       "body": "Nous sommes ouverts aux partenariats institutionnels et aux échanges avec d'autres juridictions nationales et internationales engagées pour renforcer les systèmes de justice.",
       "cta": "Contactez-nous"
+    },
+    "globe": {
+      "title": "Notre réseau dans le monde",
+      "body": "Le Conseil d'État est membre de l'AHJUCAF, qui réunit les hautes juridictions de {count} autres pays ayant le français en partage. Chaque arc relie Kinshasa à une juridiction partenaire.",
+      "legendHome": "Kinshasa, siège du Conseil d'État",
+      "legendMember": "Juridiction membre de l'AHJUCAF",
+      "hint": "Faites glisser le globe pour le tourner. Survolez ou touchez un point pour voir le pays.",
+      "listToggle": "Voir les {count} pays partenaires",
+      "source": "Source : liste des membres de l'AHJUCAF,"
     }
   },
   "audiences": {
