@@ -1139,6 +1139,26 @@ import { I18nService } from '../../i18n/i18n.service';
         .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
         .intl-hero-title { font-size: var(--banner-title-size); text-align: left; }
       }
+      /* ── Shared section titles and spacing (variables live in styles.css) ── */
+      .section-header h2 {
+        font-size: var(--section-title-size);
+        font-weight: var(--section-title-weight);
+        color: var(--section-title-color);
+        letter-spacing: var(--section-title-tracking);
+        line-height: var(--section-title-line);
+      }
+      .globe-section,
+      .networks-section,
+      .cooperation-section {
+        padding-top: var(--section-space);
+        padding-bottom: var(--section-space);
+      }
+      .stats-section,
+      .collaboration-section {
+        padding-top: var(--section-space-sm);
+        padding-bottom: var(--section-space-sm);
+      }
+
       /* ── Shared card look (variables live in styles.css) ── */
       .network-card, .domain-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
       .domain-card { padding: var(--card-padding); }

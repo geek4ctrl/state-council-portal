@@ -5284,6 +5284,27 @@ type HighchartsStatic = typeof import('highcharts');
       :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta):hover, :host-context([data-theme="dark"]) .pres-btn:hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); }
       .exp-cta, .practice-cta, .quick-link-action, .president-learn-btn, .newsletter-learn-btn { text-transform: none; letter-spacing: normal; }
       .nl-btn::before, .pres-btn::before { display: none; }
+      /* ── Shared section titles and spacing (variables live in styles.css) ── */
+      .nl-head h2,
+      .sec-title,
+      .exp-section .sec-title,
+      .pres-title {
+        font-size: var(--section-title-size);
+        font-weight: var(--section-title-weight);
+        color: var(--section-title-color);
+        letter-spacing: var(--section-title-tracking);
+        line-height: var(--section-title-line);
+      }
+      .nl-section,
+      .feature-img-section,
+      .offer-section,
+      .exp-section,
+      .pres-section,
+      .kf-section {
+        padding-top: var(--section-space);
+        padding-bottom: var(--section-space);
+      }
+
       /* ── Shared card look (variables live in styles.css) ── */
       .o-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
       .o-card { padding: var(--card-padding); }
