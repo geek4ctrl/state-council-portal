@@ -18,6 +18,7 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
 import { I18nService } from '../../i18n/i18n.service';
 import type { Chart } from 'highcharts';
 import { FooterComponent } from '../../components/footer/footer.component';
+import { JusticeBalanceComponent } from '../../components/justice-balance/justice-balance.component';
 
 interface HeroSlide {
   id: number;
@@ -38,7 +39,7 @@ type HighchartsStatic = typeof import('highcharts');
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, I18nPipe, FooterComponent, RouterLink],
+  imports: [CommonModule, I18nPipe, FooterComponent, RouterLink, JusticeBalanceComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <!-- CUSTOM CURSOR -->
@@ -312,9 +313,12 @@ type HighchartsStatic = typeof import('highcharts');
             </article>
 
             <div class="ce-aside">
-              <div class="sec-head">
-                <div class="sec-line"></div>
-                <h2 class="sec-title">{{ 'home.explainer.aside.title' | i18n }}</h2>
+              <div class="ce-titleblock">
+                <app-justice-balance></app-justice-balance>
+                <div class="sec-head">
+                  <div class="sec-line"></div>
+                  <h2 class="sec-title">{{ 'home.explainer.aside.title' | i18n }}</h2>
+                </div>
               </div>
               <p class="sec-sub">{{ 'home.explainer.aside.body' | i18n }}</p>
               <div class="ce-actions">
@@ -1843,6 +1847,9 @@ type HighchartsStatic = typeof import('highcharts');
         align-items: center;
       }
       .ce-card { width: 100%; }
+      /* The balance sits centred above the title, whatever its length. */
+      .ce-titleblock { display: flex; flex-direction: column; align-items: center; width: fit-content; max-width: 100%; }
+      .ce-titleblock .sec-head { align-self: stretch; }
       .ce-aside .sec-sub { margin-bottom: 28px; max-width: 520px; }
       .ce-aside .ce-cta { display: inline-block; text-decoration: none; text-transform: none; }
       .ce-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
