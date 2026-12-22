@@ -7,7 +7,9 @@ import {
   NgZone,
   PLATFORM_ID,
   ViewChild,
+  effect,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
@@ -25,6 +27,9 @@ const MIN_WIDTH_QUERY = '(min-width: 992px)';
  * A decorative 3D balance of justice, built from simple shapes (no model file).
  * It swings and settles level when it comes into view, gets a small push on hover,
  * and can be dragged; the loop stops once it is still. Hidden from screen readers.
+ *
+ * `lean` tips it on purpose: 1 lowers the left pan, -1 the right pan, 0 is level.
+ * The home page uses it to illustrate the "advise" and "judge" missions.
  */
 @Component({
   selector: 'app-justice-balance',
@@ -75,6 +80,9 @@ const MIN_WIDTH_QUERY = '(min-width: 992px)';
 export class JusticeBalanceComponent implements AfterViewInit {
   @ViewChild('canvas', { static: true }) private canvasRef!: ElementRef<HTMLCanvasElement>;
 
+  /** 1: left pan down, -1: right pan down, 0: level. */
+  readonly lean = input(0);
+
   protected readonly supported = signal(false);
   protected readonly ready = signal(false);
 
@@ -83,8 +91,13 @@ export class JusticeBalanceComponent implements AfterViewInit {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private cleanup: Array<() => void> = [];
   private destroyed = false;
+  private setLean?: (value: number) => void;
 
   constructor() {
+    effect(() => {
+      const value = this.lean();
+      this.setLean?.(value);
+    });
     inject(DestroyRef).onDestroy(() => {
       this.destroyed = true;
       this.cleanup.forEach((fn) => fn());
@@ -271,10 +284,12 @@ export class JusticeBalanceComponent implements AfterViewInit {
     };
     resize();
 
-    // Damped pendulum: angle'' = -K·angle - C·angle'
+    // Damped spring toward a target angle: angle'' = -K·(angle - target) - C·angle'
     const K = 16;
     const C = 1.5;
     const MAX = 0.42;
+    const LEAN_ANGLE = 0.24;
+    let target = 0;
     let angle = 0;
     let velocity = 0;
     let dragging = false;
@@ -292,7 +307,7 @@ export class JusticeBalanceComponent implements AfterViewInit {
         // Two half-steps keep the spring stable on slow frames.
         for (let i = 0; i < 2; i++) {
           const h = dt / 2;
-          velocity += (-K * angle - C * velocity) * h;
+          velocity += (-K * (angle - target) - C * velocity) * h;
           angle += velocity * h;
         }
       }
@@ -300,13 +315,13 @@ export class JusticeBalanceComponent implements AfterViewInit {
       for (const hanger of hangers) hanger.rotation.z = -angle;
       renderer.render(scene, camera);
 
-      const moving = dragging || Math.abs(angle) > 0.0006 || Math.abs(velocity) > 0.002;
+      const moving = dragging || Math.abs(angle - target) > 0.002 || Math.abs(velocity) > 0.005;
       if (moving && visible && !document.hidden && !reduceMotion.matches) {
         frame = requestAnimationFrame(draw);
       } else {
         last = 0;
-        if (!dragging && !reduceMotion.matches && Math.abs(angle) <= 0.0006) {
-          angle = 0;
+        if (!dragging && !reduceMotion.matches && Math.abs(angle - target) <= 0.002) {
+          angle = target;
           velocity = 0;
         }
       }
@@ -319,8 +334,8 @@ export class JusticeBalanceComponent implements AfterViewInit {
     const io = new IntersectionObserver(
       (entries) => {
         const nowVisible = entries.some((e) => e.isIntersecting);
-        if (nowVisible && !visible && !reduceMotion.matches && Math.abs(angle) < 0.05) {
-          angle = 0.3;
+        if (nowVisible && !visible && !reduceMotion.matches && Math.abs(angle - target) < 0.05) {
+          angle = target + 0.3;
           velocity = 0;
         }
         visible = nowVisible;
@@ -353,9 +368,16 @@ export class JusticeBalanceComponent implements AfterViewInit {
     const onUp = () => {
       if (!dragging) return;
       dragging = false;
-      if (reduceMotion.matches) angle = 0; // settle at once, without swinging
+      if (reduceMotion.matches) angle = target; // settle at once, without swinging
       loop();
     };
+
+    this.setLean = (value: number) => {
+      target = THREE.MathUtils.clamp(value, -1, 1) * LEAN_ANGLE;
+      if (reduceMotion.matches && !dragging) angle = target;
+      loop();
+    };
+    this.setLean(this.lean());
     canvas.addEventListener('pointerenter', onEnter);
     canvas.addEventListener('pointerdown', onDown);
     canvas.addEventListener('pointermove', onMove);
@@ -381,6 +403,7 @@ export class JusticeBalanceComponent implements AfterViewInit {
     renderer.render(scene, camera);
 
     this.cleanup.push(() => {
+      this.setLean = undefined;
       cancelAnimationFrame(frame);
       io.disconnect();
       ro.disconnect();
