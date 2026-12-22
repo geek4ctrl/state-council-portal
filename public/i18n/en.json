@@ -131,12 +131,18 @@
       "topics": {
         "title": "Topics by month",
         "note": "Last 6 months",
-        "aria": "News topics by month"
+        "aria": "News topics by month",
+        "series": {
+          "administration": "Administration",
+          "reforms": "Reforms",
+          "events": "Events"
+        }
       },
       "cadence": {
         "title": "Publication cadence",
         "note": "Articles published",
-        "aria": "Publication cadence by month"
+        "aria": "Publication cadence by month",
+        "series": "Publications"
       }
     },
     "videos": {
@@ -930,12 +936,18 @@
       "volume": {
         "title": "Monthly hearing volume",
         "note": "Last 6 months",
-        "aria": "Monthly hearing volume"
+        "aria": "Monthly hearing volume",
+        "series": "Hearings"
       },
       "outcomes": {
         "title": "Outcomes over time",
         "note": "Decision mix",
-        "aria": "Hearing outcomes over time"
+        "aria": "Hearing outcomes over time",
+        "series": {
+          "rendered": "Decisions rendered",
+          "adjourned": "Adjourned",
+          "dismissed": "Dismissed"
+        }
       }
     },
     "recent": {

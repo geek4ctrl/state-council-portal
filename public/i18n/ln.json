@@ -131,12 +131,18 @@
       "topics": {
         "title": "Makambo na sanza",
         "note": "Sanza 6 eleki",
-        "aria": "Makambo ya sango na sanza"
+        "aria": "Makambo ya sango na sanza",
+        "series": {
+          "administration": "Administratif",
+          "reforms": "Bongwana",
+          "events": "Makambo"
+        }
       },
       "cadence": {
         "title": "Ndenge ya kobimisa",
         "note": "Mabongisi ebimi",
-        "aria": "Ndenge ya kobimisa na sanza"
+        "aria": "Ndenge ya kobimisa na sanza",
+        "series": "Publications"
       }
     },
     "videos": {
@@ -934,12 +940,18 @@
       "volume": {
         "title": "Motango ya makikayo na sanza",
         "note": "Sanza 6 eleki",
-        "aria": "Motango ya makikayo na sanza"
+        "aria": "Motango ya makikayo na sanza",
+        "series": "Makikao"
       },
       "outcomes": {
         "title": "Matokeo na tango",
         "note": "Mix ya mikano",
-        "aria": "Matokeo ya makikayo na tango"
+        "aria": "Matokeo ya makikayo na tango",
+        "series": {
+          "rendered": "Bikateli epesami",
+          "adjourned": "Ebongolami mokolo",
+          "dismissed": "Elongolami"
+        }
       }
     },
     "recent": {

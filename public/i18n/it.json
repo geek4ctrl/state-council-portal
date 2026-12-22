@@ -131,12 +131,18 @@
       "topics": {
         "title": "Temi per mese",
         "note": "Ultimi 6 mesi",
-        "aria": "Temi delle notizie per mese"
+        "aria": "Temi delle notizie per mese",
+        "series": {
+          "administration": "Amministrazione",
+          "reforms": "Riforme",
+          "events": "Eventi"
+        }
       },
       "cadence": {
         "title": "Frequenza di pubblicazione",
         "note": "Articoli pubblicati",
-        "aria": "Frequenza di pubblicazione per mese"
+        "aria": "Frequenza di pubblicazione per mese",
+        "series": "Pubblicazioni"
       }
     },
     "videos": {
@@ -934,12 +940,18 @@
       "volume": {
         "title": "Volume mensile delle udienze",
         "note": "Ultimi 6 mesi",
-        "aria": "Volume mensile delle udienze"
+        "aria": "Volume mensile delle udienze",
+        "series": "Udienze"
       },
       "outcomes": {
         "title": "Risultati nel tempo",
         "note": "Mix di decisioni",
-        "aria": "Risultati delle udienze nel tempo"
+        "aria": "Risultati delle udienze nel tempo",
+        "series": {
+          "rendered": "Decisioni emesse",
+          "adjourned": "Rinvii",
+          "dismissed": "Archiviazioni"
+        }
       }
     },
     "recent": {

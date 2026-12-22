@@ -131,12 +131,18 @@
       "topics": {
         "title": "Temas por mes",
         "note": "Últimos 6 meses",
-        "aria": "Temas de noticias por mes"
+        "aria": "Temas de noticias por mes",
+        "series": {
+          "administration": "Administración",
+          "reforms": "Reformas",
+          "events": "Eventos"
+        }
       },
       "cadence": {
         "title": "Cadencia de publicación",
         "note": "Artículos publicados",
-        "aria": "Cadencia de publicación por mes"
+        "aria": "Cadencia de publicación por mes",
+        "series": "Publicaciones"
       }
     },
     "videos": {
@@ -934,12 +940,18 @@
       "volume": {
         "title": "Volumen de audiencia mensual",
         "note": "últimos 6 meses",
-        "aria": "Volumen de audiencia mensual"
+        "aria": "Volumen de audiencia mensual",
+        "series": "Audiencias"
       },
       "outcomes": {
         "title": "Resultados a lo largo del tiempo",
         "note": "Combinación de decisiones",
-        "aria": "Resultados de audiencias a lo largo del tiempo"
+        "aria": "Resultados de audiencias a lo largo del tiempo",
+        "series": {
+          "rendered": "Decisiones dictadas",
+          "adjourned": "Aplazamientos",
+          "dismissed": "Archivos"
+        }
       }
     },
     "recent": {
