@@ -72,7 +72,24 @@
   },
   "history": {
     "title": "Historia ya zamani",
-    "body": "Baraza la Nchi ni mahakama ya juu kabisa ya utaratibu wa utawala wa umma yenye mamlaka ya ushauri na mamlaka ya kusikiliza migogoro. Iliundwa na Katiba ya Jamhuri ya Kidemokrasia ya Kongo ya tarehe 18 Februari 2006, kama ilivyorekebishwa hadi sasa, baada ya kuondolewa kwa Mahakama Kuu ya zamani ya Haki. Mpangilio wake, mamlaka yake na jinsi inavyofanya kazi vimewekwa kwa Sheria ya Msingi n° 16/027 ya tarehe 15 Oktoba 2016. Taasisi hii imekuwa ikifanya kazi tangu 2018."
+    "body": "Baraza la Nchi ni mahakama ya juu kabisa ya utaratibu wa utawala wa umma yenye mamlaka ya ushauri na mamlaka ya kusikiliza migogoro. Iliundwa na Katiba ya Jamhuri ya Kidemokrasia ya Kongo ya tarehe 18 Februari 2006, kama ilivyorekebishwa hadi sasa, baada ya kuondolewa kwa Mahakama Kuu ya zamani ya Haki. Mpangilio wake, mamlaka yake na jinsi inavyofanya kazi vimewekwa kwa Sheria ya Msingi n° 16/027 ya tarehe 15 Oktoba 2016. Taasisi hii imekuwa ikifanya kazi tangu 2018.",
+    "timeline": {
+      "title": "Hatua kuu",
+      "steps": {
+        "1": {
+          "title": "Katiba yaunda Baraza la Nchi",
+          "text": "Katiba ya tarehe 18 Februari 2006 iligawa Mahakama Kuu ya zamani ya Haki na kuunda Baraza la Nchi kileleni mwa utaratibu wa utawala wa umma."
+        },
+        "2": {
+          "title": "Sheria ya Msingi yaweka mfumo wake",
+          "text": "Sheria ya Msingi n° 16/027 ya tarehe 15 Oktoba 2016 inaweka mpangilio wake, mamlaka yake na jinsi inavyofanya kazi."
+        },
+        "3": {
+          "title": "Baraza la Nchi laanza kazi",
+          "text": "Tangu 2018, taasisi hii inatekeleza majukumu yake ya ushauri na ya kusikiliza migogoro."
+        }
+      }
+    }
   },
   "process": {
     "title": "Mchakato wa Mahakama",

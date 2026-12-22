@@ -1,103 +1,275 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-  <!-- Homepage -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://conseildetat.cd/</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
-
-  <!-- About / Presentation -->
   <url>
     <loc>https://conseildetat.cd/presentation</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Organization -->
-  <url>
-    <loc>https://conseildetat.cd/organization</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- News -->
-  <url>
-    <loc>https://conseildetat.cd/news</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Audiences -->
-  <url>
-    <loc>https://conseildetat.cd/audiences</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Reforms -->
-  <url>
-    <loc>https://conseildetat.cd/reforms</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- International Relations -->
-  <url>
-    <loc>https://conseildetat.cd/international-relations</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Steps -->
-  <url>
-    <loc>https://conseildetat.cd/steps</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Filing (Report) -->
-  <url>
-    <loc>https://conseildetat.cd/filing</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- Appointment -->
-  <url>
-    <loc>https://conseildetat.cd/appointment</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- Procedures -->
-  <url>
-    <loc>https://conseildetat.cd/procedures</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- Judges -->
   <url>
     <loc>https://conseildetat.cd/judges</loc>
-    <lastmod>2026-02-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.8</priority>
   </url>
-
+  <url>
+    <loc>https://conseildetat.cd/administrative-courts</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/administrative-tribunals</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/history</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/reforms</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/international-relations</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/audiences</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/steps</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/news</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/publications</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/presentation/missions</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/presentation/organisations</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/presentation/fondements</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/presentation/competences</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/presentation/procedures</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/presentation/historique</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/presentation/organigramme</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/presentation/premiere-presidente</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/presentation/section-consultative</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/presentation/section-contentieux</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/presentation/greffe-secretariat-general</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/nsensele-wa-nsensele-brigitte</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/bombulu-bombongo-simon-dieudonne</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/ndala-muswamba-marie-louise</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/masani-matshi-hippolyte</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/funga-molima-mwata-evariste-prince</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/esambo-kangashe-jean-louis</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/malenga-minga-modeste</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/abdala-mbokamiba-remy</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/kibwe-muter-eugene</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/bulambo-bakonga-beniamin</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/tshibola-bidilukini-antoine</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/kahungu-zamba-felix</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/bahati-maimoto-roger</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/sibu-matubuka-rene</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/cakwangasha-kabwenga-jean-pierre</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/ayangasobe-bambabale-blaise</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/kitenge-ndibu-john</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/badibanga-ilunga-jean</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/kanza-makoka-joseph</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/katambe-malipo-gerard</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/lemblembe-n-kaschama-guerin-emmanuel</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/lushule-bashomeka-deogratias</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/mayengo-luzimbuki-aime</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/mme-mongu-nkanga-marie-louise</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/mudindambi-nawena-julien</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/koura-mfumankie-emmanuel</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/ntumba-musuka-zacharie</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/ntumba-mande-enoch</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/wane-bameme-bienvenu</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/yamulamba-kasongo-godefroid</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/mvuekiani-ndonzua-alexis</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/tabala-kitene-faustin</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/musema-kawata-achille</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/munekayi-cttoko-honore</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/mme-iba-maya-sophie</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/mme-kululu-nsungu-philomene</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/kakudji-wa-kakudji</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/djongesongo-ohumahuma-gaston</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/soko-mabiala</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/mme-katala-matadi-lysette</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/mme-luvangu-nkenge-therese</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/ekabela-mundongya-ruphin</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/kitwa-ndalamba-arthur</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/marthe-odio-nonde</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://conseildetat.cd/organization/member/felix-vunduawe-te-pemako</loc>
+    <priority>0.6</priority>
+  </url>
 </urlset>

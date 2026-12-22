@@ -352,9 +352,7 @@ type HighchartsStatic = typeof import('highcharts');
             <div class="o-card" style="--i:0">
               <div class="o-card-header">
                 <div class="o-icon">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M32 8L16 16L16 32C16 44 24 52 32 56C40 52 48 44 48 32L48 16L32 8Z" />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8V5.8z" /><path d="M12 7.6l1.3 2.6 2.8.4-2 2 .5 2.8L12 14.1l-2.6 1.3.5-2.8-2-2 2.8-.4z" /></svg>
                 </div>
                 <h3>{{ 'home.offer.cards.1.title' | i18n }}</h3>
               </div>
@@ -363,13 +361,7 @@ type HighchartsStatic = typeof import('highcharts');
             <div class="o-card" style="--i:1">
               <div class="o-card-header">
                 <div class="o-icon">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <rect x="18" y="12" width="28" height="40" rx="2" />
-                    <rect x="22" y="16" width="4" height="4" fill="currentColor" />
-                    <rect x="22" y="24" width="4" height="4" fill="currentColor" />
-                    <rect x="28" y="16" width="14" height="4" fill="currentColor" />
-                    <rect x="28" y="24" width="14" height="4" fill="currentColor" />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5c3-1.1 6.2-.8 9.5 1.2v13c-3.3-2-6.5-2.3-9.5-1.2z" /><path d="M21.5 5.5c-3-1.1-6.2-.8-9.5 1.2v13c3.3-2 6.5-2.3 9.5-1.2z" /></svg>
                 </div>
                 <h3>{{ 'home.offer.cards.2.title' | i18n }}</h3>
               </div>
@@ -378,11 +370,7 @@ type HighchartsStatic = typeof import('highcharts');
             <div class="o-card" style="--i:2">
               <div class="o-card-header">
                 <div class="o-icon">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <circle cx="32" cy="20" r="8" />
-                    <path d="M32 30C24 30 16 32 16 36V42H48V42V36C48 32 40 30 32 30Z" />
-                    <path d="M26 18L30 22L38 14L40 16L30 26L24 20L26 18Z" fill="currentColor" />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5" /><circle cx="12" cy="9" r="2.2" /><path d="M8.6 13.3L7 21.5l5-2.6 5 2.6-1.6-8.2" /></svg>
                 </div>
                 <h3>{{ 'home.offer.cards.3.title' | i18n }}</h3>
               </div>
@@ -391,10 +379,7 @@ type HighchartsStatic = typeof import('highcharts');
             <div class="o-card" style="--i:3">
               <div class="o-card-header">
                 <div class="o-icon">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <circle cx="32" cy="32" r="20" />
-                    <path d="M20 32L28 40L44 24" stroke-width="3" />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M4.6 7.5h14.8M4.6 16.5h14.8" /><path d="M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z" /></svg>
                 </div>
                 <h3>{{ 'home.offer.cards.4.title' | i18n }}</h3>
               </div>
@@ -425,12 +410,7 @@ type HighchartsStatic = typeof import('highcharts');
               <div class="exp-card-depth"></div>
               <div class="exp-icon-wrap">
                 <div class="exp-icon float-icon">
-                  <svg viewBox="0 0 64 64" fill="currentColor">
-                    <path
-                      d="M38 8L26 8C24 8 22 10 22 12L22 52C22 54 24 56 26 56L38 56C40 56 42 54 42 52L42 12C42 10 40 8 38 8Z"
-                    />
-                    <path d="M32 12L28 16L36 16L32 12Z" fill="white" />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2" /><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2" /><path d="M3 12.5h18" /><path d="M10.5 12.5V14h3v-1.5" /></svg>
                   <div class="exp-icon-pulse"></div>
                 </div>
                 <h3>{{ 'home.expertise.areas.civil.title' | i18n }}</h3>
@@ -454,14 +434,7 @@ type HighchartsStatic = typeof import('highcharts');
               <div class="exp-card-depth"></div>
               <div class="exp-icon-wrap">
                 <div class="exp-icon float-icon">
-                  <svg viewBox="0 0 64 64" fill="currentColor">
-                    <path d="M24 40C16 40 10 44 10 50V56H38V50C38 44 32 40 24 40Z" />
-                    <path
-                      d="M40 40C38 40 36 40.4 34 41C37 43 38 46 38 50V56H54V50C54 44 48 40 40 40Z"
-                    />
-                    <circle cx="24" cy="26" r="10" />
-                    <circle cx="42" cy="24" r="8" />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="3" /><path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20" /><circle cx="17" cy="10.5" r="2.2" /><path d="M14.8 20v-1a3.4 3.4 0 0 1 6.7 0v1" /></svg>
                   <div class="exp-icon-pulse"></div>
                 </div>
                 <h3>{{ 'home.expertise.areas.family.title' | i18n }}</h3>
@@ -485,13 +458,7 @@ type HighchartsStatic = typeof import('highcharts');
               <div class="exp-card-depth"></div>
               <div class="exp-icon-wrap">
                 <div class="exp-icon float-icon">
-                  <svg viewBox="0 0 64 64" fill="currentColor">
-                    <path
-                      d="M32 8L18 14V28C18 40 26 48 32 52C38 48 46 40 46 28V14L32 8Z M32 12L42 16V28C42 38 36 44 32 48C28 44 22 38 22 28V16L32 12Z"
-                    />
-                    <rect x="28" y="24" width="8" height="16" fill="white" />
-                    <rect x="24" y="32" width="16" height="4" fill="white" />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3.5" /><path d="M5 4.5c3-1.6 5.5 1.6 8.5 0s5.5 0 5.5 0v8.5s-2.5-1.6-5.5 0-5.5-1.6-8.5 0" /></svg>
                   <div class="exp-icon-pulse"></div>
                 </div>
                 <h3>{{ 'home.expertise.areas.public.title' | i18n }}</h3>
@@ -515,11 +482,7 @@ type HighchartsStatic = typeof import('highcharts');
               <div class="exp-card-depth"></div>
               <div class="exp-icon-wrap">
                 <div class="exp-icon float-icon">
-                  <svg viewBox="0 0 64 64" fill="currentColor">
-                    <rect x="22" y="28" width="20" height="20" rx="2" />
-                    <rect x="26" y="20" width="12" height="10" rx="2" />
-                    <circle cx="32" cy="38" r="3" fill="white" />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="15" width="20" height="4" rx="1" /><path d="M4 15v-3a6 6 0 0 1 6-6" /><path d="M14 6a6 6 0 0 1 6 6v3" /><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /></svg>
                   <div class="exp-icon-pulse"></div>
                 </div>
                 <h3>{{ 'home.expertise.areas.labor.title' | i18n }}</h3>
@@ -543,15 +506,7 @@ type HighchartsStatic = typeof import('highcharts');
               <div class="exp-card-depth"></div>
               <div class="exp-icon-wrap">
                 <div class="exp-icon float-icon">
-                  <svg viewBox="0 0 64 64" fill="currentColor">
-                    <path
-                      d="M32 8C24 8 18 14 18 22C18 30 24 36 32 36C40 36 46 30 46 22C46 14 40 8 32 8Z"
-                    />
-                    <path
-                      d="M46 18C46 14 43 11 39 11L25 11C21 11 18 14 18 18L18 46C18 50 21 53 25 53L39 53C43 53 46 50 46 46L46 18Z"
-                    />
-                    <path d="M28 18L32 24L36 18" stroke="#7a4d66" stroke-width="2" fill="none" />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5l8.5 8.5-3 3L10 5.5z" /><path d="M14.2 9.8L4 20" /><path d="M13 21h8" /></svg>
                   <div class="exp-icon-pulse"></div>
                 </div>
                 <h3>{{ 'home.expertise.areas.criminal.title' | i18n }}</h3>
@@ -575,11 +530,7 @@ type HighchartsStatic = typeof import('highcharts');
               <div class="exp-card-depth"></div>
               <div class="exp-icon-wrap">
                 <div class="exp-icon float-icon">
-                  <svg viewBox="0 0 64 64" fill="currentColor">
-                    <rect x="16" y="32" width="32" height="20" />
-                    <polygon points="32,12 16,32 48,32" />
-                    <rect x="28" y="24" width="8" height="8" fill="white" />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7" /><path d="M5.5 9.5V20h13V9.5" /><path d="M10 20v-5h4v5" /></svg>
                   <div class="exp-icon-pulse"></div>
                 </div>
                 <h3>{{ 'home.expertise.areas.property.title' | i18n }}</h3>
@@ -2083,8 +2034,13 @@ type HighchartsStatic = typeof import('highcharts');
         box-shadow: 0 8px 20px rgba(0, 127, 255, 0.3);
       }
       .o-icon svg {
-        width: 28px;
-        height: 28px;
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
       .o-card h3 {
         font-size: 1rem;
@@ -2234,8 +2190,13 @@ type HighchartsStatic = typeof import('highcharts');
         animation-delay: 0.5s;
       }
       .exp-icon svg {
-        width: 30px;
-        height: 30px;
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
       .exp-icon-pulse {
         position: absolute;

@@ -72,7 +72,24 @@
   },
   "history": {
     "title": "Historical Background",
-    "body": "The State Council is the highest court of the administrative order, with both advisory and jurisdictional authority. It was created by the Constitution of the Democratic Republic of the Congo of February 18, 2006, as amended to date, following the dissolution of the former Supreme Court of Justice. Its organization, jurisdiction, and functioning are set by Organic Law No. 16/027 of October 15, 2016. The institution has been in operation since 2018."
+    "body": "The State Council is the highest court of the administrative order, with both advisory and jurisdictional authority. It was created by the Constitution of the Democratic Republic of the Congo of February 18, 2006, as amended to date, following the dissolution of the former Supreme Court of Justice. Its organization, jurisdiction, and functioning are set by Organic Law No. 16/027 of October 15, 2016. The institution has been in operation since 2018.",
+    "timeline": {
+      "title": "Key milestones",
+      "steps": {
+        "1": {
+          "title": "The Constitution creates the State Council",
+          "text": "The Constitution of 18 February 2006 splits the former Supreme Court of Justice and establishes the State Council at the top of the administrative order."
+        },
+        "2": {
+          "title": "The organic law sets its framework",
+          "text": "Organic Law No. 16/027 of 15 October 2016 determines its organisation, jurisdiction and functioning."
+        },
+        "3": {
+          "title": "The State Council begins its work",
+          "text": "Since 2018, the institution has carried out its advisory and judicial missions."
+        }
+      }
+    }
   },
   "process": {
     "title": "Court Process",

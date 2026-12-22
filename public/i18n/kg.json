@@ -72,7 +72,24 @@
   },
   "history": {
     "title": "Lisolo ya kala",
-    "body": "Conseil d’État ke diambu ya nene ya bosolo ya administratif, kele na makoki ya kosalisa mpe ya kolonga makambo. Emonani na Konstitusyon ya Republiki Demokratiki ya Kongo ya 18 février 2006 ndenge ekomami na yango ti lelo, nsima ya kopusa ya Cour suprême ya justice ya kala. Bokengi-bokebi na yango, makoki na yango mpe ndenge ya kosala babongwanaki na Loi organique n° 16/027 ya 15 octobre 2016. Eteni yango esalaka banda 2018."
+    "body": "Conseil d’État ke diambu ya nene ya bosolo ya administratif, kele na makoki ya kosalisa mpe ya kolonga makambo. Emonani na Konstitusyon ya Republiki Demokratiki ya Kongo ya 18 février 2006 ndenge ekomami na yango ti lelo, nsima ya kopusa ya Cour suprême ya justice ya kala. Bokengi-bokebi na yango, makoki na yango mpe ndenge ya kosala babongwanaki na Loi organique n° 16/027 ya 15 octobre 2016. Eteni yango esalaka banda 2018.",
+    "timeline": {
+      "title": "Bitape ya nene",
+      "steps": {
+        "1": {
+          "title": "Konstitusyon ke sala Conseil d’État",
+          "text": "Konstitusyon ya 18 février 2006 kabulaka Cour suprême ya justice ya kala mpe salaka Conseil d’État, diambu ya nene ya bosolo ya administratif."
+        },
+        "2": {
+          "title": "Loi organique ke tula bansiku na yo",
+          "text": "Loi organique n° 16/027 ya 15 octobre 2016 ke tula bokengi-bokebi, makoki mpe ndenge ya kosala ya Conseil d’État."
+        },
+        "3": {
+          "title": "Conseil d’État ke yantika kisalu",
+          "text": "Banda 2018, eteni yango ke salaka bisalu na yo ya kosalisa mpe ya kolonga makambo."
+        }
+      }
+    }
   },
   "process": {
     "title": "Mosala ya Tribinal",

@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { SeoService } from '../../services/seo.service';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { I18nService } from '../../i18n/i18n.service';
@@ -355,10 +354,4 @@ export class AdministrativeCourtsComponent {
     }
   }
 
-  constructor() {
-    inject(SeoService).updateMetadata({
-      title: 'Administrative Courts | State Council DRC',
-      description: 'Organization, composition and functioning of administrative courts — Articles 49 to 59, Organic Law No. 13/011-B of April 11, 2013.'
-    });
-  }
 }

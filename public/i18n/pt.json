@@ -72,7 +72,24 @@
   },
   "history": {
     "title": "Histórico",
-    "body": "O Conselho de Estado é a mais alta jurisdição da ordem administrativa, com competência tanto consultiva quanto contenciosa. Foi criado pela Constituição da República Democrática do Congo de 18 de fevereiro de 2006, conforme alterada até o momento, após a dissolução da antiga Corte Suprema de Justiça. Sua organização, competência e funcionamento são fixados pela lei orgânica n.º 16/027 de 15 de outubro de 2016. A instituição funciona desde 2018."
+    "body": "O Conselho de Estado é a mais alta jurisdição da ordem administrativa, com competência tanto consultiva quanto contenciosa. Foi criado pela Constituição da República Democrática do Congo de 18 de fevereiro de 2006, conforme alterada até o momento, após a dissolução da antiga Corte Suprema de Justiça. Sua organização, competência e funcionamento são fixados pela lei orgânica n.º 16/027 de 15 de outubro de 2016. A instituição funciona desde 2018.",
+    "timeline": {
+      "title": "As grandes etapas",
+      "steps": {
+        "1": {
+          "title": "A Constituição cria o Conselho de Estado",
+          "text": "A Constituição de 18 de fevereiro de 2006 divide a antiga Corte Suprema de Justiça e institui o Conselho de Estado no topo da ordem administrativa."
+        },
+        "2": {
+          "title": "A lei orgânica fixa o seu quadro",
+          "text": "A lei orgânica n.º 16/027 de 15 de outubro de 2016 determina a sua organização, competência e funcionamento."
+        },
+        "3": {
+          "title": "O Conselho de Estado entra em funções",
+          "text": "Desde 2018, a instituição exerce as suas missões consultiva e contenciosa."
+        }
+      }
+    }
   },
   "process": {
     "title": "Processo judicial",

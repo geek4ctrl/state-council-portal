@@ -72,7 +72,24 @@
   },
   "history": {
     "title": "Historique",
-    "body": "Le Conseil d’État est la plus haute juridiction de l’ordre administratif ayant à la fois une compétence consultative et contentieuse. Il a été créé par la Constitution de la République Démocratique du Congo du 18 février 2006 telle que modifiée à ce jour, à la suite de l’éclatement de l’ancienne Cour suprême de justice. Son organisation, sa compétence et son fonctionnement sont fixés par la loi organique n° 16/027 du 15 octobre 2016. L’institution fonctionne depuis 2018."
+    "body": "Le Conseil d’État est la plus haute juridiction de l’ordre administratif ayant à la fois une compétence consultative et contentieuse. Il a été créé par la Constitution de la République Démocratique du Congo du 18 février 2006 telle que modifiée à ce jour, à la suite de l’éclatement de l’ancienne Cour suprême de justice. Son organisation, sa compétence et son fonctionnement sont fixés par la loi organique n° 16/027 du 15 octobre 2016. L’institution fonctionne depuis 2018.",
+    "timeline": {
+      "title": "Les grandes étapes",
+      "steps": {
+        "1": {
+          "title": "La Constitution crée le Conseil d’État",
+          "text": "La Constitution du 18 février 2006 divise l’ancienne Cour suprême de justice et institue le Conseil d’État au sommet de l’ordre administratif."
+        },
+        "2": {
+          "title": "La loi organique fixe son cadre",
+          "text": "La loi organique n° 16/027 du 15 octobre 2016 détermine son organisation, sa compétence et son fonctionnement."
+        },
+        "3": {
+          "title": "Le Conseil d’État entre en fonction",
+          "text": "Depuis 2018, l’institution exerce ses missions consultative et contentieuse."
+        }
+      }
+    }
   },
   "process": {
     "title": "Processus judiciaire",

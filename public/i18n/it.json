@@ -72,7 +72,24 @@
   },
   "history": {
     "title": "Cenni storici",
-    "body": "Il Consiglio di Stato è la massima giurisdizione dell’ordine amministrativo, con competenza sia consultiva che contenziosa. È stato creato dalla Costituzione della Repubblica Democratica del Congo del 18 febbraio 2006, così come modificata a oggi, a seguito dello scioglimento dell’ex Corte Suprema di Giustizia. La sua organizzazione, competenza e funzionamento sono fissati dalla legge organica n. 16/027 del 15 ottobre 2016. L’istituzione opera dal 2018."
+    "body": "Il Consiglio di Stato è la massima giurisdizione dell’ordine amministrativo, con competenza sia consultiva che contenziosa. È stato creato dalla Costituzione della Repubblica Democratica del Congo del 18 febbraio 2006, così come modificata a oggi, a seguito dello scioglimento dell’ex Corte Suprema di Giustizia. La sua organizzazione, competenza e funzionamento sono fissati dalla legge organica n. 16/027 del 15 ottobre 2016. L’istituzione opera dal 2018.",
+    "timeline": {
+      "title": "Le tappe principali",
+      "steps": {
+        "1": {
+          "title": "La Costituzione istituisce il Consiglio di Stato",
+          "text": "La Costituzione del 18 febbraio 2006 divide l’ex Corte Suprema di Giustizia e istituisce il Consiglio di Stato al vertice dell’ordine amministrativo."
+        },
+        "2": {
+          "title": "La legge organica ne fissa il quadro",
+          "text": "La legge organica n. 16/027 del 15 ottobre 2016 ne stabilisce l’organizzazione, la competenza e il funzionamento."
+        },
+        "3": {
+          "title": "Il Consiglio di Stato entra in funzione",
+          "text": "Dal 2018 l’istituzione svolge le sue funzioni consultive e contenziose."
+        }
+      }
+    }
   },
   "process": {
     "title": "Procedura giudiziaria",
