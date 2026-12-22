@@ -1,9 +1,13 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { Location, NgOptimizedImage } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { FooterComponent } from '../../components/footer/footer.component';
+import { HistoryTimelineComponent } from '../../components/history-timeline/history-timeline.component';
+import { StageLineComponent, type Stage } from '../../components/stage-line/stage-line.component';
 import { MemberService, type Member } from '../../services/members.service';
+import { SeoService } from '../../services/seo.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 const SECTION_MAP = {
   missions: {
@@ -72,7 +76,7 @@ type OrganisationTile = {
 @Component({
   selector: 'app-presentation-section',
   standalone: true,
-  imports: [I18nPipe, RouterLink, FooterComponent, NgOptimizedImage],
+  imports: [I18nPipe, RouterLink, FooterComponent, NgOptimizedImage, HistoryTimelineComponent, StageLineComponent],
   template: `
     <div class="page-wrap section-page">
       @if (isOrganigramme()) {
@@ -401,19 +405,21 @@ type OrganisationTile = {
                 <h2 class="procedures-main-title">{{ 'proceduresPage.title' | i18n }}</h2>
                 <p>{{ 'proceduresPage.intro' | i18n }}</p>
 
+                <section class="procedures-part">
                 <h3 class="procedures-section-title">{{ 'proceduresPage.s1.title' | i18n }}</h3>
+                <app-stage-line [stages]="consultativeStages" labelKey="proceduresPage.s1.title" />
 
-                <h4 class="procedures-sub-title">{{ 'proceduresPage.s1.filing.title' | i18n }}</h4>
+                <h4 class="procedures-sub-title" id="procedure-s1-filing">{{ 'proceduresPage.s1.filing.title' | i18n }}</h4>
                 <p>{{ 'proceduresPage.s1.filing.p1' | i18n }}</p>
                 <p>{{ 'proceduresPage.s1.filing.p2' | i18n }}</p>
 
-                <h4 class="procedures-sub-title">{{ 'proceduresPage.s1.rapporteur.title' | i18n }}</h4>
+                <h4 class="procedures-sub-title" id="procedure-s1-rapporteur">{{ 'proceduresPage.s1.rapporteur.title' | i18n }}</h4>
                 <p>{{ 'proceduresPage.s1.rapporteur.p1' | i18n }}</p>
                 <p>{{ 'proceduresPage.s1.rapporteur.p2' | i18n }}</p>
                 <p>{{ 'proceduresPage.s1.rapporteur.p3' | i18n }}</p>
                 <p>{{ 'proceduresPage.s1.rapporteur.p4' | i18n }}</p>
 
-                <h4 class="procedures-sub-title">{{ 'proceduresPage.s1.examination.title' | i18n }}</h4>
+                <h4 class="procedures-sub-title" id="procedure-s1-examination">{{ 'proceduresPage.s1.examination.title' | i18n }}</h4>
                 <p>{{ 'proceduresPage.s1.examination.p1' | i18n }}</p>
                 <p>{{ 'proceduresPage.s1.examination.p2' | i18n }}</p>
                 <ol class="procedures-list">
@@ -423,22 +429,25 @@ type OrganisationTile = {
                   <li>{{ 'proceduresPage.s1.examination.list4' | i18n }}</li>
                 </ol>
 
-                <h4 class="procedures-sub-title">{{ 'proceduresPage.s1.opinion.title' | i18n }}</h4>
+                <h4 class="procedures-sub-title" id="procedure-s1-opinion">{{ 'proceduresPage.s1.opinion.title' | i18n }}</h4>
                 <p>{{ 'proceduresPage.s1.opinion.p1' | i18n }}</p>
                 <p>{{ 'proceduresPage.s1.opinion.p2' | i18n }}</p>
+                </section>
 
+                <section class="procedures-part">
                 <h3 class="procedures-section-title">{{ 'proceduresPage.s2.title' | i18n }}</h3>
+                <app-stage-line [stages]="litigationStages" labelKey="proceduresPage.s2.title" />
 
-                <h4 class="procedures-sub-title">{{ 'proceduresPage.s2.filing.title' | i18n }}</h4>
+                <h4 class="procedures-sub-title" id="procedure-s2-filing">{{ 'proceduresPage.s2.filing.title' | i18n }}</h4>
                 <p>{{ 'proceduresPage.s2.filing.p1' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.filing.p2' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.filing.p3' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.filing.p4' | i18n }}</p>
 
-                <h4 class="procedures-sub-title">{{ 'proceduresPage.s2.preliminary.title' | i18n }}</h4>
+                <h4 class="procedures-sub-title" id="procedure-s2-preliminary">{{ 'proceduresPage.s2.preliminary.title' | i18n }}</h4>
                 <p>{{ 'proceduresPage.s2.preliminary.p1' | i18n }}</p>
 
-                <h4 class="procedures-sub-title">{{ 'proceduresPage.s2.instruction.title' | i18n }}</h4>
+                <h4 class="procedures-sub-title" id="procedure-s2-instruction">{{ 'proceduresPage.s2.instruction.title' | i18n }}</h4>
                 <p>{{ 'proceduresPage.s2.instruction.p1' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.instruction.p2' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.instruction.p3' | i18n }}</p>
@@ -448,7 +457,7 @@ type OrganisationTile = {
                 <p>{{ 'proceduresPage.s2.instruction.p7' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.instruction.p8' | i18n }}</p>
 
-                <h4 class="procedures-sub-title">{{ 'proceduresPage.s2.hearing.title' | i18n }}</h4>
+                <h4 class="procedures-sub-title" id="procedure-s2-hearing">{{ 'proceduresPage.s2.hearing.title' | i18n }}</h4>
                 <p>{{ 'proceduresPage.s2.hearing.p1' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.hearing.p2' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.hearing.p3' | i18n }}</p>
@@ -460,7 +469,7 @@ type OrganisationTile = {
                 </ol>
                 <p>{{ 'proceduresPage.s2.hearing.p4' | i18n }}</p>
 
-                <h4 class="procedures-sub-title">{{ 'proceduresPage.s2.judgment.title' | i18n }}</h4>
+                <h4 class="procedures-sub-title" id="procedure-s2-judgment">{{ 'proceduresPage.s2.judgment.title' | i18n }}</h4>
                 <p>{{ 'proceduresPage.s2.judgment.p1' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.judgment.p2' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.judgment.p3' | i18n }}</p>
@@ -469,6 +478,7 @@ type OrganisationTile = {
                 <p>{{ 'proceduresPage.s2.judgment.p6' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.judgment.p7' | i18n }}</p>
                 <p>{{ 'proceduresPage.s2.judgment.p8' | i18n }}</p>
+                </section>
 
                 <div class="procedures-footnotes">
                   <p><sup>1</sup> {{ 'proceduresPage.footnotes.f1' | i18n }}</p>
@@ -478,6 +488,11 @@ type OrganisationTile = {
                   <p><sup>5</sup> {{ 'proceduresPage.footnotes.f5' | i18n }}</p>
                 </div>
               </div>
+            } @else if (isHistorique()) {
+              <div class="section-card">
+                <p [innerHTML]="bodyKey() | i18n"></p>
+              </div>
+              <app-history-timeline />
             } @else if (isConsultative()) {
               <div class="section-card">
                 <p [innerHTML]="bodyKey() | i18n"></p>
@@ -679,6 +694,10 @@ type OrganisationTile = {
         font-weight: 700;
         color: #2c3e50;
         margin: 24px 0 10px;
+      }
+      /* Stage headings take focus when reached from the stage line. */
+      .procedures-sub-title:focus {
+        outline: none;
       }
 
       .procedures-list {
@@ -2117,11 +2136,22 @@ export class PresentationSectionComponent implements OnInit {
   private router = inject(Router);
   private location = inject(Location);
   private memberService = inject(MemberService);
+  private seo = inject(SeoService);
+  private i18n = inject(I18nService);
   private sectionKey = signal<SectionKey>('missions');
   private greffeSection = signal<GreffeSection>('presidents');
 
   readonly titleKey = computed(() => SECTION_MAP[this.sectionKey()].titleKey);
   readonly bodyKey = computed(() => SECTION_MAP[this.sectionKey()].bodyKey);
+
+  /** Each section has its own title and description (the route leaves this to the page). */
+  private readonly sectionSeo = effect(() => {
+    this.i18n.activeLang();
+    this.seo.updateMetadata({
+      title: this.i18n.translate(this.titleKey()).replace(/<br\s*\/?>/gi, ' '),
+      description: this.i18n.translate(this.bodyKey()),
+    });
+  });
   readonly isOrganigramme = computed(() => this.sectionKey() === 'organigramme');
   readonly isPremierePresidente = computed(() => this.sectionKey() === 'premiere-presidente');
   readonly isOrganisation = computed(() => this.sectionKey() === 'organisations');
@@ -2129,6 +2159,13 @@ export class PresentationSectionComponent implements OnInit {
   readonly isFondements = computed(() => this.sectionKey() === 'fondements');
   readonly isProcedures = computed(() => this.sectionKey() === 'procedures');
   readonly isHistorique = computed(() => this.sectionKey() === 'historique');
+  protected readonly consultativeStages: Stage[] = ['filing', 'rapporteur', 'examination', 'opinion'].map((k) => ({
+    labelKey: `proceduresPage.s1.${k}.title`,
+    target: `procedure-s1-${k}`,
+  }));
+  protected readonly litigationStages: Stage[] = ['filing', 'preliminary', 'instruction', 'hearing', 'judgment'].map(
+    (k) => ({ labelKey: `proceduresPage.s2.${k}.title`, target: `procedure-s2-${k}` }),
+  );
   readonly isCompetences = computed(() => this.sectionKey() === 'competences');
   readonly isGreffe = computed(() => this.sectionKey() === 'greffe-secretariat-general');
   readonly isGreffePresidents = computed(() => this.greffeSection() === 'presidents');

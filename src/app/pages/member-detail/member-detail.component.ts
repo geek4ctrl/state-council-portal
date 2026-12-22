@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
 import { MemberService } from '../../services/members.service';
+import { SeoService } from '../../services/seo.service';
+import { I18nService } from '../../i18n/i18n.service';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { FooterComponent } from '../../components/footer/footer.component';
 
@@ -320,4 +322,22 @@ export class MemberDetailComponent {
     initialValue: ''
   });
   readonly member = computed(() => this.memberService.getBySlug(this.slug()));
+
+  private readonly seo = inject(SeoService);
+  private readonly i18n = inject(I18nService);
+
+  /** The member's name, role and summary as the page title and description, with their photo as preview. */
+  private readonly memberSeo = effect(() => {
+    this.i18n.activeLang();
+    const m = this.member();
+    if (!m) {
+      this.seo.updateMetadata({ title: this.i18n.translate('memberDetail.title'), description: this.i18n.translate('memberDetail.subtitle') });
+      return;
+    }
+    this.seo.updateMetadata({
+      title: `${m.name} – ${this.i18n.translate(m.titleKey)}`,
+      description: this.i18n.translate(m.summaryKey),
+      ogImage: m.image,
+    });
+  });
 }

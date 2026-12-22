@@ -72,7 +72,24 @@
   },
   "history": {
     "title": "Muanu wa kale",
-    "body": "Conseil d’État ke baluba dia monene wa mambu ya administratif, bambola kufuma na bikela bya kupesa bulekelebo ne buponji wa bungi. Eba yingilwe na Katiba ya Demokratisi ya Kongo ya 18 février 2006, mukanda kumonanganina kula luya, kampeka dyakofandula Cour suprême ya justice ya kala. Bukanisa biyinza, buyantu bupyangazwaki ne Kanshi kanshi babombelaki na Loi organique n° 16/027 ya 15 octobre 2016. Etekano lye likamoneka banda 2018."
+    "body": "Conseil d’État ke baluba dia monene wa mambu ya administratif, bambola kufuma na bikela bya kupesa bulekelebo ne buponji wa bungi. Eba yingilwe na Katiba ya Demokratisi ya Kongo ya 18 février 2006, mukanda kumonanganina kula luya, kampeka dyakofandula Cour suprême ya justice ya kala. Bukanisa biyinza, buyantu bupyangazwaki ne Kanshi kanshi babombelaki na Loi organique n° 16/027 ya 15 octobre 2016. Etekano lye likamoneka banda 2018.",
+    "timeline": {
+      "title": "Bitupa bya bunene",
+      "steps": {
+        "1": {
+          "title": "Katiba yakufuka Conseil d’État",
+          "text": "Katiba ya 18 février 2006 yakabanya Cour suprême ya justice ya kala ne kufuka Conseil d’État, baluba dia monene wa mambu ya administratif."
+        },
+        "2": {
+          "title": "Loi organique idi ilongolola mudimu wende",
+          "text": "Loi organique n° 16/027 ya 15 octobre 2016 idi ilongolola bukanisa biyinza, buyantu ne mushindu wa kwenza mudimu wa Conseil d’État."
+        },
+        "3": {
+          "title": "Conseil d’État yakatuku mudimu",
+          "text": "Banda 2018, etekano lye lidi lyenza midimu yalo ya kupesa bulekelebo ne ya buponji wa bungi."
+        }
+      }
+    }
   },
   "process": {
     "title": "Njila ya ku kabadi",

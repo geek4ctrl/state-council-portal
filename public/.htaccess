@@ -15,6 +15,12 @@
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
+  # Pages with their own title, description and preview image, written at build time by
+  # scripts/seo-pages.mjs: /publications is served from _pages/publications.html, and so on.
+  RewriteCond %{REQUEST_URI} ^/([a-z0-9/-]+?)/?$
+  RewriteCond %{DOCUMENT_ROOT}/_pages/%1.html -f
+  RewriteRule ^ _pages/%1.html [L]
+
   RewriteRule ^ index.html [L]
 </IfModule>
 
