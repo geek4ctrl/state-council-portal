@@ -1270,6 +1270,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     :host-context([data-theme="dark"]) .stakeholder-card { background: #243447; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
     :host-context([data-theme="dark"]) .stakeholder-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.55); }
     :host-context([data-theme="dark"]) .stakeholder-info { background: #243447; }
+    :host-context([data-theme="dark"]) .stakeholder-image { background: #2a3d52; }
     :host-context([data-theme="dark"]) .stakeholder-info h3 { color: #e4eaf0; }
     :host-context([data-theme="dark"]) .stakeholder-role { color: #4fc3f7; }
       /* ── Shared page banner (variables live in styles.css): same height, title size and left alignment on laptops ── */
@@ -1277,6 +1278,24 @@ import { FooterComponent } from '../../components/footer/footer.component';
         .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
         .reforms-hero-title { font-size: var(--banner-title-size); text-align: left; }
       }
+      /* ── Shared section titles and spacing (variables live in styles.css) ── */
+      .section-title,
+      .building-section .section-title,
+      .initiatives-section .section-title,
+      .section-title-stakeholders {
+        font-size: var(--section-title-size);
+        font-weight: var(--section-title-weight);
+        color: var(--section-title-color);
+        letter-spacing: var(--section-title-tracking);
+        line-height: var(--section-title-line);
+      }
+      .building-section,
+      .initiatives-section,
+      .stakeholders-section {
+        padding-top: var(--section-space);
+        padding-bottom: var(--section-space);
+      }
+
       /* ── Shared card look (variables live in styles.css) ── */
       .step-content, .stakeholder-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
       .step-content { padding: var(--card-padding); }

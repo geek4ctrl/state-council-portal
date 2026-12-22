@@ -99,7 +99,7 @@ type HighchartsStatic = typeof import('highcharts');
                   aria-hidden="true"
                   [style.backgroundImage]="'url(' + card.imageUrl + ')'"
                   [style.backgroundSize]="card.imageSize || card.imageFit || 'cover'"
-                  [style.backgroundColor]="card.imageBackground || '#e2e8f0'"
+                  [style.backgroundColor]="card.imageBackground || null"
                 ></div>
                 <div class="about-card-body">
                   <h3>{{ card.titleKey | i18n }}</h3>
@@ -2614,6 +2614,24 @@ type HighchartsStatic = typeof import('highcharts');
       :host-context([data-theme="dark"]) .rubric-card p,
       :host-context([data-theme="dark"]) .rubric-card li { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .highcharts-container .highcharts-background { fill: transparent; }
+      /* ── Shared section titles and spacing (variables live in styles.css) ── */
+      .president-title-underlined,
+      .section-title,
+      .about-section .section-title,
+      .org-chart-section .section-title,
+      .section-heading {
+        font-size: var(--section-title-size);
+        font-weight: var(--section-title-weight);
+        color: var(--section-title-color);
+        letter-spacing: var(--section-title-tracking);
+        line-height: var(--section-title-line);
+      }
+      .about-section,
+      .services-section {
+        padding-top: var(--section-space);
+        padding-bottom: var(--section-space);
+      }
+
       /* ── Shared card look (variables live in styles.css) ── */
       .about-card, .leadership-photo-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
 

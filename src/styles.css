@@ -119,6 +119,24 @@ body {
   --card-padding-lg: 32px;
   --panel-radius: var(--radius-lg);
   --panel-padding: 40px;
+
+  /* Section titles (h2): 26px on phones, growing to 40px on desktop */
+  --section-title-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.5rem);
+  --section-title-weight: 700;
+  --section-title-color: #1a1a1a;
+  --section-title-tracking: normal;
+  --section-title-line: 1.2;
+
+  /* Space above and below page sections (banners excluded) */
+  --section-space: 80px;
+  --section-space-sm: 56px; /* thin bands: stats, call to action */
+}
+
+@media (max-width: 767px) {
+  :root {
+    --section-space: 56px;
+    --section-space-sm: 40px;
+  }
 }
 
 /* ───── Dark Theme ───── */
@@ -150,6 +168,7 @@ body {
   --card-hover-bg: rgba(79, 195, 247, 0.08);
   --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-lift: 0 12px 36px rgba(0, 0, 0, 0.5);
+  --section-title-color: #e4eaf0;
 }
 
 /* Dark mode global overrides */

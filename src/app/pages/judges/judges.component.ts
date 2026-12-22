@@ -338,6 +338,12 @@ function cloudSrc(url: string): string {
         .hero-banner * { text-align: left; }
         .hero-banner > .container { width: 100%; }
       }
+      /* ── Shared section titles and spacing (variables live in styles.css) ── */
+      .judges-list {
+        padding-top: var(--section-space);
+        padding-bottom: var(--section-space);
+      }
+
       /* ── Shared card look (variables live in styles.css) ── */
       .member-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
       .member-card { padding: var(--card-padding); }
