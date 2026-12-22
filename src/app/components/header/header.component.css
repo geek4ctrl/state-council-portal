@@ -252,9 +252,10 @@
 }
 
 .flag-image {
-  display: block;
-  height: 24px;
-  width: auto;
+  display: flex;
+  height: 30px;
+  aspect-ratio: 3 / 2;
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .logo-caption {
@@ -284,7 +285,7 @@
 }
 
 .header.scrolled .flag-image {
-  height: 18px;
+  height: 22px;
 }
 
 .header.scrolled .logo-caption {
@@ -968,28 +969,132 @@
   }
 }
 
-/* Desktop Entrance Animations */
-@keyframes flagWave {
-  0%, 100% {
-    transform: perspective(300px) rotateY(0deg) skewX(0deg);
+
+/* ━━━━━━━━━━ Logo, flag and name: a quiet, artistic touch ━━━━━━━━━━
+   Nothing is hidden while it plays: the emblem catches a gold light, the flag
+   unfurls from its pole and then ripples like cloth, and a gold shimmer passes
+   through the name. Hovering the logo plays the light and shimmer again. */
+
+/* The flag: twelve strips of one picture, each moving a little more than the
+   one before, so the fly end waves while the pole side stays still. */
+.flag-strip {
+  flex: 1;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Crect width='300' height='200' fill='%2300A3E0'/%3E%3Cpolygon points='-20,200 40,200 320,0 260,0' fill='%23FCD116'/%3E%3Cpolygon points='-5,200 25,200 305,0 275,0' fill='%23CE1021'/%3E%3Cpolygon points='34,24 40,42 60,42 44,54 50,72 34,60 18,72 24,54 8,42 28,42' fill='%23FCD116'/%3E%3C/svg%3E");
+  background-size: 1200% 100%;
+  background-position: calc(var(--k) * 100% / 11) 0;
+  /* A hair of overlap hides seams between strips. */
+  margin-right: -0.3px;
+  --amp: calc(0.15px + var(--k) * 0.12px);
+  animation: flagUnfurl 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.15s + var(--k) * 0.035s) both;
+}
+.flag-strip:first-child {
+  border-radius: 1px 0 0 1px;
+}
+.flag-strip:last-child {
+  border-radius: 0 1px 1px 0;
+}
+@keyframes flagUnfurl {
+  from {
+    transform: scaleX(0.2) translateY(calc(var(--amp) * 6));
+    filter: brightness(0.75);
   }
-  25% {
-    transform: perspective(300px) rotateY(2deg) skewX(0.8deg);
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes flagRipple {
+  0%,
+  100% {
+    transform: translateY(calc(var(--amp) * -1));
+    filter: brightness(1.08);
   }
   50% {
-    transform: perspective(300px) rotateY(0deg) skewX(0deg);
+    transform: translateY(var(--amp));
+    filter: brightness(0.88);
   }
-  75% {
-    transform: perspective(300px) rotateY(-2deg) skewX(-0.8deg);
+}
+@media (min-width: 769px) {
+  .flag-strip {
+    animation:
+      flagUnfurl 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.15s + var(--k) * 0.035s) both,
+      flagRipple 2.8s ease-in-out calc(1s - var(--k) * 0.16s) infinite;
   }
 }
 
-/* The logo and menu show straight away (they used to fade in one by one over ~2 s);
-   only the flag keeps its gentle wave. */
-@media (min-width: 769px) {
-  .flag-image {
-    animation: flagWave 5s ease-in-out 1.5s infinite;
-    transform-origin: left center;
+/* The emblem: a band of gold light crosses it, cut to the emblem's own shape. */
+.logo-emblem {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+.logo-emblem::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(217, 169, 64, 0.35) 44%,
+    rgba(255, 226, 140, 0.75) 50%,
+    rgba(217, 169, 64, 0.35) 56%,
+    transparent 64%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-mask: var(--logo-mask) center / contain no-repeat;
+  mask: var(--logo-mask) center / contain no-repeat;
+  animation: emblemLight 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both;
+}
+.logo:hover .logo-emblem::after,
+.logo:focus-visible .logo-emblem::after {
+  animation: emblemLightAgain 1.3s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+@keyframes emblemLight {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+@keyframes emblemLightAgain {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+/* The name: a gold shimmer runs through the letters, just after the light. */
+.logo-caption {
+  --cap: #1a2942;
+  background: linear-gradient(100deg, var(--cap) 0 42%, #c9932b 50%, var(--cap) 58% 100%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: captionShimmer 1.5s ease-in-out 1s both;
+}
+.logo:hover .logo-caption,
+.logo:focus-visible .logo-caption {
+  animation: captionShimmerAgain 1.2s ease-in-out 0.25s both;
+}
+@keyframes captionShimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+@keyframes captionShimmerAgain {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flag-strip,
+  .logo-emblem::after,
+  .logo-caption,
+  .logo:hover .logo-emblem::after,
+  .logo:hover .logo-caption {
+    animation: none !important;
+  }
+  .logo-emblem::after {
+    display: none;
   }
 }
 
@@ -1428,6 +1533,7 @@
 
 :host-context([data-theme="dark"]) .logo-caption {
   color: #e4eaf0;
+  --cap: #e4eaf0;
 }
 
 :host-context([data-theme="dark"]) .nav-link {
