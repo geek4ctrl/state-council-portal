@@ -888,6 +888,15 @@
       "title": "Interessato alla collaborazione?",
       "body": "Siamo aperti a partnership istituzionali e scambi con altre giurisdizioni nazionali e internazionali impegnate nel rafforzamento dei sistemi di giustizia.",
       "cta": "Contattaci"
+    },
+    "globe": {
+      "title": "La nostra rete nel mondo",
+      "body": "Il Consiglio di Stato è membro dell'AHJUCAF, che riunisce le alte giurisdizioni di altri {count} paesi francofoni. Ogni arco collega Kinshasa a una giurisdizione partner.",
+      "legendHome": "Kinshasa, sede del Consiglio di Stato",
+      "legendMember": "Giurisdizione membro dell'AHJUCAF",
+      "hint": "Trascina il globo per ruotarlo. Passa sopra o tocca un punto per vedere il paese.",
+      "listToggle": "Vedi i {count} paesi partner",
+      "source": "Fonte: elenco dei membri dell'AHJUCAF,"
     }
   },
   "audiences": {

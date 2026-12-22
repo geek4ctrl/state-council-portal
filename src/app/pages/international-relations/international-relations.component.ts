@@ -1,15 +1,18 @@
 import {
   AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef,
-  ElementRef, OnInit, ViewChild, inject,
+  ElementRef, OnInit, ViewChild, computed, inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { FooterComponent } from '../../components/footer/footer.component';
+import { CooperationGlobeComponent } from './globe/cooperation-globe.component';
+import { PARTNERS, PARTNER_SOURCE_URL } from './globe/globe.data';
+import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
   selector: 'app-international-relations',
-  imports: [CommonModule, RouterLink, I18nPipe, FooterComponent],
+  imports: [CommonModule, RouterLink, I18nPipe, FooterComponent, CooperationGlobeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-wrap page-container">
@@ -50,6 +53,39 @@ import { FooterComponent } from '../../components/footer/footer.component';
               <div class="stat-divider"></div>
               <div class="stat-label">{{ 'international.stats.exchanges' | i18n }}</div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cooperation globe: AHJUCAF member countries, with arcs from Kinshasa -->
+      <section class="globe-section" aria-labelledby="globe-title">
+        <div class="container">
+          <div class="globe-grid">
+            <div class="globe-text">
+              <div class="section-header">
+                <div class="header-line anim-line"></div>
+                <h2 id="globe-title" class="anim-up">{{ 'international.globe.title' | i18n }}</h2>
+              </div>
+              <p class="globe-body">{{ 'international.globe.body' | i18n: { count: partnerCount } }}</p>
+              <ul class="globe-legend">
+                <li><span class="legend-dot legend-dot--home"></span>{{ 'international.globe.legendHome' | i18n }}</li>
+                <li><span class="legend-dot legend-dot--member"></span>{{ 'international.globe.legendMember' | i18n }}</li>
+              </ul>
+              <p class="globe-hint">{{ 'international.globe.hint' | i18n }}</p>
+              <details class="globe-list">
+                <summary>{{ 'international.globe.listToggle' | i18n: { count: partnerCount } }}</summary>
+                <ul>
+                  @for (name of partnerNames(); track name) {
+                    <li>{{ name }}</li>
+                  }
+                </ul>
+                <p class="globe-source">
+                  {{ 'international.globe.source' | i18n }}
+                  <a [href]="sourceUrl" target="_blank" rel="noopener noreferrer">ahjucaf.org</a>
+                </p>
+              </details>
+            </div>
+            <app-cooperation-globe></app-cooperation-globe>
           </div>
         </div>
       </section>
@@ -1111,6 +1147,33 @@ import { FooterComponent } from '../../components/footer/footer.component';
       @media (hover: hover) and (prefers-reduced-motion: no-preference) {
         .network-card:hover, .domain-card:hover { transform: translateY(var(--card-lift)); }
       }
+      /* ── Cooperation globe ── */
+      .globe-section { padding: 80px 0; }
+      .globe-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+      .globe-body { color: var(--muted-text); line-height: 1.7; margin: 0 0 20px; max-width: 520px; }
+      .globe-legend { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 0.9rem; font-weight: 500; }
+      .globe-legend li { display: inline-flex; align-items: center; gap: 8px; }
+      .legend-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+      .legend-dot--home { background: #ce1021; box-shadow: 0 0 0 4px rgba(206, 16, 33, 0.18); }
+      .legend-dot--member { background: #146fa3; }
+      .globe-hint { font-size: 0.85rem; color: var(--muted-text); margin: 0 0 20px; }
+      .globe-list { border: var(--card-border); border-radius: var(--card-radius); background: #fff; padding: 0 20px; max-width: 520px; }
+      .globe-list summary { cursor: pointer; padding: 14px 0; font-weight: 600; color: var(--accent-text); }
+      .globe-list summary:focus-visible { outline: 3px solid var(--btn-outline); outline-offset: 4px; border-radius: 4px; }
+      .globe-list ul { list-style: none; padding: 0 0 8px; margin: 0; columns: 2; column-gap: 24px; font-size: 0.9rem; }
+      .globe-list li { padding: 3px 0; break-inside: avoid; }
+      .globe-source { font-size: 0.8rem; color: var(--muted-text); margin: 4px 0 14px; }
+      .globe-source a { color: var(--accent-text); }
+      :host-context([data-theme="dark"]) .globe-list { background: #1e2d3f; }
+      :host-context([data-theme="dark"]) .legend-dot--home { background: #ff5a6a; box-shadow: 0 0 0 4px rgba(255, 90, 106, 0.2); }
+      :host-context([data-theme="dark"]) .legend-dot--member { background: #4fc3f7; }
+      @media (max-width: 900px) {
+        .globe-section { padding: 56px 0; }
+        .globe-grid { grid-template-columns: 1fr; gap: 28px; }
+        app-cooperation-globe { max-width: 420px; width: 100%; margin: 0 auto; }
+      }
+      @media (max-width: 480px) { .globe-list ul { columns: 1; } }
+
 
 
 
@@ -1118,6 +1181,25 @@ import { FooterComponent } from '../../components/footer/footer.component';
   `]
 })
 export class InternationalRelationsComponent implements OnInit, AfterViewInit {
+  private readonly i18nService = inject(I18nService);
+  readonly partnerCount = PARTNERS.length;
+  readonly sourceUrl = PARTNER_SOURCE_URL;
+  /** Partner country names in the visitor's language, sorted for that language. */
+  readonly partnerNames = computed(() => {
+    const lang = this.i18nService.activeLang();
+    const locale = ['ln', 'kg', 'ts'].includes(lang) ? 'fr' : lang;
+    let names: Intl.DisplayNames | null = null;
+    try {
+      names = new Intl.DisplayNames([locale, 'fr'], { type: 'region' });
+    } catch {
+      names = null;
+    }
+    return PARTNERS.map((p) => {
+      const n = names?.of(p.code);
+      return n && n !== p.code ? n : p.nameFr;
+    }).sort((a, b) => a.localeCompare(b, locale));
+  });
+
   private destroyRef = inject(DestroyRef);
 
   ngOnInit() {

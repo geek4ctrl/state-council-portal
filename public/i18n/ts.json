@@ -888,6 +888,15 @@
       "title": "Udi musue kuenza mudimu pamue anyi?",
       "body": "Tudi badisuike bua kuenza mudimu pamue ne kuyukila ne matunga makuabu a mu ditunga ne a pa buloba bujima adi adifila bua kukolesha bulongolodi bua malu a kulumbuluisha.",
       "cta": "Tubikija"
+    },
+    "globe": {
+      "title": "Buobumue buetu pa buloba bujima",
+      "body": "Conseil d'État udi membre wa AHJUCAF, udi usangisha bilumbuluishi binene bia matunga makuabo {count} adi akula Tshifalansa. Mulongo wonso udi ulamakaja Kinshasa ne tshilumbuluishi tshinabu.",
+      "legendHome": "Kinshasa, muaba wa Conseil d'État",
+      "legendMember": "Tshilumbuluishi tshia mu AHJUCAF",
+      "hint": "Kokayi globe bua kuyinyungulula. Lenga point bua kumona ditunga.",
+      "listToggle": "Mona matunga {count} manabu",
+      "source": "Muaba udi malu mafumine: liste wa ba membre ba AHJUCAF,"
     }
   },
   "audiences": {

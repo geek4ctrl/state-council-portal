@@ -888,6 +888,15 @@
       "title": "Unapenda Ushirikiano?",
       "body": "Tuko tayari kwa ushirikiano wa taasisi na mabadilishano na mamlaka nyingine za kitaifa na kimataifa zinazolenga kuimarisha mifumo ya haki.",
       "cta": "Wasiliane nasi"
+    },
+    "globe": {
+      "title": "Mtandao wetu duniani",
+      "body": "Baraza la Serikali ni mwanachama wa AHJUCAF, inayounganisha mahakama za juu za nchi nyingine {count} zinazozungumza Kifaransa. Kila tao linaunganisha Kinshasa na mahakama mshirika.",
+      "legendHome": "Kinshasa, makao ya Baraza la Serikali",
+      "legendMember": "Mahakama mwanachama wa AHJUCAF",
+      "hint": "Buruta tufe ili kulizungusha. Weka kiashiria au gusa nukta ili kuona nchi.",
+      "listToggle": "Tazama nchi {count} washirika",
+      "source": "Chanzo: orodha ya wanachama wa AHJUCAF,"
     }
   },
   "audiences": {
