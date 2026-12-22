@@ -72,7 +72,24 @@
   },
   "history": {
     "title": "Historischer Hintergrund",
-    "body": "Der Staatsrat ist das höchste Gericht der Verwaltungsordnung mit sowohl beratender als auch zuständiger Kompetenz. Er wurde durch die Verfassung der Demokratischen Republik Kongo vom 18. Februar 2006 geschaffen, wie sie bis heute geändert wurde, nach der Auflösung des ehemaligen Obersten Gerichtshofs der Justiz. Seine Organisation, Zuständigkeit und Funktionsweise sind im Organgesetz Nr. 16/027 vom 15. Oktober 2016 festgelegt. Die Institution ist seit 2018 tätig."
+    "body": "Der Staatsrat ist das höchste Gericht der Verwaltungsordnung mit sowohl beratender als auch zuständiger Kompetenz. Er wurde durch die Verfassung der Demokratischen Republik Kongo vom 18. Februar 2006 geschaffen, wie sie bis heute geändert wurde, nach der Auflösung des ehemaligen Obersten Gerichtshofs der Justiz. Seine Organisation, Zuständigkeit und Funktionsweise sind im Organgesetz Nr. 16/027 vom 15. Oktober 2016 festgelegt. Die Institution ist seit 2018 tätig.",
+    "timeline": {
+      "title": "Die wichtigsten Etappen",
+      "steps": {
+        "1": {
+          "title": "Die Verfassung schafft den Staatsrat",
+          "text": "Die Verfassung vom 18. Februar 2006 teilt den ehemaligen Obersten Gerichtshof und errichtet den Staatsrat an der Spitze der Verwaltungsgerichtsbarkeit."
+        },
+        "2": {
+          "title": "Das Organgesetz legt den Rahmen fest",
+          "text": "Das Organgesetz Nr. 16/027 vom 15. Oktober 2016 regelt seine Organisation, Zuständigkeit und Arbeitsweise."
+        },
+        "3": {
+          "title": "Der Staatsrat nimmt seine Arbeit auf",
+          "text": "Seit 2018 erfüllt die Institution ihre beratenden und rechtsprechenden Aufgaben."
+        }
+      }
+    }
   },
   "process": {
     "title": "Gerichtsverfahren",

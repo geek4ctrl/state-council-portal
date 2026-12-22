@@ -3,6 +3,7 @@ import { Location, NgOptimizedImage } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { FooterComponent } from '../../components/footer/footer.component';
+import { HistoryTimelineComponent } from '../../components/history-timeline/history-timeline.component';
 import { MemberService, type Member } from '../../services/members.service';
 import { SeoService } from '../../services/seo.service';
 import { I18nService } from '../../i18n/i18n.service';
@@ -74,7 +75,7 @@ type OrganisationTile = {
 @Component({
   selector: 'app-presentation-section',
   standalone: true,
-  imports: [I18nPipe, RouterLink, FooterComponent, NgOptimizedImage],
+  imports: [I18nPipe, RouterLink, FooterComponent, NgOptimizedImage, HistoryTimelineComponent],
   template: `
     <div class="page-wrap section-page">
       @if (isOrganigramme()) {
@@ -480,6 +481,11 @@ type OrganisationTile = {
                   <p><sup>5</sup> {{ 'proceduresPage.footnotes.f5' | i18n }}</p>
                 </div>
               </div>
+            } @else if (isHistorique()) {
+              <div class="section-card">
+                <p [innerHTML]="bodyKey() | i18n"></p>
+              </div>
+              <app-history-timeline />
             } @else if (isConsultative()) {
               <div class="section-card">
                 <p [innerHTML]="bodyKey() | i18n"></p>

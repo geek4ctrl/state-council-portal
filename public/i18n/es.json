@@ -72,7 +72,24 @@
   },
   "history": {
     "title": "Antecedentes históricos",
-    "body": "El Consejo de Estado es la máxima jurisdicción del orden administrativo, con competencia tanto consultiva como contenciosa. Fue creado por la Constitución de la República Democrática del Congo del 18 de febrero de 2006, tal como ha sido modificada hasta la fecha, tras la disolución de la antigua Corte Suprema de Justicia. Su organización, competencia y funcionamiento están establecidos por la ley orgánica n.º 16/027 de 15 de octubre de 2016. La institución funciona desde 2018."
+    "body": "El Consejo de Estado es la máxima jurisdicción del orden administrativo, con competencia tanto consultiva como contenciosa. Fue creado por la Constitución de la República Democrática del Congo del 18 de febrero de 2006, tal como ha sido modificada hasta la fecha, tras la disolución de la antigua Corte Suprema de Justicia. Su organización, competencia y funcionamiento están establecidos por la ley orgánica n.º 16/027 de 15 de octubre de 2016. La institución funciona desde 2018.",
+    "timeline": {
+      "title": "Las grandes etapas",
+      "steps": {
+        "1": {
+          "title": "La Constitución crea el Consejo de Estado",
+          "text": "La Constitución del 18 de febrero de 2006 divide la antigua Corte Suprema de Justicia e instituye el Consejo de Estado en la cúspide del orden administrativo."
+        },
+        "2": {
+          "title": "La ley orgánica fija su marco",
+          "text": "La ley orgánica n.º 16/027 de 15 de octubre de 2016 determina su organización, su competencia y su funcionamiento."
+        },
+        "3": {
+          "title": "El Consejo de Estado entra en funciones",
+          "text": "Desde 2018, la institución ejerce sus misiones consultiva y contenciosa."
+        }
+      }
+    }
   },
   "process": {
     "title": "Procedimiento judicial",
