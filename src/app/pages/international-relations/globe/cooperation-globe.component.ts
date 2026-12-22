@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { I18nService } from '../../../i18n/i18n.service';
-import { GlobePartner, KINSHASA, LAND_DOTS, PARTNERS } from './globe.data';
+import { GlobePartner, KINSHASA, PARTNERS, forEachLandDot } from './globe.data';
 
 type Three = typeof import('three');
 
@@ -261,18 +261,10 @@ export class CooperationGlobeComponent implements AfterViewInit {
 
     // Land dots
     const landPositions: number[] = [];
-    for (const row of LAND_DOTS.split(';')) {
-      const [latStr, nStr, runsStr] = row.split(':');
-      const lat = Number(latStr) / 10;
-      const n = Number(nStr);
-      const runs = runsStr.split(',').map(Number);
-      for (let k = 0; k < runs.length; k += 2) {
-        for (let i = runs[k]; i < runs[k] + runs[k + 1]; i++) {
-          const v = toVec(lat, -180 + ((i + 0.5) * 360) / n, 1.002);
-          landPositions.push(v.x, v.y, v.z);
-        }
-      }
-    }
+    forEachLandDot((lat, lon) => {
+      const v = toVec(lat, lon, 1.002);
+      landPositions.push(v.x, v.y, v.z);
+    });
     const landGeo = new THREE.BufferGeometry();
     landGeo.setAttribute('position', new THREE.Float32BufferAttribute(landPositions, 3));
     const landMat = new THREE.PointsMaterial({ size: 0.03, map: dotTexture, transparent: true, alphaTest: 0.3, depthWrite: false });
