@@ -132,24 +132,18 @@ import { OrganizationComponent } from '../organization/organization.component';
     }
 
     /* Home-style: loader, cursor */
-    @keyframes fillBar{0%{width:0}60%{width:70%}100%{width:100%}}
-    @keyframes labelPulse{0%,100%{opacity:.4}50%{opacity:1}}
-    @keyframes rOrbit1{from{transform:rotateX(65deg) rotateZ(0)}to{transform:rotateX(65deg) rotateZ(360deg)}}
-    @keyframes rOrbit2{from{transform:rotateX(65deg) rotateZ(120deg)}to{transform:rotateX(65deg) rotateZ(480deg)}}
-    @keyframes rOrbit3{from{transform:rotateX(65deg) rotateZ(240deg)}to{transform:rotateX(65deg) rotateZ(600deg)}}
-    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
     .loader{position:fixed;inset:0;background:linear-gradient(135deg,#080e1a,#82BCDC);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;z-index:9999;transition:opacity .7s ease,visibility .7s ease,transform .7s ease;}
     .loader.out{opacity:0;visibility:hidden;transform:scale(1.06);pointer-events:none;}
     .loader-sphere{width:120px;height:120px;position:relative;display:flex;align-items:center;justify-content:center;}
     .sphere-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(31,155,217,.35);}
-    .loader .r1{inset:10px;animation:rOrbit1 2.5s linear infinite;}
-    .loader .r2{inset:0;animation:rOrbit2 3.5s linear infinite;}
-    .loader .r3{inset:-12px;animation:rOrbit3 5s linear infinite;}
-    .sphere-core{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,rgba(31,155,217,.25),rgba(31,155,217,.05));border:1px solid rgba(31,155,217,.5);display:flex;align-items:center;justify-content:center;color: var(--accent-text);box-shadow:0 0 30px rgba(31,155,217,.3);animation:float 3s ease-in-out infinite;}
+
+
+
+
     .sphere-core svg{width:30px;height:30px;}
     .loader-track{width:220px;height:3px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;}
-    .loader-fill{height:100%;background:linear-gradient(90deg,#1F9BD9,#e0b98a);border-radius:99px;animation:fillBar 2s ease-in-out infinite;}
-    .loader-label{font-size:.72rem;font-weight:700;letter-spacing:2px;color: var(--accent-text);text-transform:uppercase;animation:labelPulse 2s ease-in-out infinite;}
+
+
 
     /* ── Dark Mode ── */
     :host-context([data-theme="dark"]) .page-container { background: #1a2332; }

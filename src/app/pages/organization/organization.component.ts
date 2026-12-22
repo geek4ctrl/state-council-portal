@@ -5,7 +5,6 @@ import {
   DestroyRef,
   ElementRef,
   Input,
-  OnInit,
   ViewChild,
   computed,
   inject,
@@ -19,7 +18,6 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
 import { I18nService } from '../../i18n/i18n.service';
 import type { Chart, Options, SeriesOptionsType } from 'highcharts';
 import { FooterComponent } from '../../components/footer/footer.component';
-import { SkeletonLoaderComponent } from '../../components/skeleton-loader/skeleton-loader.component';
 
 type HighchartsStatic = typeof import('highcharts');
 
@@ -31,7 +29,6 @@ type HighchartsStatic = typeof import('highcharts');
     RouterLink,
     I18nPipe,
     FooterComponent,
-    SkeletonLoaderComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -291,11 +288,6 @@ type HighchartsStatic = typeof import('highcharts');
               <h2 class="section-title anim-up">{{ 'organization.presidents.title' | i18n }}</h2>
             </div>
             <div class="members-grid">
-              @if (isLoading()) {
-                @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
-                  <app-skeleton-loader type="profile-card"></app-skeleton-loader>
-                }
-              } @else {
                 @if (filteredPresidents().length === 0) {
                   <div class="no-results">{{ 'organization.presidents.empty' | i18n }}</div>
                 } @else {
@@ -320,7 +312,6 @@ type HighchartsStatic = typeof import('highcharts');
                     </div>
                   }
                 }
-              }
             </div>
           </div>
         </section>
@@ -2349,59 +2340,6 @@ type HighchartsStatic = typeof import('highcharts');
       }
 
       /* Home-style: loader, cursor, tilt, mag, ripple */
-      @keyframes fillBar {
-        0% {
-          width: 0;
-        }
-        60% {
-          width: 70%;
-        }
-        100% {
-          width: 100%;
-        }
-      }
-      @keyframes labelPulse {
-        0%,
-        100% {
-          opacity: 0.4;
-        }
-        50% {
-          opacity: 1;
-        }
-      }
-      @keyframes rOrbit1 {
-        from {
-          transform: rotateX(65deg) rotateZ(0);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(360deg);
-        }
-      }
-      @keyframes rOrbit2 {
-        from {
-          transform: rotateX(65deg) rotateZ(120deg);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(480deg);
-        }
-      }
-      @keyframes rOrbit3 {
-        from {
-          transform: rotateX(65deg) rotateZ(240deg);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(600deg);
-        }
-      }
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-8px);
-        }
-      }
       @keyframes shimmerSweep {
         from {
           transform: translateX(-120%) skewX(-20deg);
@@ -2481,31 +2419,10 @@ type HighchartsStatic = typeof import('highcharts');
         border-radius: 50%;
         border: 1px solid rgba(31, 155, 217, 0.35);
       }
-      .loader .r1 {
-        inset: 10px;
-        animation: rOrbit1 2.5s linear infinite;
-      }
-      .loader .r2 {
-        inset: 0;
-        animation: rOrbit2 3.5s linear infinite;
-      }
-      .loader .r3 {
-        inset: -12px;
-        animation: rOrbit3 5s linear infinite;
-      }
-      .sphere-core {
-        width: 52px;
-        height: 52px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(31, 155, 217, 0.25), rgba(31, 155, 217, 0.05));
-        border: 1px solid rgba(31, 155, 217, 0.5);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--accent-text);
-        box-shadow: 0 0 30px rgba(31, 155, 217, 0.3);
-        animation: float 3s ease-in-out infinite;
-      }
+
+
+
+
       .sphere-core svg {
         width: 30px;
         height: 30px;
@@ -2517,19 +2434,8 @@ type HighchartsStatic = typeof import('highcharts');
         border-radius: 99px;
         overflow: hidden;
       }
-      .loader-fill {
-        height: 100%;
-        background: linear-gradient(90deg, #1f9bd9, #e0b98a);
-        border-radius: 99px;
-        animation: fillBar 2s ease-in-out infinite;
-      }
-      .loader-label {
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 2px;
-        color: var(--accent-text);
-        animation: labelPulse 2s ease-in-out infinite;
-      }
+
+
       .org-header-line,
       /* .section-head-wrap .org-header-line {
         width: 60px;
@@ -2708,10 +2614,13 @@ type HighchartsStatic = typeof import('highcharts');
       :host-context([data-theme="dark"]) .rubric-card p,
       :host-context([data-theme="dark"]) .rubric-card li { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .highcharts-container .highcharts-background { fill: transparent; }
+      /* ── Shared card look (variables live in styles.css) ── */
+      .about-card, .leadership-photo-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
+
     `,
   ],
 })
-export class OrganizationComponent implements OnInit, AfterViewInit {
+export class OrganizationComponent implements AfterViewInit {
   @Input() embedded = false;
 
   readonly firstPresidents = [
@@ -2814,15 +2723,10 @@ export class OrganizationComponent implements OnInit, AfterViewInit {
   readonly presidents = this.memberService.presidents;
   readonly advisors = this.memberService.advisors;
 
-  readonly isLoading = signal(true);
   readonly selectedService = signal<string>('divisions');
   readonly searchTerm = signal('');
   readonly roleFilter = signal<RoleFilter>('all');
   readonly normalizedSearchTerm = computed(() => this.searchTerm().trim().toLowerCase());
-
-  ngOnInit() {
-    setTimeout(() => this.isLoading.set(false), 1500);
-  }
 
   ngAfterViewInit() {
     this.initScrollReveal();

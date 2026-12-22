@@ -1735,17 +1735,6 @@ import { FooterComponent } from '../../components/footer/footer.component';
       }
 
       /* Home-style: loader, cursor, tilt, labelPulse, mag, ripple */
-      @keyframes fillBar {
-        0% {
-          width: 0;
-        }
-        60% {
-          width: 70%;
-        }
-        100% {
-          width: 100%;
-        }
-      }
       @keyframes labelPulse {
         0%,
         100% {
@@ -1755,47 +1744,6 @@ import { FooterComponent } from '../../components/footer/footer.component';
         50% {
           opacity: 1;
           letter-spacing: 5px;
-        }
-      }
-      @keyframes rOrbit1 {
-        from {
-          transform: rotateX(65deg) rotateZ(0);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(360deg);
-        }
-      }
-      @keyframes rOrbit2 {
-        from {
-          transform: rotateX(65deg) rotateZ(120deg);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(480deg);
-        }
-      }
-      @keyframes rOrbit3 {
-        from {
-          transform: rotateX(65deg) rotateZ(240deg);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(600deg);
-        }
-      }
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-8px);
-        }
-      }
-      @keyframes shimmerSweep {
-        from {
-          transform: translateX(-120%) skewX(-20deg);
-        }
-        to {
-          transform: translateX(220%) skewX(-20deg);
         }
       }
       @keyframes rippleAnim {
@@ -1849,31 +1797,10 @@ import { FooterComponent } from '../../components/footer/footer.component';
         border-radius: 50%;
         border: 1px solid rgba(31, 155, 217, 0.35);
       }
-      .loader .r1 {
-        inset: 10px;
-        animation: rOrbit1 2.5s linear infinite;
-      }
-      .loader .r2 {
-        inset: 0;
-        animation: rOrbit2 3.5s linear infinite;
-      }
-      .loader .r3 {
-        inset: -12px;
-        animation: rOrbit3 5s linear infinite;
-      }
-      .sphere-core {
-        width: 52px;
-        height: 52px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(31, 155, 217, 0.25), rgba(31, 155, 217, 0.05));
-        border: 1px solid rgba(31, 155, 217, 0.5);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--accent-text);
-        box-shadow: 0 0 30px rgba(31, 155, 217, 0.3);
-        animation: float 3s ease-in-out infinite;
-      }
+
+
+
+
       .sphere-core svg {
         width: 30px;
         height: 30px;
@@ -1885,19 +1812,8 @@ import { FooterComponent } from '../../components/footer/footer.component';
         border-radius: 99px;
         overflow: hidden;
       }
-      .loader-fill {
-        height: 100%;
-        background: linear-gradient(90deg, #1f9bd9, #e0b98a);
-        border-radius: 99px;
-        animation: fillBar 2s ease-in-out infinite;
-      }
-      .loader-label {
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 2px;
-        color: var(--accent-text);
-        animation: labelPulse 2s ease-in-out infinite;
-      }
+
+
       .anim-label-pulse {
         animation: labelPulse 3s ease-in-out infinite;
       }
@@ -1943,9 +1859,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         transform: translateX(-120%) skewX(-20deg);
         pointer-events: none;
       }
-      .mag-btn:hover::before {
-        animation: shimmerSweep 0.6s ease forwards;
-      }
+
 
       /* Dark mode overrides */
       :host-context([data-theme="dark"]) .page-container { background: #1a2332; }
@@ -2015,6 +1929,15 @@ import { FooterComponent } from '../../components/footer/footer.component';
         .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
         .hearings-roll-hero-title { font-size: var(--banner-title-size); text-align: left; }
       }
+      /* ── Shared card look (variables live in styles.css) ── */
+      .document-card, .metrics-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
+      .document-card, .metrics-card { padding: var(--card-padding); }
+      .document-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+      .document-card:hover { box-shadow: var(--card-shadow-hover); }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .document-card:hover { transform: translateY(var(--card-lift)); }
+      }
+
 
 
 

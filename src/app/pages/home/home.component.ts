@@ -145,7 +145,16 @@ type HighchartsStatic = typeof import('highcharts');
               }
             </div>
           } @else {
-          <div class="nl-grid">
+          <div class="ticker-controls ticker-controls--news">
+            <button type="button" class="ticker-toggle" (click)="toggleTickers()" [attr.aria-pressed]="tickersPaused()" [attr.aria-label]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n" [attr.title]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n">
+              @if (tickersPaused()) {
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              } @else {
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              }
+            </button>
+          </div>
+          <div class="nl-grid" [class.is-paused]="tickersPaused()">
             <div class="nl-track">
               @for (post of newsletterPosts(); track post.id) {
                 <a
@@ -639,7 +648,16 @@ type HighchartsStatic = typeof import('highcharts');
       <!-- ═══ QUICK LINKS ═══ -->
       <section class="ql-section">
         <div class="container">
-          <div class="quick-links-marquee">
+          <div class="ticker-controls">
+            <button type="button" class="ticker-toggle" (click)="toggleTickers()" [attr.aria-pressed]="tickersPaused()" [attr.aria-label]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n" [attr.title]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n">
+              @if (tickersPaused()) {
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              } @else {
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              }
+            </button>
+          </div>
+          <div class="quick-links-marquee" [class.is-paused]="tickersPaused()">
             <div class="quick-links-container">
               <a class="quick-link-item glass-card" routerLink="/news">
                 <div class="quick-link-icon non-border news-img">
@@ -870,11 +888,6 @@ type HighchartsStatic = typeof import('highcharts');
       }
 
       /* ━━━━━━━━━━━━━━ KEYFRAMES ━━━━━━━━━━━━━━ */
-      @keyframes sphereSpin {
-        to {
-          transform: rotateX(-20deg) rotateY(360deg);
-        }
-      }
       @keyframes labelPulse {
         0%,
         100% {
@@ -902,47 +915,6 @@ type HighchartsStatic = typeof import('highcharts');
         to {
           opacity: 1;
           transform: translateY(0) rotateX(0) scale(1);
-        }
-      }
-      @keyframes heroBtnsIn {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0) rotateZ(0);
-        }
-        50% {
-          transform: translateY(-8px) rotateZ(2deg);
-        }
-      }
-      @keyframes float2 {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-5px);
-        }
-      }
-      @keyframes particleDrift {
-        0% {
-          opacity: 0;
-          transform: translateY(0) scale(0);
-        }
-        20% {
-          opacity: 0.8;
-        }
-        100% {
-          opacity: 0;
-          transform: translateY(-160px) scale(1.5);
         }
       }
       @keyframes shimmerSweep {
@@ -993,24 +965,6 @@ type HighchartsStatic = typeof import('highcharts');
           transform: translateY(0);
         }
       }
-      @keyframes orbitDot {
-        from {
-          transform: rotate(0deg) translateX(26px) rotate(0deg);
-        }
-        to {
-          transform: rotate(360deg) translateX(26px) rotate(-360deg);
-        }
-      }
-      @keyframes beamRise {
-        0% {
-          height: 0;
-          opacity: 0;
-        }
-        100% {
-          height: 60%;
-          opacity: 0.4;
-        }
-      }
       @keyframes pulseRing {
         0% {
           transform: scale(1);
@@ -1019,16 +973,6 @@ type HighchartsStatic = typeof import('highcharts');
         100% {
           transform: scale(2.2);
           opacity: 0;
-        }
-      }
-      @keyframes flipIn {
-        from {
-          opacity: 0;
-          transform: rotateY(-90deg);
-        }
-        to {
-          opacity: 1;
-          transform: rotateY(0);
         }
       }
       @keyframes iconIconBob {
@@ -1087,15 +1031,6 @@ type HighchartsStatic = typeof import('highcharts');
           background-position: 60px 60px;
         }
       }
-      @keyframes glowPulse {
-        0%,
-        100% {
-          opacity: 0.6;
-        }
-        50% {
-          opacity: 1;
-        }
-      }
       @keyframes arrPress {
         0% {
           transform: translateZ(0) rotateX(0);
@@ -1107,59 +1042,12 @@ type HighchartsStatic = typeof import('highcharts');
           transform: translateZ(0) rotateX(0);
         }
       }
-      @keyframes badgeBob {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-3px);
-        }
-      }
       @keyframes imgScanMove {
         from {
           top: -100%;
         }
         to {
           top: 200%;
-        }
-      }
-      @keyframes ctIconSpin {
-        from {
-          transform: rotate(0deg);
-        }
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @keyframes neonFlicker {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        92% {
-          opacity: 1;
-        }
-        93% {
-          opacity: 0.4;
-        }
-        94% {
-          opacity: 1;
-        }
-        96% {
-          opacity: 0.6;
-        }
-        97% {
-          opacity: 1;
-        }
-      }
-      @keyframes cursorPulse {
-        0%,
-        100% {
-          transform: translate(-50%, -50%) scale(1);
-        }
-        50% {
-          transform: translate(-50%, -50%) scale(1.4);
         }
       }
 
@@ -1260,13 +1148,7 @@ type HighchartsStatic = typeof import('highcharts');
         animation: heroH1In 0.8s cubic-bezier(0.23, 1, 0.32, 1) 0.4s both;
         text-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
       }
-      .hero-btns {
-        display: flex;
-        gap: 14px;
-        flex-wrap: wrap;
-        animation: heroBtnsIn 0.7s ease 0.65s both;
-        justify-content: flex-start;
-      }
+
       .hbtn {
         position: relative;
         padding: 17px 44px;
@@ -1342,9 +1224,7 @@ type HighchartsStatic = typeof import('highcharts');
         transform: translateX(-120%) skewX(-20deg);
         pointer-events: none;
       }
-      .hbtn:hover::before {
-        animation: shimmerSweep 0.6s ease forwards;
-      }
+
       .mag-btn {
         transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
       }
@@ -2436,16 +2316,7 @@ type HighchartsStatic = typeof import('highcharts');
         display: flex;
         align-items: stretch;
       }
-      .ct-item {
-        flex: 1;
-        padding: 32px 20px;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        animation: upFade 0.7s ease calc(var(--i, 0) * 0.1s) both;
-        cursor: default;
-        transition: background 0.3s ease;
-      }
+
       .ct-item:hover {
         background: rgba(0, 127, 255, 0.05);
       }
@@ -2477,9 +2348,7 @@ type HighchartsStatic = typeof import('highcharts');
         opacity: 0;
         transition: opacity 0.3s ease;
       }
-      .ct-item:hover .ct-icon-ring {
-        animation: pulseRing 0.8s ease-out forwards;
-      }
+
       .ct-text h3 {
         font-size: 0.88rem;
         font-weight: 700;
@@ -2599,24 +2468,7 @@ type HighchartsStatic = typeof import('highcharts');
         transform: translateY(8px) scaleX(0.9);
         opacity: 0.6;
       }
-      .pres-badge {
-        position: absolute;
-        bottom: 20px;
-        left: 20px;
-        background: #1F9BD9;
-        backdrop-filter: blur(8px);
-        color: #fff;
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        padding: 6px 14px;
-        border-radius: 99px;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        animation: badgeBob 3s ease-in-out infinite;
-      }
+
       .pres-content {
         animation: presContentIn 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.4s both;
       }
@@ -2761,7 +2613,6 @@ type HighchartsStatic = typeof import('highcharts');
         letter-spacing: 4px;
         text-align: center;
         animation: upFade 0.7s ease both;
-        animation: neonFlicker 4s ease-in-out 1s infinite;
       }
       .nl-line {
         flex: 1;
@@ -3549,19 +3400,7 @@ type HighchartsStatic = typeof import('highcharts');
         padding: 44px 0;
         --quick-link-width: 284px;
       }
-      .quick-links-section::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background:
-          radial-gradient(circle at 30% 50%, rgba(0, 127, 255, 0.08), transparent 50%),
-          radial-gradient(circle at 70% 50%, rgba(0, 127, 255, 0.06), transparent 50%);
-        pointer-events: none;
-        animation: lightRotate 20s linear infinite;
-      }
+
       .quick-links-section .container {
         position: relative;
         z-index: 1;
@@ -3835,32 +3674,6 @@ type HighchartsStatic = typeof import('highcharts');
         initial-value: 0px;
       }
 
-      .practice-card {
-        --accent: #1F9BD9;
-        padding: 34px 30px;
-        background: white;
-        display: flex;
-        gap: 18px;
-        align-items: flex-start;
-        border: 1px solid rgba(15, 15, 15, 0.08);
-        border-radius: var(--radius-md);
-        border-top: 3px solid var(--accent);
-        min-height: 210px;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
-        transition:
-          transform 0.35s ease,
-          box-shadow 0.35s ease,
-          border-color 0.35s ease;
-        text-decoration: none;
-        color: inherit;
-        position: relative;
-        opacity: 0;
-        --float-y: 0px;
-        transform: translateY(calc(12px + var(--float-y))) scale(0.96);
-        animation:
-          expertise-rise 0.6s ease forwards,
-          practice-float 6.5s ease-in-out infinite 0.8s;
-      }
 
       .practice-card:hover {
         transform: translateY(calc(-6px + var(--float-y))) scale(1.01);
@@ -3899,15 +3712,6 @@ type HighchartsStatic = typeof import('highcharts');
         height: 32px;
       }
 
-      @keyframes practice-float {
-        0%,
-        100% {
-          --float-y: 0px;
-        }
-        50% {
-          --float-y: -6px;
-        }
-      }
 
       .practice-header {
         display: flex;
@@ -4006,31 +3810,12 @@ type HighchartsStatic = typeof import('highcharts');
         --accent: #1F9BD9;
       }
 
-      .practice-grid .practice-card:nth-child(1) {
-        animation-delay: 0.05s;
-      }
-      .practice-grid .practice-card:nth-child(2) {
-        animation-delay: 0.12s;
-      }
-      .practice-grid .practice-card:nth-child(3) {
-        animation-delay: 0.19s;
-      }
-      .practice-grid .practice-card:nth-child(4) {
-        animation-delay: 0.26s;
-      }
-      .practice-grid .practice-card:nth-child(5) {
-        animation-delay: 0.33s;
-      }
-      .practice-grid .practice-card:nth-child(6) {
-        animation-delay: 0.4s;
-      }
 
-      @keyframes expertise-rise {
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
+
+
+
+
+
 
       /* Contact Info */
       .contact-info-section {
@@ -4113,30 +3898,7 @@ type HighchartsStatic = typeof import('highcharts');
         position: relative;
       }
 
-      .president-image-wrapper::after {
-        content: '';
-        position: absolute;
-        inset: -40% -80% auto -80%;
-        height: 120%;
-        background: linear-gradient(
-          105deg,
-          transparent 30%,
-          rgba(255, 255, 255, 0.55) 48%,
-          transparent 60%
-        );
-        transform: translateX(-120%);
-        animation: president-sweep 2.8s ease 0.6s 1 both;
-        pointer-events: none;
-      }
 
-      .president-image-wrapper img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transform: scale(1.01);
-        animation: president-image-in 0.7s ease both;
-      }
 
       .president-text {
         background: transparent;
@@ -4149,20 +3911,6 @@ type HighchartsStatic = typeof import('highcharts');
         text-align: left;
       }
 
-      .president-text h2 {
-        font-size: 2.1rem;
-        font-weight: 700;
-        color: #2c3e50;
-        margin-bottom: 28px;
-        line-height: 1.2;
-        letter-spacing: 1px;
-        position: relative;
-        padding-bottom: 14px;
-        text-align: left;
-        opacity: 0;
-        transform: translateY(10px);
-        animation: president-text-in 0.6s ease 0.15s both;
-      }
 
       .president-text h2::after {
         content: '';
@@ -4174,67 +3922,16 @@ type HighchartsStatic = typeof import('highcharts');
         background: linear-gradient(90deg, #1F9BD9, transparent);
       }
 
-      .president-text p {
-        font-size: 0.95rem;
-        line-height: 1.8;
-        color: #4b5563;
-        margin-bottom: 18px;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        text-align: left;
-        opacity: 0;
-        transform: translateY(10px);
-        animation: president-text-in 0.6s ease both;
-      }
 
-      .president-text p:nth-of-type(1) {
-        animation-delay: 0.25s;
-      }
 
-      .president-text p:nth-of-type(2) {
-        animation-delay: 0.33s;
-      }
 
-      .president-text p:nth-of-type(3) {
-        animation-delay: 0.41s;
-      }
 
-      .president-learn-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 38px;
-        background-color: transparent;
-        color: var(--accent-text);
-        border: 1px solid #1F9BD9;
-        font-size: 0.9rem;
-        font-weight: 700;
-        cursor: pointer;
-        margin-top: 18px;
-        text-transform: capitalize;
-        transition: all 0.3s ease;
-        border-radius: var(--radius-sm);
-        align-self: flex-start;
-        opacity: 0;
-        transform: translateY(10px);
-        animation: president-text-in 0.6s ease 0.5s both;
-      }
 
       .president-learn-btn:hover {
         background-color: #1F9BD9;
         color: white;
       }
 
-      .president-pagination {
-        display: flex;
-        gap: 12px;
-        margin-top: 25px;
-        opacity: 0;
-        transform: translateY(10px);
-        animation: president-text-in 0.6s ease 0.6s both;
-      }
 
       .pagination-dot {
         width: 12px;
@@ -4252,37 +3949,8 @@ type HighchartsStatic = typeof import('highcharts');
         transform: scale(1.1);
       }
 
-      @keyframes president-image-in {
-        from {
-          opacity: 0;
-          transform: scale(1.03);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1.01);
-        }
-      }
 
-      @keyframes president-text-in {
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
 
-      @keyframes president-sweep {
-        from {
-          transform: translateX(-140%);
-          opacity: 0;
-        }
-        20% {
-          opacity: 0.6;
-        }
-        to {
-          transform: translateX(140%);
-          opacity: 0;
-        }
-      }
 
       /* Newsletter */
       .newsletter-section {
@@ -4344,18 +4012,7 @@ type HighchartsStatic = typeof import('highcharts');
         padding-bottom: 10px;
       }
 
-      .newsletter-track {
-        display: flex;
-        gap: 20px;
-        width: max-content;
-        animation: newsletter-marquee 40s linear infinite;
-        will-change: transform;
-      }
 
-      .newsletter-grid:hover .newsletter-track,
-      .newsletter-grid:focus-within .newsletter-track {
-        animation-play-state: paused;
-      }
 
       .news-card {
         position: relative;
@@ -4375,14 +4032,6 @@ type HighchartsStatic = typeof import('highcharts');
         height: 380px;
       }
 
-      @keyframes newsletter-marquee {
-        from {
-          transform: translateX(0);
-        }
-        to {
-          transform: translateX(-50%);
-        }
-      }
 
       .news-card:hover {
         transform: translateY(-6px);
@@ -5045,10 +4694,6 @@ type HighchartsStatic = typeof import('highcharts');
           border-radius: 999px;
         }
 
-        .newsletter-track {
-          animation: none;
-          width: auto;
-        }
 
         .news-card {
           scroll-snap-align: start;
@@ -5423,11 +5068,7 @@ type HighchartsStatic = typeof import('highcharts');
 
       /* Reduce Motion for Accessibility */
       @media (prefers-reduced-motion: reduce) {
-        .practice-card {
-          animation: none;
-          opacity: 1;
-          transform: none;
-        }
+
 
         .hero-slide,
         .quick-link-item,
@@ -5439,28 +5080,12 @@ type HighchartsStatic = typeof import('highcharts');
           transition: none;
         }
 
-        .newsletter-track {
-          animation: none;
-        }
 
         .quick-links-container {
           animation: none;
         }
 
-        .offer-card::before {
-          animation: none;
-        }
 
-        .president-image-wrapper::after,
-        .president-image-wrapper img,
-        .president-text h2,
-        .president-text p,
-        .president-learn-btn,
-        .president-pagination {
-          animation: none;
-          opacity: 1;
-          transform: none;
-        }
       }
 
       /* ── Dark Mode ── */
@@ -5639,6 +5264,34 @@ type HighchartsStatic = typeof import('highcharts');
       :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta):hover, :host-context([data-theme="dark"]) .pres-btn:hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); }
       .exp-cta, .practice-cta, .quick-link-action, .president-learn-btn, .newsletter-learn-btn { text-transform: none; letter-spacing: normal; }
       .nl-btn::before, .pres-btn::before { display: none; }
+      /* ── Shared card look (variables live in styles.css) ── */
+      .o-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
+      .o-card { padding: var(--card-padding); }
+      .o-card, .exp-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+      .o-card:hover, .exp-card:hover { box-shadow: var(--card-shadow-hover); }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .o-card:hover, .exp-card:hover { transform: translateY(var(--card-lift)); }
+      }
+      .exp-card { border-radius: var(--card-radius); border: var(--card-border); border-top: 3px solid var(--accent); box-shadow: var(--card-shadow); }
+      /* ── Pause button for the moving strips ── */
+      .ticker-controls { display: flex; justify-content: flex-end; margin: 0 0 10px; }
+      .ticker-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 36px; height: 36px; padding: 0; border-radius: 50%;
+        border: 1.5px solid var(--btn-outline); background: transparent; color: var(--btn-outline);
+        cursor: pointer; transition: background 0.2s ease, color 0.2s ease;
+      }
+      .ticker-toggle:hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); }
+      .ticker-toggle:focus-visible { outline: 3px solid var(--btn-outline); outline-offset: 2px; }
+      :host-context([data-theme="dark"]) .ticker-toggle { border-color: var(--btn-outline); color: var(--btn-outline); }
+      :host-context([data-theme="dark"]) .ticker-toggle:hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); }
+      .nl-grid.is-paused .nl-track,
+      .quick-links-marquee.is-paused .quick-links-container { animation-play-state: paused; }
+      /* The news strip does not move on touch screens, and nothing moves when reduced motion is on */
+      @media (hover: none), (pointer: coarse) { .ticker-controls--news { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .ticker-controls { display: none; } }
+
+
 
 
     `,
@@ -5692,6 +5345,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
   readonly newsletterPosts = signal<HomeNewsPost[]>([]);
   /** What the home news area shows: placeholder cards, the ticker, or a short message. */
   readonly newsState = signal<'loading' | 'ready' | 'empty' | 'error'>('loading');
+  /** Visitors can stop the two moving strips (news and shortcuts) with one button. */
+  readonly tickersPaused = signal(false);
 
   ql = [
     {
@@ -6109,6 +5764,10 @@ export class HomeComponent implements OnInit, AfterViewInit {
         ],
       }),
     ];
+  }
+
+  toggleTickers() {
+    this.tickersPaused.update((paused) => !paused);
   }
 
   retryNews() {

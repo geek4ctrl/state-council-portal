@@ -1134,17 +1134,6 @@ export interface VideoItem {
       }
 
       /* Home-style: loader, cursor, tilt, mag, ripple */
-      @keyframes fillBar {
-        0% {
-          width: 0;
-        }
-        60% {
-          width: 70%;
-        }
-        100% {
-          width: 100%;
-        }
-      }
       @keyframes labelPulse {
         0%,
         100% {
@@ -1154,39 +1143,6 @@ export interface VideoItem {
         50% {
           opacity: 1;
           letter-spacing: 5px;
-        }
-      }
-      @keyframes rOrbit1 {
-        from {
-          transform: rotateX(65deg) rotateZ(0);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(360deg);
-        }
-      }
-      @keyframes rOrbit2 {
-        from {
-          transform: rotateX(65deg) rotateZ(120deg);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(480deg);
-        }
-      }
-      @keyframes rOrbit3 {
-        from {
-          transform: rotateX(65deg) rotateZ(240deg);
-        }
-        to {
-          transform: rotateX(65deg) rotateZ(600deg);
-        }
-      }
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-8px);
         }
       }
       @keyframes shimmerSweep {
@@ -1201,16 +1157,6 @@ export interface VideoItem {
         to {
           transform: scale(1);
           opacity: 0;
-        }
-      }
-      @keyframes cardIn {
-        from {
-          opacity: 0;
-          transform: translateY(40px) rotateX(20deg) scale(0.94);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) rotateX(0) scale(1);
         }
       }
       @keyframes lineExpand {
@@ -1260,16 +1206,7 @@ export interface VideoItem {
       .anim-label-pulse {
         animation: labelPulse 3s ease-in-out infinite;
       }
-      .tilt-card {
-        transform-style: preserve-3d;
-        position: relative;
-        overflow: hidden;
-        transition:
-          transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
-          box-shadow 0.5s ease;
-        opacity: 0;
-        animation: cardIn 0.7s cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i, 0) * 0.1s) forwards;
-      }
+
       .tilt-shine {
         position: absolute;
         inset: 0;
@@ -1368,6 +1305,15 @@ export interface VideoItem {
         .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
         .hero-section h1 { font-size: var(--banner-title-size); text-align: left; }
       }
+      /* ── Shared card look (variables live in styles.css) ── */
+      .insight-card, .news-card, .video-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
+      .insight-card { padding: var(--card-padding); }
+      .news-card, .video-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+      .news-card:hover, .video-card:hover { box-shadow: var(--card-shadow-hover); }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .news-card:hover, .video-card:hover { transform: translateY(var(--card-lift)); }
+      }
+
 
 
     `,

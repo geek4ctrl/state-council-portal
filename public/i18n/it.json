@@ -647,6 +647,10 @@
         "cta": "Scopri l'istituzione",
         "download": "Scarica la scheda (PDF, in francese)"
       }
+    },
+    "ticker": {
+      "pause": "Metti in pausa lo scorrimento",
+      "play": "Riprendi lo scorrimento"
     }
   },
   "about": {

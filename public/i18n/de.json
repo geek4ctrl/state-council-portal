@@ -647,6 +647,10 @@
         "cta": "Die Institution entdecken",
         "download": "Infoblatt herunterladen (PDF, auf Französisch)"
       }
+    },
+    "ticker": {
+      "pause": "Laufband anhalten",
+      "play": "Laufband fortsetzen"
     }
   },
   "about": {

@@ -647,6 +647,10 @@
         "cta": "Découvrir l'institution",
         "download": "Télécharger la fiche (PDF)"
       }
+    },
+    "ticker": {
+      "pause": "Mettre en pause le défilement",
+      "play": "Reprendre le défilement"
     }
   },
   "about": {

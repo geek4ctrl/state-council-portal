@@ -2098,6 +2098,10 @@ type OrganisationTile = {
         .presentation-hero:not(.org-hero) * { text-align: left; }
         .presentation-hero:not(.org-hero) > .container { width: 100%; }
       }
+      /* ── Shared card look (variables live in styles.css) ── */
+      .about-card, .leadership-photo-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
+      .section-card { border-radius: var(--panel-radius); border: var(--card-border); box-shadow: var(--card-shadow); padding: var(--panel-padding); }
+
 
     `,
   ],

@@ -264,10 +264,6 @@ function cloudSrc(url: string): string {
     .member-card:hover .member-photo {
       transform: scale(1.04);
     }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
     .member-photo img {
       position: absolute;
       inset: 0;
@@ -276,9 +272,7 @@ function cloudSrc(url: string): string {
       object-fit: cover;
       display: block;
     }
-    .member-photo img.loaded {
-      animation: none;
-    }
+
     .member-text h3 {
       margin: 0 0 8px;
       font-size: 1.2rem;
@@ -344,6 +338,15 @@ function cloudSrc(url: string): string {
         .hero-banner * { text-align: left; }
         .hero-banner > .container { width: 100%; }
       }
+      /* ── Shared card look (variables live in styles.css) ── */
+      .member-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
+      .member-card { padding: var(--card-padding); }
+      .member-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+      .member-card:hover { box-shadow: var(--card-shadow-hover); }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .member-card:hover { transform: translateY(var(--card-lift)); }
+      }
+
 
   `]
 })

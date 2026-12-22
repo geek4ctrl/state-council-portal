@@ -647,6 +647,10 @@
         "cta": "Yeba ebongiseli oyo",
         "download": "Kitisa mokanda (PDF, na lifalanse)"
       }
+    },
+    "ticker": {
+      "pause": "Telemisa botamboli",
+      "play": "Zongisa botamboli"
     }
   },
   "about": {
