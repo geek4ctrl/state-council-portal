@@ -18,12 +18,6 @@ import type { BufferGeometry, Material } from 'three';
 type Three = typeof import('three');
 
 /**
- * The balance only shows when the explainer is in two columns (992px and up). Narrower,
- * the columns stack, so it is left out and Three.js is never downloaded.
- */
-const MIN_WIDTH_QUERY = '(min-width: 992px)';
-
-/**
  * A decorative 3D balance of justice, built from simple shapes (no model file).
  * It swings and settles level when it comes into view, gets a small push on hover,
  * and can be dragged; the loop stops once it is still. Hidden from screen readers.
@@ -64,9 +58,11 @@ const MIN_WIDTH_QUERY = '(min-width: 992px)';
       canvas:active {
         cursor: grabbing;
       }
+      /* Tablets and phones: the explainer stacks, so a smaller balance sits above the title. */
       @media (max-width: 991px) {
         :host(.on) {
-          display: none;
+          max-width: 190px;
+          margin-bottom: 2px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -105,7 +101,7 @@ export class JusticeBalanceComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    if (!this.isBrowser || !window.matchMedia(MIN_WIDTH_QUERY).matches || this.shouldSkip()) return;
+    if (!this.isBrowser || this.shouldSkip()) return;
     // Reserve the space right away so nothing jumps when the 3D view appears.
     this.supported.set(true);
 
