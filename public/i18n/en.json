@@ -439,7 +439,9 @@
             "other": "Other"
           }
         }
-      }
+      },
+      "quarter": "Q{n}",
+      "days": "days"
     },
     "offer": {
       "title": "What we offer",

@@ -439,7 +439,9 @@
             "other": "Bikuabo"
           }
         }
-      }
+      },
+      "quarter": "T{n}",
+      "days": "matuku"
     },
     "offer": {
       "title": "Bitudi tufila",
