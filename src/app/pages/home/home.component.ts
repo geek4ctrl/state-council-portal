@@ -18,6 +18,7 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
 import { I18nService } from '../../i18n/i18n.service';
 import type { Chart } from 'highcharts';
 import { FooterComponent } from '../../components/footer/footer.component';
+import { JusticeBalanceComponent } from '../../components/justice-balance/justice-balance.component';
 
 interface HeroSlide {
   id: number;
@@ -38,7 +39,7 @@ type HighchartsStatic = typeof import('highcharts');
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, I18nPipe, FooterComponent, RouterLink],
+  imports: [CommonModule, I18nPipe, FooterComponent, RouterLink, JusticeBalanceComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <!-- CUSTOM CURSOR -->
@@ -263,11 +264,11 @@ type HighchartsStatic = typeof import('highcharts');
                   </div>
                   <div class="ce-mission">
                     <div class="ce-mission-cap">{{ 'home.explainer.missionCaption' | i18n }}</div>
-                    <span class="ce-pill ce-pill-a">
+                    <span class="ce-pill ce-pill-a" (mouseenter)="balanceLean.set(1)" (mouseleave)="balanceLean.set(0)">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg>
                       {{ 'home.explainer.missionAdvise' | i18n }}
                     </span>
-                    <span class="ce-pill ce-pill-b">
+                    <span class="ce-pill ce-pill-b" (mouseenter)="balanceLean.set(-1)" (mouseleave)="balanceLean.set(0)">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6M11 7l6 6M8 10l6-6M14 16l6-6M12 12L4 20" /></svg>
                       {{ 'home.explainer.missionJudge' | i18n }}
                     </span>
@@ -275,7 +276,7 @@ type HighchartsStatic = typeof import('highcharts');
                 </section>
 
                 <ol class="ce-list">
-                  <li class="ce-item ce-c1">
+                  <li class="ce-item ce-c1" (mouseenter)="balanceLean.set(1)" (mouseleave)="balanceLean.set(0)">
                     <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="14.5" r="2.3" /><path d="M1 22.5v-1a4 4 0 0 1 8 0v1" /><circle cx="19" cy="14.5" r="2.3" /><path d="M15 22.5v-1a4 4 0 0 1 8 0v1" /><path d="M2.5 1.5h6A1.5 1.5 0 0 1 10 3v2.5A1.5 1.5 0 0 1 8.5 7H6l-2 2V7h-1.5A1.5 1.5 0 0 1 1 5.5V3a1.5 1.5 0 0 1 1.5-1.5z" /><path d="M15.5 3.5h6A1.5 1.5 0 0 1 23 5v2.5A1.5 1.5 0 0 1 21.5 9H20v2l-2-2h-2.5A1.5 1.5 0 0 1 14 7.5V5a1.5 1.5 0 0 1 1.5-1.5z" /></svg></div>
                     <div class="ce-text">
                       <h3>{{ 'home.explainer.items.1.title' | i18n }}</h3>
@@ -283,7 +284,7 @@ type HighchartsStatic = typeof import('highcharts');
                     </div>
                     <div class="ce-num" aria-hidden="true">01</div>
                   </li>
-                  <li class="ce-item ce-c2">
+                  <li class="ce-item ce-c2" (mouseenter)="balanceLean.set(-1)" (mouseleave)="balanceLean.set(0)">
                     <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18" /><path d="M4 10h16" /><path d="M12 3l8 4H4z" /><path d="M6 10v8M10 10v8M14 10v8M18 10v8" /></svg></div>
                     <div class="ce-text">
                       <h3>{{ 'home.explainer.items.2.title' | i18n }}</h3>
@@ -312,9 +313,12 @@ type HighchartsStatic = typeof import('highcharts');
             </article>
 
             <div class="ce-aside">
-              <div class="sec-head">
-                <div class="sec-line"></div>
-                <h2 class="sec-title">{{ 'home.explainer.aside.title' | i18n }}</h2>
+              <div class="ce-titleblock">
+                <app-justice-balance [lean]="balanceLean()"></app-justice-balance>
+                <div class="sec-head">
+                  <div class="sec-line"></div>
+                  <h2 class="sec-title">{{ 'home.explainer.aside.title' | i18n }}</h2>
+                </div>
               </div>
               <p class="sec-sub">{{ 'home.explainer.aside.body' | i18n }}</p>
               <div class="ce-actions">
@@ -1804,9 +1808,9 @@ type HighchartsStatic = typeof import('highcharts');
       .ce-c3 { background: #fff6d6; border-color: #f6e5a8; }
       .ce-c3 .ce-icon { background: #edc23c; }
       .ce-c3 .ce-num { color: rgba(184, 143, 0, 0.32); }
-      .ce-c4 { background: #e8edf5; border-color: #d3dcea; }
-      .ce-c4 .ce-icon { background: #5c7397; }
-      .ce-c4 .ce-num { color: rgba(11, 37, 69, 0.25); }
+      .ce-c4 { background: #e6f5ec; border-color: #c8e8d4; }
+      .ce-c4 .ce-icon { background: #4caf7a; }
+      .ce-c4 .ce-num { color: rgba(30, 130, 76, 0.3); }
 
       /* Dark mode: deeper navy card on the #1a2332 section, tinted rows kept as soft accents */
       :host-context([data-theme="dark"]) .ce-card {
@@ -1832,9 +1836,9 @@ type HighchartsStatic = typeof import('highcharts');
       :host-context([data-theme="dark"]) .ce-c3 { background: rgba(237, 194, 60, 0.1); border-color: rgba(237, 194, 60, 0.28); }
       :host-context([data-theme="dark"]) .ce-c3 .ce-icon { background: #c9a12a; }
       :host-context([data-theme="dark"]) .ce-c3 .ce-num { color: rgba(237, 194, 60, 0.42); }
-      :host-context([data-theme="dark"]) .ce-c4 { background: rgba(140, 165, 200, 0.1); border-color: rgba(140, 165, 200, 0.26); }
-      :host-context([data-theme="dark"]) .ce-c4 .ce-icon { background: #5c7397; }
-      :host-context([data-theme="dark"]) .ce-c4 .ce-num { color: rgba(160, 182, 212, 0.4); }
+      :host-context([data-theme="dark"]) .ce-c4 { background: rgba(46, 160, 96, 0.12); border-color: rgba(92, 196, 138, 0.28); }
+      :host-context([data-theme="dark"]) .ce-c4 .ce-icon { background: #3f9d68; }
+      :host-context([data-theme="dark"]) .ce-c4 .ce-num { color: rgba(92, 196, 138, 0.42); }
 
       .ce-layout {
         display: grid;
@@ -1843,6 +1847,9 @@ type HighchartsStatic = typeof import('highcharts');
         align-items: center;
       }
       .ce-card { width: 100%; }
+      /* The balance sits centred above the title, whatever its length. */
+      .ce-titleblock { display: flex; flex-direction: column; align-items: center; width: fit-content; max-width: 100%; }
+      .ce-titleblock .sec-head { align-self: stretch; }
       .ce-aside .sec-sub { margin-bottom: 28px; max-width: 520px; }
       .ce-aside .ce-cta { display: inline-block; text-decoration: none; text-transform: none; }
       .ce-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
@@ -5360,6 +5367,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
   readonly newsState = signal<'loading' | 'ready' | 'empty' | 'error'>('loading');
   /** Visitors can stop the two moving strips (news and shortcuts) with one button. */
   readonly tickersPaused = signal(false);
+  /** Tips the 3D balance: 1 toward "advise" (left pan), -1 toward "judge" (right pan). */
+  readonly balanceLean = signal(0);
 
   ql = [
     {
