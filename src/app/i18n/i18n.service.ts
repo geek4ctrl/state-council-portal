@@ -72,9 +72,13 @@ export class I18nService {
 
   private fetchDictionary(lang: LanguageCode) {
     const urls = this.getDictionaryUrls(lang);
-    return this.http.get<Record<string, unknown>>(urls[0]).pipe(
-      catchError(() => this.http.get<Record<string, unknown>>(urls[1])),
-      catchError(() => this.http.get<Record<string, unknown>>(urls[2]))
+    // Translation files keep the same name between releases, so ask the server whether
+    // the browser's copy is still current. Otherwise visitors can keep an old copy that
+    // lacks newer texts and see raw keys such as "home.explainer.title".
+    const options = { cache: 'no-cache' as RequestCache };
+    return this.http.get<Record<string, unknown>>(urls[0], options).pipe(
+      catchError(() => this.http.get<Record<string, unknown>>(urls[1], options)),
+      catchError(() => this.http.get<Record<string, unknown>>(urls[2], options))
     );
   }
 

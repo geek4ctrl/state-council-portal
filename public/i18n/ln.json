@@ -140,7 +140,8 @@
       "related": "Mikanda eye ebelami",
       "share": "Kabelisa",
       "share.copied": "Lien ekopi!",
-      "readTime": "{count} min ya kotanga"
+      "readTime": "{count} min ya kotanga",
+      "linkCopied": "Lien ekopiami"
     },
     "pagination": {
       "label": "Pagination ya sango",
