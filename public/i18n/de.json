@@ -1378,5 +1378,17 @@
     "backToTop": "Nach oben",
     "mobileNav": "Mobile Navigation",
     "breadcrumb": "Brotkrumen-Navigation"
+  },
+  "courtsMap": {
+    "title": "Ein Verwaltungsberufungsgericht in jeder Provinz",
+    "body": "Artikel 60 des Organgesetzes sieht ein oder mehrere Verwaltungsberufungsgerichte in jeder Provinz und in der Stadt Kinshasa vor. Die Karte veranschaulicht dieses gesetzlich vorgesehene Netz; Zuständigkeitsbereich und Sitz jedes Gerichts werden per Dekret festgelegt.",
+    "legendHome": "Kinshasa, Sitz des Staatsrats",
+    "legendCapital": "Provinzhauptstadt",
+    "hint": "Fahren Sie über eine Provinz oder tippen Sie darauf, um Namen und Hauptstadt zu sehen.",
+    "listToggle": "Die 26 Provinzen und ihre Hauptstädte anzeigen",
+    "tipHome": "Sitz des Staatsrats",
+    "tipCapital": "Hauptstadt: {city}",
+    "tipCourt": "Vorgesehenes Verwaltungsberufungsgericht (Art. 60)",
+    "credit": "Provinzgrenzen:"
   }
 }

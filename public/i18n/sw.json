@@ -1378,5 +1378,17 @@
     "backToTop": "Rudi juu",
     "mobileNav": "Urambazaji wa simu",
     "breadcrumb": "Njia ya urambazaji"
+  },
+  "courtsMap": {
+    "title": "Mahakama ya Rufani ya Utawala katika kila mkoa",
+    "body": "Ibara ya 60 ya sheria ya kikatiba inaweka Mahakama moja au zaidi za Rufani za Utawala katika kila mkoa na katika jiji la Kinshasa. Ramani inaonyesha mtandao huu kama ulivyowekwa na sheria; eneo la mamlaka na makao ya kila Mahakama huwekwa kwa amri.",
+    "legendHome": "Kinshasa, makao ya Baraza la Serikali",
+    "legendCapital": "Makao makuu ya mkoa",
+    "hint": "Weka kiashiria au gusa mkoa ili kuona jina lake na makao yake makuu.",
+    "listToggle": "Tazama mikoa 26 na makao yake makuu",
+    "tipHome": "Makao ya Baraza la Serikali",
+    "tipCapital": "Makao makuu: {city}",
+    "tipCourt": "Mahakama ya Rufani ya Utawala iliyopangwa (ibara ya 60)",
+    "credit": "Mipaka ya mikoa:"
   }
 }

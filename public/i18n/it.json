@@ -1378,5 +1378,17 @@
     "backToTop": "Torna su",
     "mobileNav": "Navigazione mobile",
     "breadcrumb": "Percorso di navigazione"
+  },
+  "courtsMap": {
+    "title": "Una Corte amministrativa d'appello in ogni provincia",
+    "body": "L'articolo 60 della legge organica prevede una o più Corti amministrative d'appello nella circoscrizione di ogni provincia e nella città di Kinshasa. La mappa illustra questa rete prevista dalla legge; la circoscrizione e la sede di ogni Corte sono fissate per decreto.",
+    "legendHome": "Kinshasa, sede del Consiglio di Stato",
+    "legendCapital": "Capoluogo di provincia",
+    "hint": "Passa sopra o tocca una provincia per vederne il nome e il capoluogo.",
+    "listToggle": "Vedi le 26 province e i loro capoluoghi",
+    "tipHome": "Sede del Consiglio di Stato",
+    "tipCapital": "Capoluogo: {city}",
+    "tipCourt": "Corte amministrativa d'appello prevista (art. 60)",
+    "credit": "Confini delle province:"
   }
 }
