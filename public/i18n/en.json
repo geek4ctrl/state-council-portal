@@ -647,6 +647,10 @@
         "cta": "Discover the institution",
         "download": "Download the fact sheet (PDF, in French)"
       }
+    },
+    "ticker": {
+      "pause": "Pause scrolling",
+      "play": "Resume scrolling"
     }
   },
   "about": {

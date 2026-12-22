@@ -647,6 +647,10 @@
         "cta": "Conhecer a instituição",
         "download": "Descarregar a ficha (PDF, em francês)"
       }
+    },
+    "ticker": {
+      "pause": "Pausar a rolagem",
+      "play": "Retomar a rolagem"
     }
   },
   "about": {

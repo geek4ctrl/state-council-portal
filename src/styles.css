@@ -109,6 +109,16 @@ body {
   --btn-outline: #146fa3;
   --btn-outline-hover-text: #ffffff;
   --muted-text: #5f6b7a;
+  /* Cards: one look everywhere. Standard card, text-heavy card, and large panel */
+  --card-radius: var(--radius-md);
+  --card-border: 1px solid rgba(26, 41, 66, 0.08);
+  --card-shadow: 0 4px 16px rgba(26, 41, 66, 0.07);
+  --card-shadow-hover: 0 12px 28px rgba(26, 41, 66, 0.12);
+  --card-lift: -4px;
+  --card-padding: 24px;
+  --card-padding-lg: 32px;
+  --panel-radius: var(--radius-lg);
+  --panel-padding: 40px;
 }
 
 /* ───── Dark Theme ───── */
@@ -120,6 +130,9 @@ body {
   --btn-outline: #4fc3f7;
   --btn-outline-hover-text: #0b1a2a;
   --muted-text: #9fb0c3;
+  --card-border: 1px solid rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --card-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
   --surface-0: #1a2332;
   --surface-1: #243447;
   --surface-2: #2a3d52;
@@ -601,14 +614,6 @@ img.lazy-error {
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
 
 /* Native Lazy Loading Optimization */
 img[loading='lazy'] {
@@ -1099,186 +1104,53 @@ img,
 
 /* ━━━━━━━━━━━━━━ KEYFRAMES ━━━━━━━━━━━━━━ */
 
-@keyframes tilt-float {
-  0%, 100% { transform: translateY(0) rotateY(0deg) rotateX(0deg); }
-  50% { transform: translateY(-8px) rotateY(3deg) rotateX(2deg); }
-}
 
 @keyframes icon-bob {
   0%, 100% { transform: translateY(0) rotateY(0deg); }
   50% { transform: translateY(-6px) rotateY(12deg); }
 }
 
-@keyframes shimmer-sweep {
-  from { transform: translateX(-120%) skewX(-20deg); }
-  to { transform: translateX(220%) skewX(-20deg); }
-}
 
-@keyframes card-in-3d {
-  from {
-    opacity: 0;
-    transform: translateY(40px) rotateX(20deg) scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotateX(0deg) scale(1);
-  }
-}
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 
-@keyframes slide-left {
-  from {
-    opacity: 0;
-    transform: translateX(-48px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
 
-@keyframes slide-right {
-  from {
-    opacity: 0;
-    transform: translateX(48px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
 
 @keyframes line-expand {
   from { width: 0; opacity: 0; }
   to { width: 60px; opacity: 1; }
 }
 
-@keyframes line-expand-center {
-  from { width: 0; opacity: 0; }
-  to { width: 180px; opacity: 1; }
-}
 
-@keyframes glow-pulse {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
-}
 
-@keyframes orbit-dot {
-  from {
-    transform: rotate(0deg) translateX(26px) rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg) translateX(26px) rotate(-360deg);
-  }
-}
 
-@keyframes beam-rise {
-  0% { height: 0; opacity: 0; }
-  100% { height: 60%; opacity: 0.4; }
-}
 
-@keyframes dot-wave {
-  from { transform: scale(1); opacity: 0.8; }
-  to { transform: scale(3); opacity: 0; }
-}
 
-@keyframes aurora-shift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(40px, -30px) scale(1.1); }
-}
 
-@keyframes grid-move {
-  from { background-position: 0 0; }
-  to { background-position: 60px 60px; }
-}
 
-@keyframes scanline {
-  from { background-position: 0 0; }
-  to { background-position: 0 40px; }
-}
 
-@keyframes badge-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
 
-@keyframes img-scan-move {
-  from { top: -100%; }
-  to { top: 200%; }
-}
 
-@keyframes neon-flicker {
-  0%, 100% { opacity: 1; }
-  92% { opacity: 1; }
-  93% { opacity: 0.4; }
-  94% { opacity: 1; }
-  96% { opacity: 0.6; }
-  97% { opacity: 1; }
-}
 
-@keyframes ripple-anim {
-  to {
-    transform: scale(1);
-    opacity: 0;
-  }
-}
 
 /* ━━━━━━━━━━━━━━ UTILITY CLASSES ━━━━━━━━━━━━━━ */
 
 /* Entry Animations */
-.anim-fade-in {
-  animation: fade-in 0.7s ease-out both;
-}
 
-.anim-fade-up {
-  opacity: 0;
-  animation: fade-up 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
-}
 
-.anim-slide-left {
-  opacity: 0;
-  animation: slide-left 0.8s ease-out both;
-}
 
-.anim-slide-right {
-  opacity: 0;
-  animation: slide-right 0.8s ease-out both;
-}
 
-.anim-card-in {
-  opacity: 0;
-  animation: card-in-3d 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
-}
 
 /* Line Animations */
 .anim-line {
   animation: line-expand 0.8s ease-out both;
 }
 
-.anim-line-center {
-  animation: line-expand-center 0.8s ease-out both;
-}
 
 /* Delays */
-.anim-delay-1 { animation-delay: 0.15s; }
-.anim-delay-2 { animation-delay: 0.3s; }
-.anim-delay-3 { animation-delay: 0.45s; }
-.anim-delay-4 { animation-delay: 0.6s; }
+
+
+
 
 /* ━━━━━━━━━━━━━━ 3D TILT CARD SYSTEM ━━━━━━━━━━━━━━ */
 
@@ -1310,10 +1182,6 @@ img,
   transition: opacity 0.3s ease;
 }
 
-.tilt-card-3d:hover .tilt-shine {
-  opacity: 1;
-  animation: shimmer-sweep 0.7s ease forwards;
-}
 
 /* Apply tilt on mousemove with JS:
    card.addEventListener('mousemove', (e) => {
@@ -1443,9 +1311,6 @@ img,
   pointer-events: none;
 }
 
-.shimmer-overlay:hover::before {
-  animation: shimmer-sweep 0.6s ease forwards;
-}
 
 /* ━━━━━━━━━━━━━━ FLOATING ELEMENTS ━━━━━━━━━━━━━━ */
 
@@ -1457,9 +1322,6 @@ img,
   animation-delay: 0.5s;
 }
 
-.float-card {
-  animation: tilt-float 5s ease-in-out infinite;
-}
 
 /* ━━━━━━━━━━━━━━ GLASS CARD ━━━━━━━━━━━━━━ */
 
@@ -1478,65 +1340,11 @@ img,
 
 /* ━━━━━━━━━━━━━━ AURORA BACKGROUNDS ━━━━━━━━━━━━━━ */
 
-.aurora-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-  animation: aurora-shift 10s ease-in-out infinite;
-}
 
-.aurora-orb-1 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(
-    circle,
-    rgba(31, 155, 217, 0.18),
-    transparent 70%
-  );
-  animation-duration: 9s;
-}
-
-.aurora-orb-2 {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(
-    circle,
-    rgba(44, 62, 80, 0.12),
-    transparent 70%
-  );
-  animation-duration: 12s;
-  animation-direction: reverse;
-}
 
 /* ━━━━━━━━━━━━━━ GRID BACKGROUNDS ━━━━━━━━━━━━━━ */
 
-.grid-bg {
-  background-image: linear-gradient(
-      rgba(31, 155, 217, 0.07) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(31, 155, 217, 0.07) 1px,
-      transparent 1px
-    );
-  background-size: 55px 55px;
-  animation: grid-move 5s linear infinite;
-}
-
 /* ━━━━━━━━━━━━━━ SCANLINES ━━━━━━━━━━━━━━ */
-
-.scanlines {
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(31, 155, 217, 0.03) 0,
-    rgba(31, 155, 217, 0.03) 1px,
-    transparent 1px,
-    transparent 40px
-  );
-  animation: scanline 3s linear infinite;
-}
 
 /* ━━━━━━━━━━━━━━ IMAGE EFFECTS ━━━━━━━━━━━━━━ */
 
@@ -1565,19 +1373,8 @@ img,
 
 /* ━━━━━━━━━━━━━━ PULSE ANIMATIONS ━━━━━━━━━━━━━━ */
 
-.pulse-glow {
-  animation: glow-pulse 2s ease-in-out infinite;
-}
-
-.pulse-badge {
-  animation: badge-bob 3s ease-in-out infinite;
-}
 
 /* ━━━━━━━━━━━━━━ NEON EFFECTS ━━━━━━━━━━━━━━ */
-
-.neon-flicker {
-  animation: neon-flicker 4s ease-in-out 1s infinite;
-}
 
 /* ━━━━━━━━━━━━━━ RESPONSIVE ━━━━━━━━━━━━━━ */
 

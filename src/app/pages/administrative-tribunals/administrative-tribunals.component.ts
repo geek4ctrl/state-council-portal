@@ -207,6 +207,12 @@ const ARTICLE_NUMBERS = [69, 70, 71, 72, 73, 74] as const;
         .hero-section .hero-overlay { width: 100%; }
         .hero-section p { margin-left: 0; margin-right: 0; }
       }
+      /* ── Shared card look (variables live in styles.css) ── */
+      .article-card, .intro-box { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
+      .article-card, .intro-box { padding: var(--card-padding-lg); }
+      .intro-box { border-left: 5px solid #2a9fd4; }
+      .article-card:hover { box-shadow: var(--card-shadow-hover); }
+
 
   `]
 })

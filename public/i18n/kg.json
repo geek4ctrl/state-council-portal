@@ -647,6 +647,10 @@
         "cta": "Zaba kimvuka yai",
         "download": "Kudiskarga mukanda (PDF, na kifalansa)"
       }
+    },
+    "ticker": {
+      "pause": "Telemisa kutambula",
+      "play": "Landa kutambula"
     }
   },
   "about": {

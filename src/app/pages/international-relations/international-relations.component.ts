@@ -1027,16 +1027,8 @@ import { FooterComponent } from '../../components/footer/footer.component';
       }
     }
     /* ━━━ Home-style animations ━━━ */
-    @keyframes fillBar{0%{width:0}60%{width:70%}100%{width:100%}}
-    @keyframes labelPulse{0%,100%{opacity:.4;letter-spacing:2px}50%{opacity:1;letter-spacing:5px}}
-    @keyframes loaderOut{to{opacity:0;visibility:hidden}}
-    @keyframes rOrbit1{from{transform:rotateX(65deg) rotateZ(0)}to{transform:rotateX(65deg) rotateZ(360deg)}}
-    @keyframes rOrbit2{from{transform:rotateX(65deg) rotateZ(120deg)}to{transform:rotateX(65deg) rotateZ(480deg)}}
-    @keyframes rOrbit3{from{transform:rotateX(65deg) rotateZ(240deg)}to{transform:rotateX(65deg) rotateZ(600deg)}}
-    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
     @keyframes shimmerSweep{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(220%) skewX(-20deg)}}
     @keyframes rippleAnim{to{transform:scale(1);opacity:0}}
-    @keyframes cardIn{from{opacity:0;transform:translateY(40px) rotateX(20deg) scale(.94)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
     @keyframes lineExpand{from{width:0;opacity:0}to{width:60px;opacity:1}}
     @keyframes lineCExpand{from{width:0;opacity:0}to{width:160px;opacity:1}}
     @keyframes upFade{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
@@ -1050,29 +1042,23 @@ import { FooterComponent } from '../../components/footer/footer.component';
     .loader.out{opacity:0;visibility:hidden;transform:scale(1.06);pointer-events:none;}
     .loader-sphere{width:120px;height:120px;position:relative;display:flex;align-items:center;justify-content:center;}
     .sphere-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(31,155,217,.35);}
-    .r1{inset:10px;animation:rOrbit1 2.5s linear infinite;}
-    .r2{inset:0;animation:rOrbit2 3.5s linear infinite;}
-    .r3{inset:-12px;animation:rOrbit3 5s linear infinite;}
-    .sphere-core{
-      width:52px;height:52px;border-radius:50%;
-      background:radial-gradient(circle,rgba(31,155,217,.25),rgba(31,155,217,.05));
-      border:1px solid rgba(31,155,217,.5);
-      display:flex;align-items:center;justify-content:center;color: var(--accent-text);
-      box-shadow:0 0 30px rgba(31,155,217,.3);animation:float 3s ease-in-out infinite;
-    }
+
+
+
+
     .sphere-core svg{width:30px;height:30px;}
     .loader-track{width:220px;height:3px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;}
-    .loader-fill{height:100%;background:linear-gradient(90deg,#1F9BD9,#e0b98a);border-radius:99px;animation:fillBar 2s ease-in-out infinite;}
-    .loader-label{font-size:.72rem;font-weight:700;letter-spacing:2px;color: var(--accent-text);animation:labelPulse 2s ease-in-out infinite;}
+
+
 
     .anim-line{animation:lineExpand .8s ease-out both;}
     .anim-line-c{animation:lineCExpand .8s ease-out both;}
     .anim-up{animation:upFade .7s cubic-bezier(.23,1,.32,1) both;opacity:0;}
     .a-d1{animation-delay:.15s;}
-    .anim-label-pulse{animation:labelPulse 3s ease-in-out infinite;}
+
 
     .tilt-card{transform-style:preserve-3d;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.23,1,.32,1),box-shadow .5s ease;}
-    .tilt-card{opacity:0;animation:cardIn .7s cubic-bezier(.23,1,.32,1) calc(var(--i,0)*.1s) forwards;}
+
     .tilt-shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:10;background:linear-gradient(105deg,transparent 45%,rgba(255,255,255,.18) 50%,transparent 55%);transform:translateX(-120%) skewX(-20deg);}
 
     .mag-btn{position:relative;overflow:hidden;transition:transform .25s ease;}
@@ -1117,6 +1103,15 @@ import { FooterComponent } from '../../components/footer/footer.component';
         .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
         .intl-hero-title { font-size: var(--banner-title-size); text-align: left; }
       }
+      /* ── Shared card look (variables live in styles.css) ── */
+      .network-card, .domain-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
+      .domain-card { padding: var(--card-padding); }
+      .network-card, .domain-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+      .network-card:hover, .domain-card:hover { box-shadow: var(--card-shadow-hover); }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .network-card:hover, .domain-card:hover { transform: translateY(var(--card-lift)); }
+      }
+
 
 
 

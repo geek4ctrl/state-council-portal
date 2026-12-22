@@ -1022,6 +1022,15 @@ import { DECISIONS } from './decisions.data';
         .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
         .hero-section h1 { font-size: var(--banner-title-size); text-align: left; }
       }
+      /* ── Shared card look (variables live in styles.css) ── */
+      .decision-card, .publication-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
+      .decision-card, .publication-card { padding: var(--card-padding); }
+      .decision-card, .publication-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+      .decision-card:hover, .publication-card:hover { box-shadow: var(--card-shadow-hover); }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .decision-card:hover, .publication-card:hover { transform: translateY(var(--card-lift)); }
+      }
+
 
 
 

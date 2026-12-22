@@ -647,6 +647,10 @@
         "cta": "Manya tshipangu etshi",
         "download": "Pakula dibeji (PDF, mu tshifalansa)"
       }
+    },
+    "ticker": {
+      "pause": "Imanyika kuenda",
+      "play": "Tungunuka kuenda"
     }
   },
   "about": {

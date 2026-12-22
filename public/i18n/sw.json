@@ -647,6 +647,10 @@
         "cta": "Fahamu taasisi hii",
         "download": "Pakua karatasi ya maelezo (PDF, kwa Kifaransa)"
       }
+    },
+    "ticker": {
+      "pause": "Simamisha usogezaji",
+      "play": "Endelea na usogezaji"
     }
   },
   "about": {
