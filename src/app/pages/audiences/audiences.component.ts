@@ -211,15 +211,12 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
             <div class="metrics-grid">
               <div
-                class="metrics-card glass-card tilt-card"
+                class="metrics-card tilt-card"
                 style="--i:0"
-                (mousemove)="tilt($event)"
-                (mouseleave)="tiltReset($event)"
               >
-                <div class="tilt-shine"></div>
                 <div class="metrics-card-header">
                   <h3>{{ 'audiences.metrics.volume.title' | i18n }}</h3>
-                  <span class="metrics-note anim-label-pulse">{{
+                  <span class="card-chip">{{
                     'audiences.metrics.volume.note' | i18n
                   }}</span>
                 </div>
@@ -233,15 +230,12 @@ import { FooterComponent } from '../../components/footer/footer.component';
               </div>
 
               <div
-                class="metrics-card glass-card tilt-card"
+                class="metrics-card tilt-card"
                 style="--i:1"
-                (mousemove)="tilt($event)"
-                (mouseleave)="tiltReset($event)"
               >
-                <div class="tilt-shine"></div>
                 <div class="metrics-card-header">
                   <h3>{{ 'audiences.metrics.outcomes.title' | i18n }}</h3>
-                  <span class="metrics-note anim-label-pulse">{{
+                  <span class="card-chip">{{
                     'audiences.metrics.outcomes.note' | i18n
                   }}</span>
                 </div>
@@ -449,7 +443,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
       .metrics-card-header {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         justify-content: space-between;
         gap: 12px;
         margin-bottom: 12px;
@@ -462,13 +456,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         margin: 0;
       }
 
-      .metrics-note {
-        font-size: 0.75rem;
-        letter-spacing: 1px;
-        color: #1a1a1a;
-        font-weight: 600;
-        white-space: nowrap;
-      }
+
 
       .metrics-chart {
         width: 100%;
@@ -1549,9 +1537,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
           align-items: flex-start;
         }
 
-        .metrics-note {
-          white-space: normal;
-        }
+
 
         .metrics-chart {
           min-height: 200px;
@@ -1826,20 +1812,6 @@ import { FooterComponent } from '../../components/footer/footer.component';
         opacity: 0;
         animation: cardIn 0.7s cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i, 0) * 0.1s) forwards;
       }
-      .tilt-shine {
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        pointer-events: none;
-        z-index: 10;
-        background: linear-gradient(
-          105deg,
-          transparent 45%,
-          rgba(255, 255, 255, 0.18) 50%,
-          transparent 55%
-        );
-        transform: translateX(-120%) skewX(-20deg);
-      }
       .mag-btn {
         position: relative;
         overflow: hidden;
@@ -1871,7 +1843,6 @@ import { FooterComponent } from '../../components/footer/footer.component';
       :host-context([data-theme="dark"]) .metrics-section h2 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .metrics-card { background: #243447; border-color: rgba(79,195,247,0.12); box-shadow: 0 12px 26px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .metrics-card-header h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .metrics-note { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .understanding-section h2 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .understanding-section p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .document-card { background: #243447; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
@@ -2121,33 +2092,6 @@ export class AudiencesComponent implements OnInit {
   ngOnInit() {}
 
 
-
-  tilt(e: MouseEvent) {
-    const el = e.currentTarget as HTMLElement;
-    const r = el.getBoundingClientRect();
-    const dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
-    const dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
-    const tx = -dy * 14;
-    const ty = dx * 14;
-    el.style.transform = `perspective(900px) rotateX(${tx}deg) rotateY(${ty}deg) translateZ(14px)`;
-    el.style.boxShadow = `${-ty * 1.5}px ${tx * 1.5}px 50px rgba(0,0,0,.18)`;
-    const shine = el.querySelector<HTMLElement>('.tilt-shine');
-    if (shine) {
-      shine.style.transform = `translateX(${dx * 60}%) translateY(${dy * 40}%) skewX(-20deg)`;
-      shine.style.opacity = '.7';
-    }
-  }
-
-  tiltReset(e: MouseEvent) {
-    const el = e.currentTarget as HTMLElement;
-    el.style.transform = '';
-    el.style.boxShadow = '';
-    const shine = el.querySelector<HTMLElement>('.tilt-shine');
-    if (shine) {
-      shine.style.transform = 'translateX(-120%) skewX(-20deg)';
-      shine.style.opacity = '0';
-    }
-  }
 
   mag(e: MouseEvent) {
     const el = e.currentTarget as HTMLElement;

@@ -73,7 +73,7 @@ body {
   --accent-strong: #3f5a4a;
   --accent-soft: rgba(111, 127, 109, 0.18);
   --card-bg: #ffffff;
-  --card-border: rgba(26, 41, 66, 0.08);
+  --card-border-color: rgba(26, 41, 66, 0.08);
   --card-hover-bg: #f0f7ff;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -111,7 +111,7 @@ body {
   --muted-text: #5f6b7a;
   /* Cards: one look everywhere. Standard card, text-heavy card, and large panel */
   --card-radius: var(--radius-md);
-  --card-border: 1px solid rgba(26, 41, 66, 0.08);
+  --card-border: 1px solid var(--card-border-color);
   --card-shadow: 0 4px 16px rgba(26, 41, 66, 0.07);
   --card-shadow-hover: 0 12px 28px rgba(26, 41, 66, 0.12);
   --card-lift: -4px;
@@ -148,7 +148,7 @@ body {
   --btn-outline: #4fc3f7;
   --btn-outline-hover-text: #0b1a2a;
   --muted-text: #9fb0c3;
-  --card-border: 1px solid rgba(255, 255, 255, 0.08);
+  --card-border: 1px solid var(--card-border-color);
   --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   --card-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
   --surface-0: #1a2332;
@@ -164,7 +164,7 @@ body {
   --accent-strong: #81d4fa;
   --accent-soft: rgba(79, 195, 247, 0.15);
   --card-bg: #243447;
-  --card-border: rgba(79, 195, 247, 0.12);
+  --card-border-color: rgba(79, 195, 247, 0.12);
   --card-hover-bg: rgba(79, 195, 247, 0.08);
   --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-lift: 0 12px 36px rgba(0, 0, 0, 0.5);
@@ -217,7 +217,7 @@ body {
     .info-card
   ) {
   background: var(--card-bg) !important;
-  border-color: var(--card-border) !important;
+  border-color: var(--card-border-color) !important;
   box-shadow: var(--shadow-soft) !important;
 }
 
@@ -1449,4 +1449,24 @@ img,
   textarea {
     font-size: 16px !important;
   }
+}
+
+
+/* Small label in a card's header (e.g. "6 derniers mois"): one quiet chip everywhere. */
+.card-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(31, 155, 217, 0.08);
+  color: var(--accent-text);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+[data-theme="dark"] .card-chip {
+  background: rgba(79, 195, 247, 0.12);
+  color: #8fd3f7;
 }
