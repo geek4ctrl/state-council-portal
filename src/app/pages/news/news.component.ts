@@ -1,11 +1,7 @@
 import {
-  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
-  ElementRef,
   OnInit,
-  ViewChild,
   inject,
   signal,
   computed,
@@ -19,7 +15,7 @@ import { IconComponent } from '../../components/icon/icon.component';
 import { SeoService } from '../../services/seo.service';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { I18nService } from '../../i18n/i18n.service';
-import Highcharts from 'highcharts';
+import { LAST_SIX_MONTHS, SvgChartComponent, monthLabels, type ChartConfig } from '../../components/svg-chart/svg-chart.component';
 import { FooterComponent } from '../../components/footer/footer.component';
 
 export interface VideoItem {
@@ -31,7 +27,7 @@ export interface VideoItem {
 
 @Component({
   selector: 'app-news',
-  imports: [CommonModule, SkeletonLoaderComponent, IconComponent, I18nPipe, FooterComponent, RouterLink],
+  imports: [CommonModule, SkeletonLoaderComponent, IconComponent, I18nPipe, FooterComponent, RouterLink, SvgChartComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-wrap page-container">
@@ -211,12 +207,13 @@ export interface VideoItem {
                     'news.insights.topics.note' | i18n
                   }}</span>
                 </div>
-                <div
-                  #newsCategoryChart
+                <app-svg-chart
                   class="insight-chart"
-                  role="img"
+                  [config]="topicsChart()"
+                  [height]="200"
+                  role="figure"
                   [attr.aria-label]="'news.insights.topics.aria' | i18n"
-                ></div>
+                ></app-svg-chart>
               </div>
 
               <div
@@ -229,12 +226,13 @@ export interface VideoItem {
                     'news.insights.cadence.note' | i18n
                   }}</span>
                 </div>
-                <div
-                  #newsCadenceChart
+                <app-svg-chart
                   class="insight-chart"
-                  role="img"
+                  [config]="cadenceChart()"
+                  [height]="230"
+                  role="figure"
                   [attr.aria-label]="'news.insights.cadence.aria' | i18n"
-                ></div>
+                ></app-svg-chart>
               </div>
             </div>
           </div>
@@ -423,8 +421,7 @@ export interface VideoItem {
 
       .insight-chart {
         width: 100%;
-        height: clamp(180px, 45vw, 260px);
-        overflow: hidden;
+        min-height: 200px;
       }
 
       /* Tabs */
@@ -811,7 +808,7 @@ export interface VideoItem {
           height: 220px;
         }
         .insight-chart {
-          height: clamp(180px, 48vw, 230px);
+          min-height: 200px;
         }
         .footer-grid {
           grid-template-columns: repeat(2, 1fr);
@@ -871,7 +868,7 @@ export interface VideoItem {
           padding: 20px 18px 14px;
         }
         .insight-chart {
-          height: clamp(180px, 55vw, 220px);
+          min-height: 200px;
         }
         .news-grid {
           grid-template-columns: 1fr;
@@ -997,7 +994,7 @@ export interface VideoItem {
           white-space: normal;
         }
         .insight-chart {
-          height: clamp(170px, 60vw, 200px);
+          min-height: 200px;
         }
         .news-grid {
           gap: 20px;
@@ -1332,33 +1329,41 @@ export interface VideoItem {
     `,
   ],
 })
-export class NewsComponent implements OnInit, AfterViewInit {
+export class NewsComponent implements OnInit {
   private seoService = inject(SeoService);
   private readonly http = inject(HttpClient);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly i18n = inject(I18nService);
-  private readonly destroyRef = inject(DestroyRef);
-  private chartInstances: Highcharts.Chart[] = [];
-  private resizeObserver?: ResizeObserver;
-  private themeObserver?: MutationObserver;
   private readonly apiUrl = 'https://patient-wonder-production.up.railway.app/api/posts';
   private readonly fallbackImage =
     'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=600&fit=crop&auto=format&q=60';
-  private readonly handleVisibilityChange = () => {
-    if (!document.hidden) {
-      this.reflowCharts();
-    }
-  };
 
-  private isDarkMode(): boolean {
-    return document.documentElement.getAttribute('data-theme') === 'dark';
-  }
+  /** Sample figures for the last six months; labels follow the visitor's language. */
+  protected readonly topicsChart = computed<ChartConfig>(() => {
+    const t = (k: string) => this.i18n.translate(`news.insights.topics.series.${k}`);
+    return {
+      kind: 'bar',
+      categories: monthLabels(this.i18n.activeLang(), LAST_SIX_MONTHS),
+      series: [
+        { name: t('administration'), data: [8, 10, 12, 9, 11, 13], color: '#1F78B4', darkColor: '#4FC3F7' },
+        { name: t('reforms'), data: [4, 5, 6, 7, 6, 8], color: '#5BAEE3', darkColor: '#2F86C0' },
+        { name: t('events'), data: [3, 4, 5, 4, 5, 6], color: '#B5DAF1', darkColor: '#5E7D96' },
+      ],
+    };
+  });
 
-  @ViewChild('newsCategoryChart', { static: true })
-  newsCategoryChart!: ElementRef<HTMLDivElement>;
-
-  @ViewChild('newsCadenceChart', { static: true })
-  newsCadenceChart!: ElementRef<HTMLDivElement>;
+  protected readonly cadenceChart = computed<ChartConfig>(() => ({
+    kind: 'line',
+    categories: monthLabels(this.i18n.activeLang(), LAST_SIX_MONTHS),
+    series: [
+      {
+        name: this.i18n.translate('news.insights.cadence.series'),
+        data: [15, 18, 22, 19, 24, 27],
+        color: '#007FFF',
+        darkColor: '#4FC3F7',
+      },
+    ],
+  }));
 
   currentPage = signal(1);
   isLoading = signal(true);
@@ -1399,29 +1404,7 @@ export class NewsComponent implements OnInit, AfterViewInit {
     this.loadNews();
   }
 
-  ngAfterViewInit() {
-    this.renderNewsCharts();
-    this.setupChartObservers([this.newsCategoryChart, this.newsCadenceChart]);
 
-    this.themeObserver = new MutationObserver(() => {
-      this.chartInstances.forEach((c) => c.destroy());
-      this.chartInstances = [];
-      this.renderNewsCharts();
-    });
-    this.themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
-
-    this.destroyRef.onDestroy(() => {
-      this.chartInstances.forEach((chart) => chart.destroy());
-      this.chartInstances = [];
-      this.themeObserver?.disconnect();
-      document.removeEventListener('visibilitychange', this.handleVisibilityChange);
-      this.resizeObserver?.disconnect();
-      this.resizeObserver = undefined;
-    });
-  }
 
   tilt(e: MouseEvent) {
     const el = e.currentTarget as HTMLElement;
@@ -1478,133 +1461,6 @@ export class NewsComponent implements OnInit, AfterViewInit {
       rip.remove();
       style.remove();
     }, 700);
-  }
-
-  private setupChartObservers(containers: ElementRef<HTMLDivElement>[]) {
-    if (typeof ResizeObserver !== 'undefined') {
-      this.resizeObserver = new ResizeObserver(() => this.reflowCharts());
-      containers.forEach((container) => this.resizeObserver?.observe(container.nativeElement));
-    }
-
-    document.addEventListener('visibilitychange', this.handleVisibilityChange);
-  }
-
-  private reflowCharts() {
-    this.chartInstances.forEach((chart) => chart.reflow());
-  }
-
-  private renderNewsCharts() {
-    const dark = this.isDarkMode();
-    const axisLabelStyle = {
-      color: dark ? '#a0b0c0' : '#007FFF',
-      fontSize: '11px',
-    };
-    const gridLineColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(26, 41, 66, 0.08)';
-    const lineColor = dark ? 'rgba(255,255,255,0.12)' : 'rgba(26, 41, 66, 0.12)';
-    const legendColor = dark ? '#e4eaf0' : '#1a1a1a';
-
-    const months = ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'];
-
-    const categoryTrendOptions: Highcharts.Options = {
-      chart: {
-        type: 'column',
-        backgroundColor: 'transparent',
-        height: 250,
-        spacing: [10, 10, 0, 10],
-      },
-      title: { text: undefined },
-      credits: { enabled: false },
-      legend: {
-        align: 'center',
-        verticalAlign: 'bottom',
-        itemStyle: { color: legendColor, fontWeight: '600' },
-      },
-      xAxis: {
-        categories: months,
-        labels: { style: axisLabelStyle },
-        lineColor,
-        tickColor: lineColor,
-      },
-      yAxis: {
-        title: { text: undefined },
-        labels: { style: axisLabelStyle },
-        gridLineColor,
-      },
-      tooltip: {
-        shared: true,
-        backgroundColor: dark ? '#243447' : '#1a1a1a',
-        style: { color: '#ffffff' },
-        borderColor: dark ? '#2d4156' : '#1a1a1a',
-      },
-      plotOptions: {
-        column: {
-          stacking: 'normal',
-          borderRadius: 3,
-        },
-      },
-      series: [
-        {
-          type: 'column',
-          name: 'Administration',
-          data: [8, 10, 12, 9, 11, 13],
-          color: dark ? 'rgba(79, 195, 247, 0.75)' : 'rgba(26, 41, 66, 0.75)',
-        },
-        {
-          type: 'column',
-          name: 'Reforms',
-          data: [4, 5, 6, 7, 6, 8],
-          color: 'rgba(0, 127, 255, 0.7)',
-        },
-        {
-          type: 'column',
-          name: 'Events',
-          data: [3, 4, 5, 4, 5, 6],
-          color: dark ? 'rgba(160, 176, 192, 0.75)' : 'rgba(90, 113, 132, 0.75)',
-        },
-      ],
-    };
-
-    const cadenceOptions: Highcharts.Options = {
-      chart: {
-        type: 'line',
-        backgroundColor: 'transparent',
-        height: 250,
-        spacing: [10, 10, 0, 10],
-      },
-      title: { text: undefined },
-      credits: { enabled: false },
-      legend: { enabled: false },
-      xAxis: {
-        categories: months,
-        labels: { style: axisLabelStyle },
-        lineColor,
-        tickColor: lineColor,
-      },
-      yAxis: {
-        title: { text: undefined },
-        labels: { style: axisLabelStyle },
-        gridLineColor,
-      },
-      tooltip: {
-        backgroundColor: dark ? '#243447' : '#1a1a1a',
-        style: { color: '#ffffff' },
-        borderColor: dark ? '#2d4156' : '#1a1a1a',
-      },
-      series: [
-        {
-          type: 'line',
-          name: 'Publications',
-          data: [15, 18, 22, 19, 24, 27],
-          color: '#007FFF',
-          marker: { radius: 4 },
-        },
-      ],
-    };
-
-    this.chartInstances = [
-      Highcharts.chart(this.newsCategoryChart.nativeElement, categoryTrendOptions),
-      Highcharts.chart(this.newsCadenceChart.nativeElement, cadenceOptions),
-    ];
   }
 
   getCurrentPageArticles() {

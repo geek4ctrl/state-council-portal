@@ -131,12 +131,18 @@
       "topics": {
         "title": "Mada kwa mwezi",
         "note": "Miezi 6 iliyopita",
-        "aria": "Mada za habari kwa mwezi"
+        "aria": "Mada za habari kwa mwezi",
+        "series": {
+          "administration": "Utawala",
+          "reforms": "Mageuzi",
+          "events": "Matukio"
+        }
       },
       "cadence": {
         "title": "Kasi ya uchapishaji",
         "note": "Makala zilizochapishwa",
-        "aria": "Kasi ya uchapishaji kwa mwezi"
+        "aria": "Kasi ya uchapishaji kwa mwezi",
+        "series": "Machapisho"
       }
     },
     "videos": {
@@ -934,12 +940,18 @@
       "volume": {
         "title": "Kiasi cha makikao kwa mwezi",
         "note": "Miezi 6 iliyopita",
-        "aria": "Kiasi cha makikao kwa mwezi"
+        "aria": "Kiasi cha makikao kwa mwezi",
+        "series": "Vikao"
       },
       "outcomes": {
         "title": "Matokeo kwa muda",
         "note": "Mchanganyiko wa maamuzi",
-        "aria": "Matokeo ya makikao kwa muda"
+        "aria": "Matokeo ya makikao kwa muda",
+        "series": {
+          "rendered": "Maamuzi yaliyotolewa",
+          "adjourned": "Yaliyoahirishwa",
+          "dismissed": "Yaliyofutwa"
+        }
       }
     },
     "recent": {

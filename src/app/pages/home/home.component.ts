@@ -6,17 +6,16 @@ import {
   ElementRef,
   OnInit,
   ViewChild,
-  effect,
+  computed,
   inject,
   signal,
-  untracked,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { I18nService } from '../../i18n/i18n.service';
-import type { Chart } from 'highcharts';
+import { LAST_SIX_MONTHS, SvgChartComponent, monthLabels, type ChartConfig } from '../../components/svg-chart/svg-chart.component';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { JusticeBalanceComponent } from '../../components/justice-balance/justice-balance.component';
 
@@ -35,11 +34,10 @@ interface PresidentSlide {
   paragraphKeys: string[];
 }
 
-type HighchartsStatic = typeof import('highcharts');
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, I18nPipe, FooterComponent, RouterLink, JusticeBalanceComponent],
+  imports: [CommonModule, I18nPipe, FooterComponent, RouterLink, JusticeBalanceComponent, SvgChartComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <!-- CUSTOM CURSOR -->
@@ -773,12 +771,13 @@ type HighchartsStatic = typeof import('highcharts');
                 <h3>{{ 'home.keyFacts.cards.volume.title' | i18n }}</h3>
                 <span class="kf-tag">{{ 'home.keyFacts.cards.volume.note' | i18n }}</span>
               </div>
-              <div
-                #caseVolumeChart
+              <app-svg-chart
                 class="kf-chart"
-                role="img"
+                [config]="volumeChart()"
+                [height]="220"
+                role="figure"
                 [attr.aria-label]="'home.keyFacts.cards.volume.aria' | i18n"
-              ></div>
+              ></app-svg-chart>
               <div class="card-edge-r"></div>
               <div class="card-edge-b"></div>
             </div>
@@ -793,12 +792,13 @@ type HighchartsStatic = typeof import('highcharts');
                 <h3>{{ 'home.keyFacts.cards.processing.title' | i18n }}</h3>
                 <span class="kf-tag">{{ 'home.keyFacts.cards.processing.note' | i18n }}</span>
               </div>
-              <div
-                #processingTimeChart
+              <app-svg-chart
                 class="kf-chart"
-                role="img"
+                [config]="processingChart()"
+                [height]="220"
+                role="figure"
                 [attr.aria-label]="'home.keyFacts.cards.processing.aria' | i18n"
-              ></div>
+              ></app-svg-chart>
               <div class="card-edge-r"></div>
               <div class="card-edge-b"></div>
             </div>
@@ -813,12 +813,13 @@ type HighchartsStatic = typeof import('highcharts');
                 <h3>{{ 'home.keyFacts.cards.decisions.title' | i18n }}</h3>
                 <span class="kf-tag">{{ 'home.keyFacts.cards.decisions.note' | i18n }}</span>
               </div>
-              <div
-                #decisionsTypeChart
+              <app-svg-chart
                 class="kf-chart"
-                role="img"
+                [config]="decisionsChart()"
+                [height]="230"
+                role="figure"
                 [attr.aria-label]="'home.keyFacts.cards.decisions.aria' | i18n"
-              ></div>
+              ></app-svg-chart>
               <div class="card-edge-r"></div>
               <div class="card-edge-b"></div>
             </div>
@@ -1394,7 +1395,6 @@ type HighchartsStatic = typeof import('highcharts');
       .kf-chart {
         flex: 1;
         min-height: 250px;
-        height: 250px;
         width: 100%;
         overflow: visible;
         display: block;
@@ -3363,14 +3363,8 @@ type HighchartsStatic = typeof import('highcharts');
       .key-fact-chart,
       .kf-chart {
         width: 100%;
-        height: 250px;
         overflow: visible;
         display: block;
-      }
-
-      .key-fact-chart .highcharts-container,
-      .kf-chart .highcharts-container {
-        overflow: visible !important;
       }
 
       /* Quick Links Section */
@@ -5304,41 +5298,57 @@ export class HomeComponent implements OnInit, AfterViewInit {
   private presIntervalId?: number;
   private slideTransitionTimeoutId?: number;
   private heroTransitionToken = 0;
-  private resizeObserver?: ResizeObserver;
-  private themeObserver?: MutationObserver;
-  private charts: Chart[] = [];
-  private highchartsRoot?: HighchartsStatic;
-  private chartLoadObserver?: IntersectionObserver;
   private ceCardObserver?: IntersectionObserver;
-  private chartsInitialized = false;
-  private readonly onVisibility = () => {
-    if (!document.hidden) this.charts.forEach((c) => c.reflow());
-  };
-
-  private isDarkMode(): boolean {
-    return document.documentElement.getAttribute('data-theme') === 'dark';
-  }
 
   private readonly i18n = inject(I18nService);
   private readonly http = inject(HttpClient);
-  private readonly redrawChartsOnLanguageChange = effect(() => {
+
+  private readonly chartMonths = computed(() => monthLabels(this.i18n.activeLang(), LAST_SIX_MONTHS));
+
+  protected readonly volumeChart = computed<ChartConfig>(() => ({
+    kind: 'bar',
+    categories: this.chartMonths(),
+    series: [
+      {
+        name: this.i18n.translate('home.keyFacts.cards.volume.title'),
+        data: [420, 460, 510, 470, 530, 590],
+        color: '#1F9BD9',
+      },
+    ],
+  }));
+
+  protected readonly processingChart = computed<ChartConfig>(() => {
     this.i18n.activeLang();
-    untracked(() => {
-      if (!this.charts.length) return;
-      this.charts.forEach((c) => c.destroy());
-      this.charts = [];
-      this.chartsInitialized = false;
-      void this.renderCharts();
-    });
+    return {
+      kind: 'line',
+      categories: [1, 2, 3, 4].map((n) => this.i18n.translate('home.keyFacts.quarter', { n })),
+      unit: this.i18n.translate('home.keyFacts.days'),
+      series: [
+        {
+          name: this.i18n.translate('home.keyFacts.cards.processing.title'),
+          data: [92, 84, 76, 68],
+          color: '#3D8FC4',
+          darkColor: '#82BCDC',
+        },
+      ],
+    };
+  });
+
+  protected readonly decisionsChart = computed<ChartConfig>(() => {
+    this.i18n.activeLang();
+    const t = (k: string) => this.i18n.translate(`home.keyFacts.cards.decisions.types.${k}`);
+    return {
+      kind: 'donut',
+      categories: [t('civil'), t('public'), t('labor'), t('other')],
+      colors: ['#1F9BD9', '#4A9FFF', '#CE1126', '#82BCDC'],
+      series: [{ name: this.i18n.translate('home.keyFacts.cards.decisions.title'), data: [38, 27, 18, 17], color: '#1F9BD9' }],
+    };
   });
   private readonly destroyRef = inject(DestroyRef);
   private readonly apiUrl = 'https://patient-wonder-production.up.railway.app/api/posts';
   private readonly fallbackImage =
     'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=600&fit=crop&auto=format&q=60';
 
-  @ViewChild('caseVolumeChart', { static: true }) chartA!: ElementRef<HTMLDivElement>;
-  @ViewChild('processingTimeChart', { static: true }) chartB!: ElementRef<HTMLDivElement>;
-  @ViewChild('decisionsTypeChart', { static: true }) chartC!: ElementRef<HTMLDivElement>;
   @ViewChild('ceLayout') ceLayout?: ElementRef<HTMLElement>;
   currentSlide = signal(0);
   prevHeroSlide = signal(0);
@@ -5407,31 +5417,10 @@ export class HomeComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.setupObservers();
-    this.initChartsOnView();
     this.initCeCardReveal();
-
-    this.themeObserver = new MutationObserver(() => {
-      this.charts.forEach((c) => c.destroy());
-      this.charts = [];
-      this.chartsInitialized = false;
-      void this.renderCharts();
-    });
-    this.themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
-
     this.destroyRef.onDestroy(() => {
-      this.charts.forEach((c) => c.destroy());
-      this.charts = [];
-      this.themeObserver?.disconnect();
-      this.chartLoadObserver?.disconnect();
-      this.chartLoadObserver = undefined;
       this.ceCardObserver?.disconnect();
       this.ceCardObserver = undefined;
-      document.removeEventListener('visibilitychange', this.onVisibility);
-      this.resizeObserver?.disconnect();
     });
   }
 
@@ -5563,16 +5552,6 @@ export class HomeComponent implements OnInit, AfterViewInit {
     }
   }
 
-  private setupObservers() {
-    if (typeof ResizeObserver !== 'undefined') {
-      this.resizeObserver = new ResizeObserver(() => this.charts.forEach((c) => c.reflow()));
-      [this.chartA, this.chartB, this.chartC].forEach((r) =>
-        this.resizeObserver?.observe(r.nativeElement),
-      );
-    }
-    document.addEventListener('visibilitychange', this.onVisibility);
-  }
-
   /** Plays the "Conseil d'État expliqué simplement" card's staggered reveal once it scrolls into view. */
   private initCeCardReveal() {
     const card = this.ceLayout?.nativeElement;
@@ -5591,199 +5570,6 @@ export class HomeComponent implements OnInit, AfterViewInit {
       { threshold: 0.2 },
     );
     this.ceCardObserver.observe(card);
-  }
-
-  private initChartsOnView() {
-    if (this.chartsInitialized) return;
-    const target = this.chartA?.nativeElement;
-    if (!target || typeof IntersectionObserver === 'undefined') {
-      void this.renderCharts();
-      return;
-    }
-
-    this.chartLoadObserver = new IntersectionObserver(
-      (entries, observer) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            observer.disconnect();
-            this.chartLoadObserver = undefined;
-            void this.renderCharts();
-            break;
-          }
-        }
-      },
-      { rootMargin: '200px 0px', threshold: 0.1 },
-    );
-
-    this.chartLoadObserver.observe(target);
-  }
-
-  private async getHighcharts(): Promise<HighchartsStatic> {
-    if (this.highchartsRoot) {
-      return this.highchartsRoot;
-    }
-
-    const highchartsModule = await import('highcharts');
-    const Highcharts: HighchartsStatic =
-      (highchartsModule as unknown as { default?: HighchartsStatic }).default ??
-      (highchartsModule as unknown as HighchartsStatic);
-    this.highchartsRoot = Highcharts;
-    return Highcharts;
-  }
-
-  private async renderCharts() {
-    if (this.chartsInitialized) return;
-    this.chartsInitialized = true;
-    let Highcharts: HighchartsStatic;
-    try {
-      Highcharts = await this.getHighcharts();
-    } catch (error) {
-      this.chartsInitialized = false;
-      console.error('Failed to load Highcharts:', error);
-      return;
-    }
-    const dark = this.isDarkMode();
-    const s = { color: dark ? '#a0b0c0' : '#4b5563', fontSize: '12px', fontWeight: '600' };
-    const gridLine = dark ? 'rgba(255,255,255,.08)' : 'rgba(26,41,66,.12)';
-    // Month and quarter labels in the visitor's language (Lingala, Kikongo and Tshiluba use French dates)
-    const lang = this.i18n.activeLang();
-    const locale = ['ln', 'kg', 'ts'].includes(lang) ? 'fr' : lang;
-    let monthFmt: Intl.DateTimeFormat;
-    try {
-      monthFmt = new Intl.DateTimeFormat([locale, 'fr'], { month: 'short' });
-    } catch {
-      monthFmt = new Intl.DateTimeFormat('fr', { month: 'short' });
-    }
-    const monthLabel = (m: number) => {
-      const name = monthFmt.format(new Date(2025, m, 15));
-      return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
-    };
-    const months = [8, 9, 10, 11, 0, 1].map(monthLabel); // September to February
-    const quarters = [1, 2, 3, 4].map((n) => this.i18n.translate('home.keyFacts.quarter', { n }));
-    const daysUnit = this.i18n.translate('home.keyFacts.days');
-    const axisLine = dark ? 'rgba(255,255,255,.12)' : 'rgba(26,41,66,.2)';
-    this.charts = [
-      Highcharts.chart(this.chartA.nativeElement, {
-        chart: {
-          type: 'column',
-          backgroundColor: 'transparent',
-          height: 220,
-          spacing: [10, 10, 0, 10],
-        },
-        title: { text: undefined },
-        credits: { enabled: false },
-        legend: { enabled: false },
-        xAxis: {
-          categories: months,
-          labels: { style: s },
-          lineColor: axisLine,
-          tickColor: axisLine,
-        },
-        yAxis: {
-          title: { text: undefined },
-          labels: { style: s },
-          gridLineColor: gridLine,
-        },
-        tooltip: { backgroundColor: '#1a2942', style: { color: '#fff' }, borderColor: '#1a2942' },
-        series: [
-          {
-            type: 'column',
-            name: this.i18n.translate('home.keyFacts.cards.volume.title'),
-            data: [420, 460, 510, 470, 530, 590],
-            color: '#1F9BD9',
-            borderRadius: 4,
-          },
-        ],
-      }),
-      Highcharts.chart(this.chartB.nativeElement, {
-        chart: {
-          type: 'line',
-          backgroundColor: 'transparent',
-          height: 220,
-          spacing: [10, 10, 0, 10],
-        },
-        title: { text: undefined },
-        credits: { enabled: false },
-        legend: { enabled: false },
-        xAxis: {
-          categories: quarters,
-          labels: { style: s },
-          lineColor: axisLine,
-          tickColor: axisLine,
-        },
-        yAxis: {
-          title: { text: undefined },
-          labels: { style: s },
-          gridLineColor: gridLine,
-        },
-        tooltip: {
-          backgroundColor: '#1a2942',
-          style: { color: '#fff' },
-          borderColor: '#1a2942',
-          valueSuffix: ' ' + daysUnit,
-        },
-        series: [
-          {
-            type: 'line',
-            name: this.i18n.translate('home.keyFacts.cards.processing.title'),
-            data: [92, 84, 76, 68],
-            color: '#82BCDC',
-            marker: { radius: 4 },
-          },
-        ],
-      }),
-      Highcharts.chart(this.chartC.nativeElement, {
-        chart: {
-          type: 'pie',
-          backgroundColor: 'transparent',
-          height: 220,
-          spacing: [10, 10, 10, 10],
-        },
-        title: { text: undefined },
-        credits: { enabled: false },
-        legend: {
-          enabled: true,
-          align: 'center',
-          verticalAlign: 'bottom',
-          symbolRadius: 3,
-          itemDistance: 14,
-          labelFormat: '{name} {percentage:.0f}%',
-          itemStyle: { color: dark ? '#e4eaf0' : '#1f2937', fontWeight: '600', fontSize: '12px' },
-          itemHoverStyle: { color: dark ? '#ffffff' : '#000000' },
-        },
-        tooltip: {
-          backgroundColor: '#1a2942',
-          style: { color: '#fff' },
-          borderColor: '#1a2942',
-          pointFormat: '<b>{point.percentage:.0f}%</b>',
-        },
-        plotOptions: { pie: { innerSize: '55%', dataLabels: { enabled: false } } },
-        responsive: {
-          rules: [
-            {
-              condition: { maxWidth: 600 },
-              chartOptions: {
-                chart: { height: 240 },
-                plotOptions: { pie: { center: ['50%', '45%'], size: '90%' } },
-              },
-            },
-          ],
-        },
-        series: [
-          {
-            type: 'pie',
-            name: this.i18n.translate('home.keyFacts.cards.decisions.title'),
-            showInLegend: true,
-            data: [
-              { name: this.i18n.translate('home.keyFacts.cards.decisions.types.civil'), y: 38, color: '#1F9BD9' },
-              { name: this.i18n.translate('home.keyFacts.cards.decisions.types.public'), y: 27, color: '#4A9FFF' },
-              { name: this.i18n.translate('home.keyFacts.cards.decisions.types.labor'), y: 18, color: '#CE1126' },
-              { name: this.i18n.translate('home.keyFacts.cards.decisions.types.other'), y: 17, color: '#82BCDC' },
-            ],
-          },
-        ],
-      }),
-    ];
   }
 
   toggleTickers() {

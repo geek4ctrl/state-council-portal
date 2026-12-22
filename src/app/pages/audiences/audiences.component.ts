@@ -1,11 +1,7 @@
 import {
-  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
-  ElementRef,
   OnInit,
-  ViewChild,
   computed,
   effect,
   inject,
@@ -14,14 +10,14 @@ import {
 import { CommonModule } from '@angular/common';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { I18nService } from '../../i18n/i18n.service';
-import Highcharts from 'highcharts';
+import { LAST_SIX_MONTHS, SvgChartComponent, monthLabels, type ChartConfig } from '../../components/svg-chart/svg-chart.component';
 import { RoleExcerpt, ROLE_EXCERPTS } from './role-excerpts.data';
 import { FooterComponent } from '../../components/footer/footer.component';
 
 
 @Component({
   selector: 'app-audiences',
-  imports: [CommonModule, I18nPipe, FooterComponent],
+  imports: [CommonModule, I18nPipe, FooterComponent, SvgChartComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-wrap page-container">
@@ -227,12 +223,13 @@ import { FooterComponent } from '../../components/footer/footer.component';
                     'audiences.metrics.volume.note' | i18n
                   }}</span>
                 </div>
-                <div
-                  #monthlyVolumeChart
+                <app-svg-chart
                   class="metrics-chart"
-                  role="img"
+                  [config]="volumeChart()"
+                  [height]="230"
+                  role="figure"
                   [attr.aria-label]="'audiences.metrics.volume.aria' | i18n"
-                ></div>
+                ></app-svg-chart>
               </div>
 
               <div
@@ -248,12 +245,13 @@ import { FooterComponent } from '../../components/footer/footer.component';
                     'audiences.metrics.outcomes.note' | i18n
                   }}</span>
                 </div>
-                <div
-                  #outcomesChart
+                <app-svg-chart
                   class="metrics-chart"
-                  role="img"
+                  [config]="outcomesChart()"
+                  [height]="200"
+                  role="figure"
                   [attr.aria-label]="'audiences.metrics.outcomes.aria' | i18n"
-                ></div>
+                ></app-svg-chart>
               </div>
             </div>
           </div>
@@ -474,7 +472,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
       .metrics-chart {
         width: 100%;
-        height: 260px;
+        min-height: 260px;
       }
 
       /* Schedules Section */
@@ -1147,7 +1145,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         }
 
         .metrics-chart {
-          height: 240px;
+          min-height: 240px;
         }
 
         .document-preview {
@@ -1407,7 +1405,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         }
 
         .metrics-chart {
-          height: 220px;
+          min-height: 220px;
         }
 
         .document-card {
@@ -1556,7 +1554,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         }
 
         .metrics-chart {
-          height: 200px;
+          min-height: 200px;
         }
 
         .document-card {
@@ -1958,12 +1956,8 @@ import { FooterComponent } from '../../components/footer/footer.component';
     `,
   ],
 })
-export class AudiencesComponent implements OnInit, AfterViewInit {
-  @ViewChild('monthlyVolumeChart', { static: true })
-  monthlyVolumeChart!: ElementRef<HTMLDivElement>;
+export class AudiencesComponent implements OnInit {
 
-  @ViewChild('outcomesChart', { static: true })
-  outcomesChart!: ElementRef<HTMLDivElement>;
 
   readonly roleExcerpts: RoleExcerpt[] = ROLE_EXCERPTS;
   searchQuery = signal('');
@@ -2097,46 +2091,36 @@ export class AudiencesComponent implements OnInit, AfterViewInit {
     );
   }
 
-  private readonly destroyRef = inject(DestroyRef);
-  private chartInstances: Highcharts.Chart[] = [];
-  private resizeObserver?: ResizeObserver;
-  private themeObserver?: MutationObserver;
-  private readonly handleVisibilityChange = () => {
-    if (!document.hidden) {
-      this.reflowCharts();
-    }
-  };
 
-  private isDarkMode(): boolean {
-    return document.documentElement.getAttribute('data-theme') === 'dark';
-  }
+  /** Sample figures for the last six months; labels follow the visitor's language. */
+  protected readonly volumeChart = computed<ChartConfig>(() => ({
+    kind: 'bar',
+    categories: monthLabels(this.i18n.activeLang(), LAST_SIX_MONTHS),
+    series: [
+      {
+        name: this.i18n.translate('audiences.metrics.volume.series'),
+        data: [120, 135, 150, 142, 168, 176],
+        color: '#1F9BD9',
+      },
+    ],
+  }));
+
+  protected readonly outcomesChart = computed<ChartConfig>(() => {
+    const t = (k: string) => this.i18n.translate(`audiences.metrics.outcomes.series.${k}`);
+    return {
+      kind: 'area',
+      categories: monthLabels(this.i18n.activeLang(), LAST_SIX_MONTHS),
+      series: [
+        { name: t('rendered'), data: [54, 61, 70, 66, 78, 82], color: '#1F78B4', darkColor: '#4FC3F7' },
+        { name: t('adjourned'), data: [36, 38, 42, 40, 45, 47], color: '#5BAEE3', darkColor: '#2F86C0' },
+        { name: t('dismissed'), data: [22, 24, 26, 24, 28, 29], color: '#B5DAF1', darkColor: '#5E7D96' },
+      ],
+    };
+  });
 
   ngOnInit() {}
 
-  ngAfterViewInit() {
-    this.renderAudienceCharts();
-    this.setupChartObservers([this.monthlyVolumeChart, this.outcomesChart]);
 
-    // Watch for theme changes to re-render charts
-    this.themeObserver = new MutationObserver(() => {
-      this.chartInstances.forEach((c) => c.destroy());
-      this.chartInstances = [];
-      this.renderAudienceCharts();
-    });
-    this.themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
-
-    this.destroyRef.onDestroy(() => {
-      this.chartInstances.forEach((chart) => chart.destroy());
-      this.chartInstances = [];
-      this.themeObserver?.disconnect();
-      document.removeEventListener('visibilitychange', this.handleVisibilityChange);
-      this.resizeObserver?.disconnect();
-      this.resizeObserver = undefined;
-    });
-  }
 
   tilt(e: MouseEvent) {
     const el = e.currentTarget as HTMLElement;
@@ -2193,132 +2177,5 @@ export class AudiencesComponent implements OnInit, AfterViewInit {
       rip.remove();
       style.remove();
     }, 700);
-  }
-
-  private setupChartObservers(containers: ElementRef<HTMLDivElement>[]) {
-    if (typeof ResizeObserver !== 'undefined') {
-      this.resizeObserver = new ResizeObserver(() => this.reflowCharts());
-      containers.forEach((container) => this.resizeObserver?.observe(container.nativeElement));
-    }
-
-    document.addEventListener('visibilitychange', this.handleVisibilityChange);
-  }
-
-  private reflowCharts() {
-    this.chartInstances.forEach((chart) => chart.reflow());
-  }
-
-  private renderAudienceCharts() {
-    const dark = this.isDarkMode();
-    const axisLabelStyle = {
-      color: dark ? '#a0b0c0' : '#1F9BD9',
-      fontSize: '11px',
-    };
-    const gridLineColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(26, 41, 66, 0.08)';
-    const lineColor = dark ? 'rgba(255,255,255,0.12)' : 'rgba(26, 41, 66, 0.12)';
-    const legendColor = dark ? '#e4eaf0' : '#1a1a1a';
-
-    const months = ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'];
-
-    const volumeOptions: Highcharts.Options = {
-      chart: {
-        type: 'column',
-        backgroundColor: 'transparent',
-        height: 260,
-        spacing: [10, 10, 0, 10],
-      },
-      title: { text: undefined },
-      credits: { enabled: false },
-      legend: { enabled: false },
-      xAxis: {
-        categories: months,
-        labels: { style: axisLabelStyle },
-        lineColor,
-        tickColor: lineColor,
-      },
-      yAxis: {
-        title: { text: undefined },
-        labels: { style: axisLabelStyle },
-        gridLineColor,
-      },
-      tooltip: {
-        backgroundColor: dark ? '#243447' : '#1a1a1a',
-        style: { color: '#ffffff' },
-        borderColor: dark ? '#2d4156' : '#1a1a1a',
-      },
-      series: [
-        {
-          type: 'column',
-          name: 'Hearings',
-          data: [120, 135, 150, 142, 168, 176],
-          color: '#1F9BD9',
-          borderRadius: 4,
-        },
-      ],
-    };
-
-    const outcomesOptions: Highcharts.Options = {
-      chart: {
-        type: 'area',
-        backgroundColor: 'transparent',
-        height: 260,
-        spacing: [10, 10, 0, 10],
-      },
-      title: { text: undefined },
-      credits: { enabled: false },
-      legend: {
-        align: 'center',
-        verticalAlign: 'bottom',
-        itemStyle: { color: legendColor, fontWeight: '600' },
-      },
-      xAxis: {
-        categories: months,
-        labels: { style: axisLabelStyle },
-        lineColor,
-        tickColor: lineColor,
-      },
-      yAxis: {
-        title: { text: undefined },
-        labels: { style: axisLabelStyle },
-        gridLineColor,
-      },
-      tooltip: {
-        backgroundColor: dark ? '#243447' : '#1a1a1a',
-        style: { color: '#ffffff' },
-        borderColor: dark ? '#2d4156' : '#1a1a1a',
-        shared: true,
-      },
-      plotOptions: {
-        area: {
-          stacking: 'normal',
-          marker: { radius: 3 },
-        },
-      },
-      series: [
-        {
-          type: 'area',
-          name: 'Decisions rendered',
-          data: [54, 61, 70, 66, 78, 82],
-          color: dark ? 'rgba(79, 195, 247, 0.7)' : 'rgba(26, 41, 66, 0.7)',
-        },
-        {
-          type: 'area',
-          name: 'Adjourned',
-          data: [36, 38, 42, 40, 45, 47],
-          color: 'rgba(31, 155, 217, 0.7)',
-        },
-        {
-          type: 'area',
-          name: 'Dismissed',
-          data: [22, 24, 26, 24, 28, 29],
-          color: 'rgba(90, 113, 132, 0.7)',
-        },
-      ],
-    };
-
-    this.chartInstances = [
-      Highcharts.chart(this.monthlyVolumeChart.nativeElement, volumeOptions),
-      Highcharts.chart(this.outcomesChart.nativeElement, outcomesOptions),
-    ];
   }
 }

@@ -131,12 +131,18 @@
       "topics": {
         "title": "Themen nach Monat",
         "note": "Letzte 6 Monate",
-        "aria": "News-Themen nach Monat"
+        "aria": "News-Themen nach Monat",
+        "series": {
+          "administration": "Verwaltung",
+          "reforms": "Reformen",
+          "events": "Veranstaltungen"
+        }
       },
       "cadence": {
         "title": "Veröffentlichungsrhythmus",
         "note": "Veröffentlichte Artikel",
-        "aria": "Veröffentlichungsrhythmus nach Monat"
+        "aria": "Veröffentlichungsrhythmus nach Monat",
+        "series": "Publikationen"
       }
     },
     "videos": {
@@ -934,12 +940,18 @@
       "volume": {
         "title": "Monatliches Anhörungsvolumen",
         "note": "Letzte 6 Monate",
-        "aria": "Monatliches Anhörungsvolumen"
+        "aria": "Monatliches Anhörungsvolumen",
+        "series": "Anhörungen"
       },
       "outcomes": {
         "title": "Ergebnisse im Zeitverlauf",
         "note": "Entscheidungsmix",
-        "aria": "Ergebnisse der Anhörungen im Zeitverlauf"
+        "aria": "Ergebnisse der Anhörungen im Zeitverlauf",
+        "series": {
+          "rendered": "Ergangene Entscheidungen",
+          "adjourned": "Vertagungen",
+          "dismissed": "Streichungen"
+        }
       }
     },
     "recent": {

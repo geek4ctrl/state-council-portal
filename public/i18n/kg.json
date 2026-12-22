@@ -131,12 +131,18 @@
       "topics": {
         "title": "Mambu ya sanza",
         "note": "Sanza 6 eleki",
-        "aria": "Makambo ya bansangu na sanza"
+        "aria": "Makambo ya bansangu na sanza",
+        "series": {
+          "administration": "Administratif",
+          "reforms": "Mabongolu",
+          "events": "Mambu"
+        }
       },
       "cadence": {
         "title": "Mutindu ya kubasisa",
         "note": "Makala me basika",
-        "aria": "Mutindu ya kubasisa na sanza"
+        "aria": "Mutindu ya kubasisa na sanza",
+        "series": "Publications"
       }
     },
     "videos": {
@@ -934,12 +940,18 @@
       "volume": {
         "title": "Motango ya makikayo na sanza",
         "note": "Sanza 6 eleki",
-        "aria": "Motango ya makikayo na sanza"
+        "aria": "Motango ya makikayo na sanza",
+        "series": "Makikao"
       },
       "outcomes": {
         "title": "Matokeo na tango",
         "note": "Nsangulu ya mikano",
-        "aria": "Matokeo ya makikayo na tango"
+        "aria": "Matokeo ya makikayo na tango",
+        "series": {
+          "rendered": "Mazengolo mepesama",
+          "adjourned": "Kubalula kilumbu",
+          "dismissed": "Kukatulwa"
+        }
       }
     },
     "recent": {

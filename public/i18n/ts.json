@@ -131,12 +131,18 @@
       "topics": {
         "title": "Biena-bualu bilondeshile ngondo",
         "note": "Ngondo 6 mipita",
-        "aria": "Biena bualu bia ngumu bilondeshile ngondo"
+        "aria": "Biena bualu bia ngumu bilondeshile ngondo",
+        "series": {
+          "administration": "Bulombodi",
+          "reforms": "Mashintuluka",
+          "events": "Malu"
+        }
       },
       "cadence": {
         "title": "Dipatuka dia mikanda",
         "note": "Biena bualu bipatuka",
-        "aria": "Dipatuka dia mikanda bilondeshile ngondo"
+        "aria": "Dipatuka dia mikanda bilondeshile ngondo",
+        "series": "Publications"
       }
     },
     "videos": {
@@ -934,12 +940,18 @@
       "volume": {
         "title": "Bungi bua diumvua dia ngondo yonso",
         "note": "Ngondo 6 mipita",
-        "aria": "Bungi bua diumvua dia ngondo yonso"
+        "aria": "Bungi bua diumvua dia ngondo yonso",
+        "series": "Bisambu"
       },
       "outcomes": {
         "title": "Bipeta mu bule bua matuku",
         "note": "Dipangadika disangisha",
-        "aria": "Bipeta bia kumvua mu bule bua matuku"
+        "aria": "Bipeta bia kumvua mu bule bua matuku",
+        "series": {
+          "rendered": "Mapangadika mapatula",
+          "adjourned": "Bilekeledibwe",
+          "dismissed": "Bipidibwe"
+        }
       }
     },
     "recent": {

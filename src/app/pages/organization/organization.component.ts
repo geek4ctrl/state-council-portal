@@ -3,9 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  ElementRef,
   Input,
-  ViewChild,
   computed,
   inject,
   signal,
@@ -16,10 +14,8 @@ import { MemberService } from '../../services/members.service';
 import type { Member, MemberRole, RoleFilter } from '../../services/members.service';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { I18nService } from '../../i18n/i18n.service';
-import type { Chart, Options, SeriesOptionsType } from 'highcharts';
 import { FooterComponent } from '../../components/footer/footer.component';
 
-type HighchartsStatic = typeof import('highcharts');
 
 @Component({
   selector: 'app-organization',
@@ -2613,7 +2609,6 @@ type HighchartsStatic = typeof import('highcharts');
       :host-context([data-theme="dark"]) .rubric-card h3 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .rubric-card p,
       :host-context([data-theme="dark"]) .rubric-card li { color: #9fb0c3; }
-      :host-context([data-theme="dark"]) .highcharts-container .highcharts-background { fill: transparent; }
       /* ── Shared section titles and spacing (variables live in styles.css) ── */
       .president-title-underlined,
       .section-title,
@@ -2722,21 +2717,10 @@ export class OrganizationComponent implements AfterViewInit {
     },
   ];
 
-  @ViewChild('orgChartContainer', { static: true })
-  orgChartContainer!: ElementRef<HTMLDivElement>;
-
   private readonly destroyRef = inject(DestroyRef);
   private readonly memberService = inject(MemberService);
   private readonly i18n = inject(I18nService);
-  private chartInstance?: Chart;
-  private highchartsRoot?: HighchartsStatic;
-  private resizeObserver?: ResizeObserver;
   private scrollObserver?: IntersectionObserver;
-  private readonly handleVisibilityChange = () => {
-    if (!document.hidden) {
-      this.chartInstance?.reflow();
-    }
-  };
 
   readonly presidents = this.memberService.presidents;
   readonly advisors = this.memberService.advisors;
@@ -2752,31 +2736,6 @@ export class OrganizationComponent implements AfterViewInit {
       this.scrollObserver?.disconnect();
       this.scrollObserver = undefined;
     });
-
-    this.initHighchartsModules().then((Highcharts) => {
-      if (!Highcharts) {
-        return;
-      }
-
-      this.renderOrganizationChart(Highcharts);
-      this.setupChartObservers(this.orgChartContainer);
-      this.destroyRef.onDestroy(() => {
-        this.chartInstance?.destroy();
-        this.chartInstance = undefined;
-        document.removeEventListener('visibilitychange', this.handleVisibilityChange);
-        this.resizeObserver?.disconnect();
-        this.resizeObserver = undefined;
-      });
-    });
-  }
-
-  private setupChartObservers(container: ElementRef<HTMLDivElement>) {
-    if (typeof ResizeObserver !== 'undefined') {
-      this.resizeObserver = new ResizeObserver(() => this.chartInstance?.reflow());
-      this.resizeObserver.observe(container.nativeElement);
-    }
-
-    document.addEventListener('visibilitychange', this.handleVisibilityChange);
   }
 
   private initScrollReveal() {
@@ -2873,133 +2832,6 @@ export class OrganizationComponent implements AfterViewInit {
       rip.remove();
       style.remove();
     }, 700);
-  }
-
-  private async initHighchartsModules(): Promise<HighchartsStatic | null> {
-    if (this.highchartsRoot) {
-      return this.highchartsRoot;
-    }
-
-    const [highchartsModule, sankeyModule, organizationModule] = await Promise.all([
-      import('highcharts'),
-      import('highcharts/modules/sankey'),
-      import('highcharts/modules/organization'),
-    ]);
-
-    const Highcharts: HighchartsStatic =
-      (highchartsModule as unknown as { default?: HighchartsStatic }).default ??
-      (highchartsModule as unknown as HighchartsStatic);
-
-    const applyModule = (module: unknown) => {
-      const moduleFn =
-        typeof module === 'function'
-          ? (module as (h: HighchartsStatic) => void)
-          : typeof (module as { default?: unknown }).default === 'function'
-            ? (module as { default: (h: HighchartsStatic) => void }).default
-            : null;
-
-      if (moduleFn) {
-        moduleFn(Highcharts);
-      }
-    };
-
-    applyModule(sankeyModule);
-    applyModule(organizationModule);
-    this.highchartsRoot = Highcharts;
-    return Highcharts;
-  }
-
-  private renderOrganizationChart(Highcharts: HighchartsStatic) {
-    const t = (key: string) => this.i18n.translate(key);
-
-    const nodeFormat = '<div class="org-node-label">{point.name}</div>';
-
-    const presidentNodes = this.memberService.presidents.map((member) => ({
-      id: `president-${member.slug}`,
-      name: member.name,
-      color: '#4e6a8a',
-    }));
-
-    const advisorNodes = this.memberService.advisors.map((member) => ({
-      id: `advisor-${member.slug}`,
-      name: member.name,
-      color: '#1F9BD9',
-    }));
-
-    const presidentLinks = presidentNodes.map(
-      (node) => ['firstPresident', node.id] as [string, string],
-    );
-
-    const advisorLinks = advisorNodes.map((node, index) => {
-      const presidentNode = presidentNodes[index % Math.max(presidentNodes.length, 1)];
-      const parentId = presidentNode ? presidentNode.id : 'firstPresident';
-      return [parentId, node.id] as [string, string];
-    });
-
-    const organizationSeries = {
-      type: 'organization',
-      keys: ['from', 'to'],
-      data: [...presidentLinks, ...advisorLinks],
-      nodeWidth: 220,
-      nodePadding: 18,
-      color: '#82BCDC',
-      borderColor: '#82BCDC',
-      dataLabels: {
-        useHTML: true,
-        align: 'center',
-        verticalAlign: 'middle',
-        color: '#1a1a1a',
-        nodeFormat,
-        style: {
-          textOutline: 'none',
-          fontWeight: '600',
-          fontSize: '11px',
-          textAlign: 'center',
-        },
-      },
-      linkColor: 'rgba(26, 41, 66, 0.2)',
-      nodes: [
-        {
-          id: 'firstPresident',
-          name: t('organization.chart.nodes.firstPresident'),
-          color: '#82BCDC',
-          dataLabels: {
-            useHTML: true,
-            align: 'center',
-            verticalAlign: 'middle',
-            color: '#ffffff',
-            nodeFormat,
-            style: {
-              textOutline: 'none',
-              fontWeight: '600',
-              fontSize: '11px',
-              textAlign: 'center',
-            },
-          },
-        },
-        ...presidentNodes,
-        ...advisorNodes,
-      ],
-    } as unknown as SeriesOptionsType;
-
-    const options: Options = {
-      chart: {
-        type: 'organization',
-        backgroundColor: 'transparent',
-        height: 640,
-        spacing: [10, 10, 10, 10],
-      },
-      title: { text: undefined },
-      credits: { enabled: false },
-      tooltip: { enabled: false },
-      accessibility: {
-        enabled: true,
-        description: t('organization.chart.aria'),
-      },
-      series: [organizationSeries],
-    };
-
-    this.chartInstance = Highcharts.chart(this.orgChartContainer.nativeElement, options);
   }
 
   selectService(service: string) {
