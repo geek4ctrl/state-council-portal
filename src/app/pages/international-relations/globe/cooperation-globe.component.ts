@@ -10,6 +10,7 @@ import {
   computed,
   effect,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
@@ -115,6 +116,9 @@ export class CooperationGlobeComponent implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
+  /** ISO code of a partner country to turn to and highlight (driven by the page's list), or null. */
+  readonly focus = input<string | null>(null);
+
   readonly ready = signal(false);
   readonly unsupported = signal(false);
   readonly tooltip = signal<{ x: number; y: number; name: string } | null>(null);
@@ -139,6 +143,10 @@ export class CooperationGlobeComponent implements AfterViewInit {
   private cleanup: Array<() => void> = [];
 
   constructor() {
+    effect(() => {
+      const code = this.focus();
+      this.setFocus?.(code);
+    });
     // Keep an open tooltip in the active language.
     effect(() => {
       const names = this.countryNames();
@@ -152,6 +160,7 @@ export class CooperationGlobeComponent implements AfterViewInit {
   }
 
   private hoveredCode: string | null = null;
+  private setFocus?: (code: string | null) => void;
 
   ngAfterViewInit(): void {
     if (!this.isBrowser) return;
@@ -292,6 +301,7 @@ export class CooperationGlobeComponent implements AfterViewInit {
     const arcCurves: InstanceType<Three['QuadraticBezierCurve3']>[] = [];
     const arcMat = new THREE.LineBasicMaterial({ transparent: true, depthWrite: false });
     const arcLines: InstanceType<Three['Line']>[] = [];
+    const arcCurveByCode = new Map<string, InstanceType<Three['QuadraticBezierCurve3']>>();
     PARTNERS.forEach((p, idx) => {
       const end = partnerVecs[idx];
       const dist = homeVec.distanceTo(end);
@@ -299,6 +309,7 @@ export class CooperationGlobeComponent implements AfterViewInit {
       const mid = homeVec.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(1 + dist * 0.35);
       const curve = new THREE.QuadraticBezierCurve3(homeVec, mid, end);
       arcCurves.push(curve);
+      arcCurveByCode.set(p.code, curve);
       const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(ARC_POINTS));
       const line = new THREE.Line(geo, arcMat);
       geo.setDrawRange(0, 0);
@@ -315,6 +326,23 @@ export class CooperationGlobeComponent implements AfterViewInit {
     globe.add(travelers);
     const travelOffsets = arcCurves.map((_, i) => (i * 0.137) % 1);
 
+    // Highlight for a country chosen from the page's list: a larger dot, a pulsing ring
+    // and its arc drawn in full while the other arcs fade back.
+    const focusRingMat = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false });
+    const focusRing = new THREE.Mesh(new THREE.RingGeometry(0.035, 0.05, 40), focusRingMat);
+    const focusDotMat = new THREE.PointsMaterial({ size: 0.12, map: dotTexture, transparent: true, alphaTest: 0.3 });
+    const focusDotGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3()]);
+    const focusDot = new THREE.Points(focusDotGeo, focusDotMat);
+    const focusArcMat = new THREE.LineBasicMaterial({ transparent: true, depthWrite: false });
+    const focusArc = new THREE.Line(new THREE.BufferGeometry(), focusArcMat);
+    focusRing.visible = focusDot.visible = focusArc.visible = false;
+    globe.add(focusRing, focusDot, focusArc);
+    let focusCode: string | null = null;
+    let focusVec: InstanceType<Three['Vector3']> | null = null;
+    let steering = false;
+    let targetX = 0;
+    let targetY = 0;
+
     // Colours follow the site theme
     const applyTheme = () => {
       const pal = document.documentElement.getAttribute('data-theme') === 'dark' ? DARK : LIGHT;
@@ -325,7 +353,11 @@ export class CooperationGlobeComponent implements AfterViewInit {
       homeMat.color.setHex(pal.home);
       ringMat.color.setHex(pal.home);
       arcMat.color.setHex(pal.arc);
-      arcMat.opacity = pal.arcOpacity;
+      arcMat.opacity = focusCode ? pal.arcOpacity * 0.35 : pal.arcOpacity;
+      focusRingMat.color.setHex(pal.partner);
+      focusDotMat.color.setHex(pal.partner);
+      focusArcMat.color.setHex(pal.arc);
+      focusArcMat.opacity = 1;
       travelMat.color.setHex(pal.partner);
       glowMat.uniforms['glowColor'].value.setHex(pal.glow);
       needsRender = true;
@@ -374,14 +406,15 @@ export class CooperationGlobeComponent implements AfterViewInit {
         globe.rotation.y += dx * 0.006;
         globe.rotation.x = THREE.MathUtils.clamp(globe.rotation.x + dy * 0.004, -0.7, 0.9);
         resumeAt = performance.now() + 2500;
+        steering = false;
         this.setTooltip(null);
         needsRender = true;
-      } else if (e.pointerType === 'mouse') {
+      } else if (e.pointerType === 'mouse' && !focusCode) {
         this.pick(e, camera, globe, partnerVecs, homeVec, THREE);
       }
     };
     const onUp = (e: PointerEvent) => {
-      if (dragging && moved < 6) this.pick(e, camera, globe, partnerVecs, homeVec, THREE);
+      if (dragging && moved < 6 && !focusCode) this.pick(e, camera, globe, partnerVecs, homeVec, THREE);
       dragging = false;
       resumeAt = performance.now() + 2500;
     };
@@ -413,6 +446,7 @@ export class CooperationGlobeComponent implements AfterViewInit {
     const introStart = last;
     const INTRO_MS = 1600;
 
+    const s2 = (now: number) => (now % 2400) / 2400;
     const tick = (now: number) => {
       running = false;
       if (!visible || document.hidden) return;
@@ -425,8 +459,18 @@ export class CooperationGlobeComponent implements AfterViewInit {
       const eased = 1 - Math.pow(1 - introT, 3);
       for (const line of arcLines) line.geometry.setDrawRange(0, Math.ceil(eased * (ARC_POINTS + 1)));
 
+      // Turn smoothly toward a country chosen from the list
+      if (steering && !dragging) {
+        const k = 1 - Math.exp(-dt / 220);
+        globe.rotation.y += (targetY - globe.rotation.y) * k;
+        globe.rotation.x += (targetX - globe.rotation.x) * k;
+        if (Math.abs(targetY - globe.rotation.y) < 0.002 && Math.abs(targetX - globe.rotation.x) < 0.002) steering = false;
+        needsRender = true;
+      }
+
       if (!still) {
-        if (!dragging && now > resumeAt) globe.rotation.y += dt * 0.00004;
+        if (!dragging && !focusCode && now > resumeAt) globe.rotation.y += dt * 0.00004;
+        if (focusRing.visible) focusRing.scale.setScalar(1 + s2(now) * 1.4);
         const s = (now % 2400) / 2400;
         ring.scale.setScalar(1 + s * 1.6);
         ringMat.opacity = 0.8 * (1 - s);
@@ -444,14 +488,16 @@ export class CooperationGlobeComponent implements AfterViewInit {
         ring.scale.setScalar(1.6);
         ringMat.opacity = 0.5;
         travelers.visible = false;
+        focusRing.scale.setScalar(1.5);
       }
 
       if (needsRender) {
         renderer.render(scene, camera);
         needsRender = false;
+        if (focusCode && focusVec && !dragging) this.labelFocus(focusCode, focusVec, camera, globe);
       }
       // Keep animating unless everything is still and settled
-      if (!still || dragging || introT < 1) loop();
+      if (!still || dragging || introT < 1 || steering) loop();
     };
     const loop = () => {
       if (running) return;
@@ -462,12 +508,56 @@ export class CooperationGlobeComponent implements AfterViewInit {
     const kick = () => loop();
     canvas.addEventListener('pointermove', kick);
 
+    this.setFocus = (code: string | null) => {
+      const idx = code ? PARTNERS.findIndex((p) => p.code === code) : -1;
+      if (idx < 0) {
+        focusCode = null;
+        focusVec = null;
+        steering = false;
+        focusRing.visible = focusDot.visible = focusArc.visible = false;
+        resumeAt = performance.now() + 1500;
+        this.setTooltip(null);
+      } else {
+        const p = PARTNERS[idx];
+        focusCode = p.code;
+        focusVec = partnerVecs[idx];
+        focusRing.position.copy(focusVec);
+        focusRing.lookAt(focusVec.clone().multiplyScalar(2));
+        focusDotGeo.attributes['position'].setXYZ(0, focusVec.x, focusVec.y, focusVec.z);
+        focusDotGeo.attributes['position'].needsUpdate = true;
+        const curve = arcCurveByCode.get(p.code);
+        if (curve) {
+          focusArc.geometry.dispose();
+          focusArc.geometry = new THREE.BufferGeometry().setFromPoints(curve.getPoints(ARC_POINTS));
+        }
+        focusArc.visible = !!curve;
+        focusRing.visible = focusDot.visible = true;
+        // Turn the shortest way so the country faces the visitor
+        const TAU = Math.PI * 2;
+        let delta = (-THREE.MathUtils.degToRad(p.lon) - globe.rotation.y) % TAU;
+        if (delta > Math.PI) delta -= TAU;
+        if (delta < -Math.PI) delta += TAU;
+        targetY = globe.rotation.y + delta;
+        targetX = THREE.MathUtils.clamp(THREE.MathUtils.degToRad(p.lat), -0.7, 0.9);
+        steering = true;
+        if (reduceMotion.matches) {
+          globe.rotation.y = targetY;
+          globe.rotation.x = targetX;
+          steering = false;
+        }
+      }
+      applyTheme();
+      loop();
+    };
+
     applyTheme();
     resize();
+    this.setFocus(this.focus());
     loop();
     this.zone.run(() => this.ready.set(true));
 
     this.cleanup.push(() => {
+      this.setFocus = undefined;
       cancelAnimationFrame(frame);
       io.disconnect();
       ro.disconnect();
@@ -524,6 +614,29 @@ export class CooperationGlobeComponent implements AfterViewInit {
     } else {
       this.setTooltip(null);
     }
+  }
+
+  /** Keep the chosen country's name next to its point while it is on the near side. */
+  private labelFocus(
+    code: string,
+    vec: InstanceType<Three['Vector3']>,
+    camera: InstanceType<Three['PerspectiveCamera']>,
+    globe: InstanceType<Three['Group']>,
+  ): void {
+    const rect = this.canvasRef.nativeElement.getBoundingClientRect();
+    globe.updateMatrixWorld();
+    const world = vec.clone().applyMatrix4(globe.matrixWorld);
+    if (world.clone().normalize().dot(camera.position.clone().normalize()) < 0.15) {
+      this.setTooltip(null);
+      return;
+    }
+    const sp = world.project(camera);
+    this.hoveredCode = code;
+    this.setTooltip({
+      x: ((sp.x + 1) / 2) * rect.width,
+      y: ((1 - sp.y) / 2) * rect.height,
+      name: this.countryNames().get(code) ?? code,
+    });
   }
 
   private setTooltip(value: { x: number; y: number; name: string } | null): void {

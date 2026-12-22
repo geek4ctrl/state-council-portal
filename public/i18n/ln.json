@@ -896,7 +896,8 @@
       "legendMember": "Tribinale membre ya AHJUCAF",
       "hint": "Benda globe mpo na kobalusa yango. Tia mosapi na point mpo na komona mboka.",
       "listToggle": "Tala ba mboka {count} baninga",
-      "source": "Esika makambo euti: liste ya ba membre ya AHJUCAF,"
+      "source": "Esika makambo euti: liste ya ba membre ya AHJUCAF,",
+      "listHint": "Tyá lisapi likoló ya ekólo moko mpo na komona yango na globe."
     }
   },
   "audiences": {

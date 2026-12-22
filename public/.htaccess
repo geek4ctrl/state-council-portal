@@ -1,20 +1,27 @@
 # SPA fallback for Angular routes (e.g. /steps, /news/123)
 # Three mechanisms, from most to least preferred — whichever the host supports wins.
 
-# 1) mod_rewrite: serve index.html for any URL that is not a real file/directory
+# 1) mod_rewrite: serve real files directly, send everything else to index.html.
+#    Folders are deliberately NOT served: a folder whose name matches a page
+#    (e.g. an old /publications folder) would otherwise show an "Index of" listing
+#    on refresh instead of the page.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
+  # Old address of the special Journal officiel PDF (moved out of /publications/)
+  RewriteRule ^publications/J\.O\..*RITE\.097.*\.pdf$ /files/publications/jo-special-26-fevrier-2026-rite-097.pdf [R=301,L,NE]
+
+  RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
   RewriteRule ^ index.html [L]
 </IfModule>
 
-# 2) mod_dir FallbackResource: same effect, simpler mechanism
+# 2) mod_dir: same fallback, and no automatic "/folder" -> "/folder/" redirect,
+#    so a page address that matches a folder still reaches the app.
 <IfModule mod_dir.c>
+  DirectorySlash Off
   FallbackResource /index.html
 </IfModule>
 

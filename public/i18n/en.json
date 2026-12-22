@@ -892,7 +892,8 @@
       "legendMember": "AHJUCAF member court",
       "hint": "Drag the globe to turn it. Hover over or tap a point to see the country.",
       "listToggle": "See the {count} partner countries",
-      "source": "Source: AHJUCAF member list,"
+      "source": "Source: AHJUCAF member list,",
+      "listHint": "Hover over or tap a country to see it on the globe."
     }
   },
   "audiences": {

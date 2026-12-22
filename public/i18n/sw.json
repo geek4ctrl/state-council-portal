@@ -896,7 +896,8 @@
       "legendMember": "Mahakama mwanachama wa AHJUCAF",
       "hint": "Buruta tufe ili kulizungusha. Weka kiashiria au gusa nukta ili kuona nchi.",
       "listToggle": "Tazama nchi {count} washirika",
-      "source": "Chanzo: orodha ya wanachama wa AHJUCAF,"
+      "source": "Chanzo: orodha ya wanachama wa AHJUCAF,",
+      "listHint": "Pitisha kipanya au gusa nchi ili kuiona kwenye tufe."
     }
   },
   "audiences": {

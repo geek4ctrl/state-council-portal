@@ -1157,6 +1157,7 @@ export class PublicationsComponent {
   protected readonly publication = {
     title: 'J.O. n° spécial du 26 février 2026 - RITE.097',
     fileName: 'J.O. n° spécial du 26 février 2026_RITE.097 (1).pdf',
-    href: encodeURI('/publications/J.O. n° spécial du 26 février 2026_RITE.097 (1).pdf'),
+    // Kept out of /publications so the file folder never clashes with the page address.
+    href: '/files/publications/jo-special-26-fevrier-2026-rite-097.pdf',
   };
 }

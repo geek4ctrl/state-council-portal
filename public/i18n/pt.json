@@ -896,7 +896,8 @@
       "legendMember": "Jurisdição membro da AHJUCAF",
       "hint": "Arraste o globo para o girar. Passe o cursor ou toque num ponto para ver o país.",
       "listToggle": "Ver os {count} países parceiros",
-      "source": "Fonte: lista de membros da AHJUCAF,"
+      "source": "Fonte: lista de membros da AHJUCAF,",
+      "listHint": "Passe o cursor ou toque num país para o ver no globo."
     }
   },
   "audiences": {

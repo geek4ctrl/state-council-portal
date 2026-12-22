@@ -896,7 +896,8 @@
       "legendMember": "Mitgliedsgericht der AHJUCAF",
       "hint": "Ziehen Sie den Globus, um ihn zu drehen. Fahren Sie über einen Punkt oder tippen Sie darauf, um das Land zu sehen.",
       "listToggle": "Die {count} Partnerländer anzeigen",
-      "source": "Quelle: Mitgliederliste der AHJUCAF,"
+      "source": "Quelle: Mitgliederliste der AHJUCAF,",
+      "listHint": "Fahren Sie über ein Land oder tippen Sie darauf, um es auf dem Globus zu sehen."
     }
   },
   "audiences": {
