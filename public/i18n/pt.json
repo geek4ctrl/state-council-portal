@@ -706,7 +706,7 @@
   },
   "administrativeCourts": {
     "hero": {
-      "title": "Cortes administrativas<br>de apelacao",
+      "title": "Cortes administrativas<br>de apelação",
       "body": "Organizacao, composicao e funcionamento das Cortes administrativas de apelacao em conformidade com a lei organica."
     },
     "intro": {
@@ -1378,5 +1378,17 @@
     "backToTop": "Voltar ao topo",
     "mobileNav": "Navegação móvel",
     "breadcrumb": "Trilho de navegação"
+  },
+  "courtsMap": {
+    "title": "Uma Corte administrativa de apelação em cada província",
+    "body": "O artigo 60.º da lei orgânica prevê uma ou mais Cortes administrativas de apelação na jurisdição de cada província e na cidade de Kinshasa. O mapa ilustra esta rede prevista na lei; a jurisdição e a sede de cada Corte são fixadas por decreto.",
+    "legendHome": "Kinshasa, sede do Conselho de Estado",
+    "legendCapital": "Capital de província",
+    "hint": "Passe o cursor ou toque numa província para ver o seu nome e a sua capital.",
+    "listToggle": "Ver as 26 províncias e as suas capitais",
+    "tipHome": "Sede do Conselho de Estado",
+    "tipCapital": "Capital: {city}",
+    "tipCourt": "Corte administrativa de apelação prevista (art. 60)",
+    "credit": "Limites das províncias:"
   }
 }

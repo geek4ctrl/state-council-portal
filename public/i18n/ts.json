@@ -1379,5 +1379,17 @@
     "backToTop": "Pingana kulu",
     "mobileNav": "Njila ya telefone",
     "breadcrumb": "Njila ya kuendela"
+  },
+  "courtsMap": {
+    "title": "Tubadi tua appel tua malu a mbulamatadi mu provinse yonso",
+    "body": "Article 60 wa mukenji organique udi wamba ne: kudi Tubadi tumue anyi tuvule tua appel tua malu a mbulamatadi mu provinse yonso ne mu tshimenga tshia Kinshasa. Karte eu udi uleja mushindu udi mukenji mulongolole; muaba ne bukokeshi bua Tubadi tuonso budi bujadikibua ku décret.",
+    "legendHome": "Kinshasa, muaba wa Conseil d'État",
+    "legendCapital": "Tshimenga tshinene tshia provinse",
+    "hint": "Lenga provinse bua kumona dîna diayi ne tshimenga tshiayi tshinene.",
+    "listToggle": "Tangila provinse 26 ne bimenga biayi binene",
+    "tipHome": "Muaba wa Conseil d'État",
+    "tipCapital": "Tshimenga tshinene : {city}",
+    "tipCourt": "Tubadi tua appel tua malu a mbulamatadi (art. 60)",
+    "credit": "Mikalu ya provinse :"
   }
 }

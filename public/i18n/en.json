@@ -1374,5 +1374,17 @@
     "backToTop": "Back to top",
     "mobileNav": "Mobile navigation",
     "breadcrumb": "Breadcrumb"
+  },
+  "courtsMap": {
+    "title": "An administrative court of appeal in every province",
+    "body": "Article 60 of the organic law provides for one or more administrative courts of appeal within each province and in the city of Kinshasa. The map illustrates this network as set out in the law; the jurisdiction and seat of each court are fixed by decree.",
+    "legendHome": "Kinshasa, seat of the Council of State",
+    "legendCapital": "Provincial capital",
+    "hint": "Hover over or tap a province to see its name and capital.",
+    "listToggle": "See the 26 provinces and their capitals",
+    "tipHome": "Seat of the Council of State",
+    "tipCapital": "Capital: {city}",
+    "tipCourt": "Administrative court of appeal provided for (art. 60)",
+    "credit": "Province boundaries:"
   }
 }

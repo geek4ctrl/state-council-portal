@@ -1378,5 +1378,17 @@
     "backToTop": "Zonga likolo",
     "mobileNav": "Nzela ya telefone",
     "breadcrumb": "Nzela ya bokei"
+  },
+  "courtsMap": {
+    "title": "Tribinal ya apel ya administratif na etúká mokomoko",
+    "body": "Article 60 ya mobeko organique elobi ete Tribinal moko to mingi ya apel ya administratif ekozala na etúká mokomoko mpe na engumba Kinshasa. Karte oyo ezali kolakisa ndenge mobeko ebongisi yango; esika mpe bokonzi ya Tribinal mokomoko ekatami na décret.",
+    "legendHome": "Kinshasa, esika ya Conseil d'État",
+    "legendCapital": "Engumba-mokonzi ya etúká",
+    "hint": "Tia mosapi na etúká mpo na komona nkombo na yango mpe engumba-mokonzi na yango.",
+    "listToggle": "Tala bitúká 26 mpe bingumba-mokonzi na yango",
+    "tipHome": "Esika ya Conseil d'État",
+    "tipCapital": "Engumba-mokonzi : {city}",
+    "tipCourt": "Tribinal ya apel ya administratif (art. 60)",
+    "credit": "Bandelo ya bitúká :"
   }
 }
