@@ -3,11 +3,11 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { I18nPipe } from '../../../i18n/i18n.pipe';
 import { FooterComponent } from '../../../components/footer/footer.component';
-import { NotFoundGlobeComponent } from './not-found-globe.component';
+import { ErrorGlobeComponent } from '../error-globe.component';
 
 @Component({
   selector: 'app-not-found',
-  imports: [CommonModule, RouterLink, I18nPipe, FooterComponent, NotFoundGlobeComponent],
+  imports: [CommonModule, RouterLink, I18nPipe, FooterComponent, ErrorGlobeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-container">
@@ -15,7 +15,7 @@ import { NotFoundGlobeComponent } from './not-found-globe.component';
         <section class="error-card glass-card">
           <p class="error-code">
             <span class="visually-hidden">{{ 'errors.notFound.code' | i18n }}</span>
-            <span aria-hidden="true">4<app-not-found-globe></app-not-found-globe>4</span>
+            <span aria-hidden="true">4<app-error-globe></app-error-globe>4</span>
           </p>
           <h1 class="error-title">{{ 'errors.notFound.title' | i18n }}</h1>
           <p class="error-message">{{ 'errors.notFound.message' | i18n }}</p>

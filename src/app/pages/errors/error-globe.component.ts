@@ -8,24 +8,31 @@ import {
   PLATFORM_ID,
   ViewChild,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { KINSHASA, forEachLandDot } from '../../international-relations/globe/globe.data';
+import { KINSHASA, forEachLandDot } from '../international-relations/globe/globe.data';
 
 type Three = typeof import('three');
 
 /**
- * A small dot-globe that stands in for the "0" of "404".
- * Purely decorative: the parent keeps the real "404" text for screen readers,
- * and the plain "0" stays visible until (or unless) the globe is ready.
+ * A small decorative dot-globe for the error pages.
+ * - "digit": stands in for the "0" of "404". The plain "0" stays visible
+ *   until (or unless) the globe is ready.
+ * - "badge": a small globe above the "Error" label that rocks gently,
+ *   with Kinshasa in amber. Nothing shows if 3D is unavailable.
+ * The parent keeps the real text for screen readers.
  */
 @Component({
-  selector: 'app-not-found-globe',
+  selector: 'app-error-globe',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.badge]': "variant() === 'badge'" },
   template: `
-    <span class="zero" [class.hidden]="ready()">0</span>
+    @if (variant() === 'digit') {
+      <span class="zero" [class.hidden]="ready()">0</span>
+    }
     <canvas #canvas class="globe" [class.ready]="ready()"></canvas>
   `,
   styles: [
@@ -65,6 +72,17 @@ type Three = typeof import('three');
       .globe:active {
         cursor: grabbing;
       }
+      :host(.badge) {
+        display: block;
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 14px;
+        vertical-align: baseline;
+      }
+      :host(.badge) .globe {
+        width: 100%;
+        height: 100%;
+      }
       @media (prefers-reduced-motion: reduce) {
         .zero,
         .globe {
@@ -74,7 +92,9 @@ type Three = typeof import('three');
     `,
   ],
 })
-export class NotFoundGlobeComponent implements AfterViewInit {
+export class ErrorGlobeComponent implements AfterViewInit {
+  readonly variant = input<'digit' | 'badge'>('digit');
+
   @ViewChild('canvas', { static: true }) private canvasRef!: ElementRef<HTMLCanvasElement>;
 
   protected readonly ready = signal(false);
@@ -128,6 +148,9 @@ export class NotFoundGlobeComponent implements AfterViewInit {
   private build(THREE: Three): void {
     const canvas = this.canvasRef.nativeElement;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const badge = this.variant() === 'badge';
+    const homeColor = badge ? 0xffb347 : 0xff5a6a;
+    const baseTilt = 0.25;
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -136,7 +159,7 @@ export class NotFoundGlobeComponent implements AfterViewInit {
     camera.position.set(0, 0, 5.1);
 
     const globe = new THREE.Group();
-    globe.rotation.set(0.25, THREE.MathUtils.degToRad(-15), 0);
+    globe.rotation.set(baseTilt, THREE.MathUtils.degToRad(-15), 0);
     scene.add(globe);
 
     const toVec = (lat: number, lon: number, r = 1) => {
@@ -161,7 +184,7 @@ export class NotFoundGlobeComponent implements AfterViewInit {
 
     // Outline ring, so the globe reads as the "0" of 404.
     const ringGeo = new THREE.RingGeometry(1.03, 1.13, 96);
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0x4da3ff, transparent: true, opacity: 0.9 });
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x4da3ff, transparent: true, opacity: badge ? 0.55 : 0.9 });
     scene.add(new THREE.Mesh(ringGeo, ringMat));
 
     const landPositions: number[] = [];
@@ -184,11 +207,11 @@ export class NotFoundGlobeComponent implements AfterViewInit {
     // Kinshasa: a red dot with a soft pulse.
     const homeVec = toVec(KINSHASA.lat, KINSHASA.lon, 1.01);
     const homeGeo = new THREE.BufferGeometry().setFromPoints([homeVec]);
-    const homeMat = new THREE.PointsMaterial({ size: 0.13, color: 0xff5a6a, map: dotTexture, transparent: true, alphaTest: 0.3 });
+    const homeMat = new THREE.PointsMaterial({ size: 0.13, color: homeColor, map: dotTexture, transparent: true, alphaTest: 0.3 });
     globe.add(new THREE.Points(homeGeo, homeMat));
 
     const pulseGeo = new THREE.RingGeometry(0.06, 0.085, 32);
-    const pulseMat = new THREE.MeshBasicMaterial({ color: 0xff5a6a, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+    const pulseMat = new THREE.MeshBasicMaterial({ color: homeColor, transparent: true, side: THREE.DoubleSide, depthWrite: false });
     const pulse = new THREE.Mesh(pulseGeo, pulseMat);
     pulse.position.copy(homeVec);
     pulse.lookAt(homeVec.clone().multiplyScalar(2));
@@ -248,6 +271,10 @@ export class NotFoundGlobeComponent implements AfterViewInit {
         globe.rotation.y += dt * 0.00025 + spin;
         spin *= 0.94;
         if (Math.abs(spin) < 0.0001) spin = 0;
+        if (badge) {
+          // A slow rock, as if slightly off balance.
+          globe.rotation.z = Math.sin(now / 900) * 0.12;
+        }
       }
       const t = (now % 1800) / 1800;
       const s = still ? 1.4 : 1 + t * 1.6;
