@@ -195,7 +195,11 @@ const ORG_CHILD_SECTIONS = new Set([
 
       @media (max-width: 767px) {
         .breadcrumb-nav {
-          padding: 12px 0;
+          padding: 8px 0;
+        }
+
+        .breadcrumb-link {
+          min-height: 40px;
         }
 
         .breadcrumb-item {

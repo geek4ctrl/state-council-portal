@@ -1323,6 +1323,12 @@ type HighchartsStatic = typeof import('highcharts');
       .h-dot.on {
         transform: scaleY(1.5);
       }
+      /* Invisible touch area: the bar is only a few px tall. */
+      .h-dot::before {
+        content: '';
+        position: absolute;
+        inset: -20px -6px;
+      }
       .hdot-bar {
         position: absolute;
         inset: 0;
@@ -1705,7 +1711,7 @@ type HighchartsStatic = typeof import('highcharts');
         display: flex;
         align-items: center;
         gap: 8px;
-        font-size: 9px;
+        font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -1743,16 +1749,16 @@ type HighchartsStatic = typeof import('highcharts');
         padding: 13px 14px;
       }
       .ce-label {
-        font-size: 9px;
+        font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: #0a6cff;
       }
-      .ce-def p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: #0e1b2e; }
+      .ce-def p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: #0e1b2e; }
       .ce-def strong { font-weight: 600; }
       .ce-mission { display: flex; flex-direction: column; gap: 5px; }
-      .ce-mission-cap { font-size: 9px; font-weight: 600; color: #4a5568; text-align: center; }
+      .ce-mission-cap { font-size: 11px; font-weight: 600; color: #4a5568; text-align: center; }
       .ce-pill {
         display: flex;
         align-items: center;
@@ -1760,7 +1766,7 @@ type HighchartsStatic = typeof import('highcharts');
         gap: 4px;
         padding: 4px 11px;
         border-radius: 999px;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 600;
       }
       .ce-pill svg {
@@ -1785,8 +1791,8 @@ type HighchartsStatic = typeof import('highcharts');
         width: 20px; height: 20px; fill: none; stroke: #fff;
         stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
       }
-      .ce-text h3 { margin: 0; font-size: 13.5px; font-weight: 700; color: #0e1b2e; }
-      .ce-text p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.5; color: #3f4a5a; }
+      .ce-text h3 { margin: 0; font-size: 14.5px; font-weight: 700; color: #0e1b2e; }
+      .ce-text p { margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: #3f4a5a; }
       .ce-num { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 
       .ce-c1 { background: #e7f0ff; border-color: #cfe0ff; }
@@ -1843,6 +1849,7 @@ type HighchartsStatic = typeof import('highcharts');
       .ce-download {
         display: inline-flex;
         align-items: center;
+        min-height: 44px;
         gap: 8px;
         font-size: 0.9rem;
         font-weight: 600;
@@ -2557,6 +2564,11 @@ type HighchartsStatic = typeof import('highcharts');
         transition: all 0.3s ease;
         overflow: visible;
       }
+      .pres-dot::before {
+        content: '';
+        position: absolute;
+        inset: -14px -6px;
+      }
       .pres-dot:hover {
         transform: scale(1.3);
       }
@@ -3059,6 +3071,7 @@ type HighchartsStatic = typeof import('highcharts');
         }
         .hero-body {
           padding-left: 40px;
+          padding-right: 24px;
         }
         .hero {
           height: 410px;
@@ -4579,12 +4592,12 @@ type HighchartsStatic = typeof import('highcharts');
         }
 
         .quick-link-content h3 {
-          font-size: 0.68rem;
+          font-size: 0.85rem;
           margin-bottom: 6px;
         }
 
         .quick-link-content p {
-          font-size: 0.72rem;
+          font-size: 0.8rem;
           line-height: 1.45;
           margin-bottom: 4px;
         }
@@ -4807,7 +4820,7 @@ type HighchartsStatic = typeof import('highcharts');
         }
 
         .quick-links-section {
-          --quick-link-width: 200px;
+          --quick-link-width: 240px;
         }
 
         .quick-link-item {
@@ -4821,18 +4834,18 @@ type HighchartsStatic = typeof import('highcharts');
         }
 
         .quick-link-content h3 {
-          font-size: 0.62rem;
+          font-size: 0.85rem;
           margin-bottom: 5px;
         }
 
         .quick-link-content p {
-          font-size: 0.66rem;
+          font-size: 0.8rem;
           line-height: 1.4;
           margin-bottom: 4px;
         }
 
         .quick-link-action {
-          font-size: 0.7rem;
+          font-size: 0.75rem;
           padding: 8px 12px;
           border-radius: 999px;
           background: rgba(255, 255, 255, 0.12);
@@ -5277,7 +5290,7 @@ type HighchartsStatic = typeof import('highcharts');
       .ticker-controls { display: flex; justify-content: flex-end; margin: 0 0 10px; }
       .ticker-toggle {
         display: inline-flex; align-items: center; justify-content: center;
-        width: 36px; height: 36px; padding: 0; border-radius: 50%;
+        width: 44px; height: 44px; padding: 0; border-radius: 50%;
         border: 1.5px solid var(--btn-outline); background: transparent; color: var(--btn-outline);
         cursor: pointer; transition: background 0.2s ease, color 0.2s ease;
       }

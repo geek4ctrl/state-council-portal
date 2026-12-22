@@ -867,7 +867,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       }
 
       .document-label {
-        font-size: 0.65rem;
+        font-size: 0.72rem;
         font-weight: 700;
         letter-spacing: 0.8px;
         text-transform: uppercase;
@@ -1386,13 +1386,14 @@ import { FooterComponent } from '../../components/footer/footer.component';
         }
 
         .pagination-btn {
-          padding: 8px 12px;
-          font-size: 0.8rem;
+          min-height: 44px;
+          padding: 8px 14px;
+          font-size: 0.85rem;
         }
 
         .pagination-page {
-          min-width: 32px;
-          height: 32px;
+          min-width: 44px;
+          height: 44px;
           font-size: 0.85rem;
         }
 
@@ -1534,7 +1535,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
         }
 
         .section-subtitle {
-          font-size: 0.7rem;
+          font-size: 0.75rem;
           letter-spacing: 2px;
           margin-bottom: 35px;
           color: #1a1a1a !important;
