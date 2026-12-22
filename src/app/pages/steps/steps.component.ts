@@ -1435,6 +1435,19 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
         .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
         .report-hero-title, .appointment-hero-title, .appeal-hero-title { font-size: var(--banner-title-size); text-align: left; }
       }
+      /* ── Shared section titles and spacing (variables live in styles.css) ── */
+      .form-header h2 {
+        font-size: var(--section-title-size);
+        font-weight: var(--section-title-weight);
+        color: var(--section-title-color);
+        letter-spacing: var(--section-title-tracking);
+        line-height: var(--section-title-line);
+      }
+      .form-section {
+        padding-top: var(--section-space);
+        padding-bottom: var(--section-space);
+      }
+
       /* ── Shared card look (variables live in styles.css) ── */
       .address-card, .faq-item { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
       .address-card { padding: var(--card-padding); }

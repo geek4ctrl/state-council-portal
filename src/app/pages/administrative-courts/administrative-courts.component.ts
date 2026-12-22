@@ -200,6 +200,14 @@ const ARTICLE_NUMBERS = [60, 61, 62, 63, 64, 65, 66, 67, 68] as const;
         .hero-section .hero-overlay { width: 100%; }
         .hero-section p { margin-left: 0; margin-right: 0; }
       }
+      /* ── Shared section titles and spacing (variables live in styles.css) ── */
+      .intro-section {
+        padding-top: var(--section-space);
+      }
+      .articles-section {
+        padding-bottom: var(--section-space);
+      }
+
       /* ── Shared card look (variables live in styles.css) ── */
       .article-card, .intro-box { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
       .article-card, .intro-box { padding: var(--card-padding-lg); }

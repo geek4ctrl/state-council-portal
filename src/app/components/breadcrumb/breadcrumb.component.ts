@@ -216,7 +216,7 @@ const ORG_CHILD_SECTIONS = new Set([
       :host-context([data-theme="dark"]) .breadcrumb-nav { background: #1a2332; border-bottom-color: #2d4156; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
       :host-context([data-theme="dark"]) .breadcrumb-link { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .breadcrumb-link:hover { color: #4fc3f7; background: rgba(79,195,247,0.08); }
-      :host-context([data-theme="dark"]) .breadcrumb-separator { color: #484f58; }
+      :host-context([data-theme="dark"]) .breadcrumb-separator { color: #6b7d8e; }
       :host-context([data-theme="dark"]) .breadcrumb-current { color: #e4eaf0; background: linear-gradient(135deg, rgba(79,195,247,0.1) 0%, rgba(79,195,247,0.05) 100%); border-color: rgba(79,195,247,0.2); }
     `,
   ],

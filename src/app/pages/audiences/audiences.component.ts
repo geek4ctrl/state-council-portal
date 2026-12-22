@@ -1930,6 +1930,19 @@ import { FooterComponent } from '../../components/footer/footer.component';
         .hero-section { height: auto; min-height: var(--banner-min-height); display: flex; align-items: center; }
         .hearings-roll-hero-title { font-size: var(--banner-title-size); text-align: left; }
       }
+      /* ── Shared section titles and spacing (variables live in styles.css) ── */
+      .section-header h2 {
+        font-size: var(--section-title-size);
+        font-weight: var(--section-title-weight);
+        color: var(--section-title-color);
+        letter-spacing: var(--section-title-tracking);
+        line-height: var(--section-title-line);
+      }
+      .content-section {
+        padding-top: var(--section-space);
+        padding-bottom: var(--section-space);
+      }
+
       /* ── Shared card look (variables live in styles.css) ── */
       .document-card, .metrics-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
       .document-card, .metrics-card { padding: var(--card-padding); }

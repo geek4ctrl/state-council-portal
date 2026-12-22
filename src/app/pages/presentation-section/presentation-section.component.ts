@@ -2009,7 +2009,7 @@ type OrganisationTile = {
       :host-context([data-theme="dark"]) .procedures-sub-title { color: #81d4fa; }
       :host-context([data-theme="dark"]) .procedures-list { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .procedures-footnotes { border-top-color: #2d4156; }
-      :host-context([data-theme="dark"]) .procedures-footnotes p { color: #6b7f8f; }
+      :host-context([data-theme="dark"]) .procedures-footnotes p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .procedures-footnotes sup { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .section-photo-frame img { border-color: #2d4156; }
 
@@ -2098,6 +2098,12 @@ type OrganisationTile = {
         .presentation-hero:not(.org-hero) * { text-align: left; }
         .presentation-hero:not(.org-hero) > .container { width: 100%; }
       }
+      /* ── Shared section titles and spacing (variables live in styles.css) ── */
+      .section-body {
+        padding-top: var(--section-space);
+        padding-bottom: var(--section-space);
+      }
+
       /* ── Shared card look (variables live in styles.css) ── */
       .about-card, .leadership-photo-card { border-radius: var(--card-radius) !important; border: var(--card-border); box-shadow: var(--card-shadow); }
       .section-card { border-radius: var(--panel-radius); border: var(--card-border); box-shadow: var(--card-shadow); padding: var(--panel-padding); }
