@@ -140,7 +140,8 @@
       "related": "Related Articles",
       "share": "Share",
       "share.copied": "Link copied!",
-      "readTime": "{count} min read"
+      "readTime": "{count} min read",
+      "linkCopied": "Link copied"
     },
     "pagination": {
       "label": "News pagination",

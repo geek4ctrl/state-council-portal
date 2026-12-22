@@ -4,7 +4,7 @@ import {
   inject,
   provideBrowserGlobalErrorListeners
 } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -25,7 +25,8 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled'
       })
     ),
-    provideHttpClient(),
+    // fetch() lets requests choose a cache mode (used for translation files)
+    provideHttpClient(withFetch()),
     {
       provide: APP_INITIALIZER,
       multi: true,

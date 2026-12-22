@@ -140,7 +140,8 @@
       "related": "Makala yanayohusiana",
       "share": "Shiriki",
       "share.copied": "Kiungo kimefanikiwa!",
-      "readTime": "Dakika {count} za kusoma"
+      "readTime": "Dakika {count} za kusoma",
+      "linkCopied": "Kiungo kimenakiliwa"
     },
     "pagination": {
       "label": "Ukurasa wa habari",
