@@ -39,72 +39,123 @@
 .mobile-nav {
   position: fixed;
   left: 50%;
-  bottom: 14px;
+  /* Clear of the iPhone home indicator, should the page ever extend under it. */
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
-  background: #f3f6fb;
-  border: 1px solid rgba(60, 90, 120, 0.12);
-  border-radius: 999px;
-  padding: 8px 12px;
   display: none;
-  gap: 16px;
-  align-items: center;
-  box-shadow: 0 14px 30px rgba(24, 44, 70, 0.12);
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  /* Frosted glass: the page shows softly through the bar. */
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 12px 32px rgba(15, 35, 60, 0.16),
+    0 2px 6px rgba(15, 35, 60, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   z-index: 1200;
 }
 
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mobile-nav {
+    background: #f6f8fc;
+  }
+}
+
 .mobile-nav-item {
+  flex: 1 1 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  color: #7b85a0;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  padding: 6px 2px 8px;
+  border-radius: 999px;
+  color: #5b6678;
   text-decoration: none;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.3px;
-  min-width: 46px;
-  transition: color 0.25s ease, transform 0.25s ease;
+  letter-spacing: 0.2px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, background-color 0.3s ease;
 }
 
-.mobile-nav-item:active {
-  transform: translateY(1px);
+.mobile-nav-item:focus-visible {
+  outline: 2px solid #1f9bd9;
+  outline-offset: 1px;
 }
 
 .mobile-nav-icon {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 6px 14px rgba(24, 44, 70, 0.12);
+  border-radius: 10px;
   position: relative;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 .mobile-nav-icon svg {
-  width: 16px;
-  height: 16px;
+  width: 19px;
+  height: 19px;
 }
 
+.mobile-nav-item:active .mobile-nav-icon {
+  transform: scale(0.9);
+}
+
+/* The page you're on: a soft pill, a glowing blue tile that pops in,
+   and a short line in the colours of the flag under its label. */
 .mobile-nav-item.active {
-  color: #7b85a0;
+  color: #0f5e9c;
+  font-weight: 700;
+  background: rgba(31, 155, 217, 0.1);
 }
 
 .mobile-nav-item.active .mobile-nav-icon {
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 6px 14px rgba(24, 44, 70, 0.12);
+  color: #fff;
+  background: linear-gradient(135deg, #3cb5ef, #1479c9);
+  box-shadow:
+    0 6px 14px rgba(20, 121, 201, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  animation: navPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+.mobile-nav-item.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #00a3e0 0 55%, #fcd116 55% 68%, #ce1021 68% 100%);
+  transform: translateX(-50%);
+  animation: navLine 0.4s ease 0.1s both;
+}
 
+@keyframes navPop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
 
+@keyframes navLine {
+  from { width: 0; opacity: 0; }
+  to { width: 18px; opacity: 1; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav,
   .mobile-nav-item,
   .mobile-nav-icon,
-  .mobile-nav-label {
+  .mobile-nav-label,
+  .mobile-nav-item::after {
     animation: none !important;
     transition: none !important;
   }
@@ -161,8 +212,7 @@
 
   .mobile-nav {
     display: flex;
-    width: min(90vw, 460px);
-    justify-content: space-between;
+    width: min(92vw, 440px);
   }
 }
 
@@ -174,25 +224,36 @@
 
 /* Dark mode for mobile nav */
 :host-context([data-theme="dark"]) .mobile-nav {
-  background: #1a2332;
-  border-color: #2d4156;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+  background: rgba(20, 30, 46, 0.74);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :host-context([data-theme="dark"]) .mobile-nav {
+    background: #1a2332;
+  }
 }
 
 :host-context([data-theme="dark"]) .mobile-nav-item {
-  color: #9fb0c3;
-}
-
-:host-context([data-theme="dark"]) .mobile-nav-icon {
-  background: #243447;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  color: #b4c2d1;
 }
 
 :host-context([data-theme="dark"]) .mobile-nav-item.active {
-  color: #4fc3f7;
+  color: #8fd8fb;
+  background: rgba(79, 195, 247, 0.12);
 }
 
 :host-context([data-theme="dark"]) .mobile-nav-item.active .mobile-nav-icon {
-  background: #2a3d52;
-  box-shadow: 0 6px 14px rgba(79, 195, 247, 0.15);
+  color: #0b1626;
+  background: linear-gradient(135deg, #7fd6fb, #2fa8e0);
+  box-shadow:
+    0 6px 14px rgba(47, 168, 224, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+:host-context([data-theme="dark"]) .mobile-nav-item:focus-visible {
+  outline-color: #4fc3f7;
 }

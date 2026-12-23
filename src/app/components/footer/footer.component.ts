@@ -413,6 +413,13 @@ import { CommonModule } from '@angular/common';
           justify-content: center;
         }
       }
+      /* Room under the last line for the floating bottom bar on phones
+         (!important: styles.css zeroes this padding with !important). */
+      @media (max-width: 768px) {
+        .footer-bottom {
+          padding-bottom: calc(20px + 84px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+      }
       @media (max-width: 480px) {
         .footer-inner {
           padding: 0 24px;
