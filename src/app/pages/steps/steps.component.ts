@@ -360,7 +360,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
               </div>
 
               <!-- Collapsible FAQs -->
-              <div class="faqs-section">
+              <div class="faqs-section" id="faqs">
                 <div class="form-header">
                   <div class="form-header-line anim-line"></div>
                   <h2 class="anim-up">{{ 'faqs.title' | i18n }}</h2>

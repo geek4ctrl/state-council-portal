@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { DECISIONS } from './decisions.data';
@@ -1053,6 +1054,11 @@ export class PublicationsComponent {
   protected readonly pageSizeOptions = [10, 20, 30, 40, 50];
 
   constructor() {
+    // ?tab=decisions or ?tab=publications opens that tab (used by the footer links).
+    inject(ActivatedRoute).queryParamMap.subscribe((params) => {
+      const tab = params.get('tab');
+      if (tab === 'publications' || tab === 'decisions') this.activeTab.set(tab);
+    });
     effect(() => {
       // Reset to first page when search, sort, or page size changes
       this.searchQuery();
