@@ -6,10 +6,11 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
 import { DECISIONS } from './decisions.data';
 
 import { DocIconComponent } from '../../components/doc-icon/doc-icon.component';
+import { EmptyGlassComponent } from '../../components/empty-glass/empty-glass.component';
 @Component({
   selector: 'app-publications',
   standalone: true,
-  imports: [DocIconComponent, CommonModule, I18nPipe, FooterComponent],
+  imports: [DocIconComponent, EmptyGlassComponent, CommonModule, I18nPipe, FooterComponent],
   template: `
     <div class="page-container">
       <section class="hero-section">
@@ -153,6 +154,18 @@ import { DocIconComponent } from '../../components/doc-icon/doc-icon.component';
                 {{ filteredDecisions().length }} {{ 'publications.decisions.results' | i18n }}
               </p>
 
+              @if (filteredDecisions().length === 0) {
+                <!-- A search with no match: the count above already announces "0". -->
+                <div class="decisions-empty decisions-nomatch">
+                  <app-empty-glass />
+                  <h3>{{ 'header.search.noResults' | i18n }}</h3>
+                  <p class="nomatch-query">« {{ searchQuery() }} »</p>
+                  <button type="button" class="nomatch-clear" (click)="searchQuery.set('')">
+                    {{ 'publications.decisions.clearSearch' | i18n }}
+                  </button>
+                </div>
+              }
+
               <div class="decisions-grid">
                 @for (decision of paginatedDecisions(); track decision.fileName) {
                   <article class="decision-card">
@@ -231,6 +244,7 @@ import { DocIconComponent } from '../../components/doc-icon/doc-icon.component';
               }
             } @else {
               <div class="decisions-empty" role="status" aria-live="polite">
+                <app-empty-glass />
                 <h3>{{ 'publications.decisions.empty.title' | i18n }}</h3>
                 <p>{{ 'publications.decisions.empty.body' | i18n }}</p>
               </div>
@@ -499,6 +513,36 @@ import { DocIconComponent } from '../../components/doc-icon/doc-icon.component';
         font-size: 0.9rem;
         color: #666;
         line-height: 1.6;
+      }
+
+      .nomatch-query {
+        font-weight: 600;
+        color: #1a2942;
+        word-break: break-word;
+      }
+
+      .nomatch-clear {
+        margin-top: 18px;
+        padding: 9px 18px;
+        border: 1px solid rgba(20, 111, 163, 0.35);
+        border-radius: 999px;
+        background: transparent;
+        color: #146fa3;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .nomatch-clear:hover {
+        background: rgba(20, 111, 163, 0.08);
+        border-color: #146fa3;
+      }
+
+      .nomatch-clear:focus-visible {
+        outline: 2px solid #1f9bd9;
+        outline-offset: 2px;
       }
 
       /* Decisions Controls */
@@ -1065,6 +1109,9 @@ import { DocIconComponent } from '../../components/doc-icon/doc-icon.component';
       :host-context([data-theme="dark"]) .decisions-empty { background: #243447; border-color: rgba(240,246,252,0.1); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .decisions-empty h3 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .decisions-empty p { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .decisions-empty .nomatch-query { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .nomatch-clear { color: #4fc3f7; border-color: rgba(79,195,247,0.4); }
+      :host-context([data-theme="dark"]) .nomatch-clear:hover { background: rgba(79,195,247,0.1); border-color: #4fc3f7; }
       :host-context([data-theme="dark"]) .decision-card { background: #243447; border-color: rgba(79, 195, 247, 0.1); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .decision-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
       :host-context([data-theme="dark"]) .decision-info h3 { color: #e4eaf0; }
