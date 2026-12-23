@@ -2631,7 +2631,7 @@ interface PresidentSlide {
         overflow: hidden;
         margin: 55px 0 44px;
         padding-bottom: 20px;
-        min-height: 420px;
+        min-height: 450px;
       }
       .nl-track {
         display: flex;
@@ -2684,8 +2684,8 @@ interface PresidentSlide {
         box-shadow:
           0 1px 2px rgba(15, 35, 60, 0.04),
           0 10px 26px rgba(15, 35, 60, 0.08);
-        height: 384px;
-        flex: 0 0 290px;
+        height: 420px;
+        flex: 0 0 300px;
         transition:
           transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
           box-shadow 0.35s ease,
@@ -2709,7 +2709,7 @@ interface PresidentSlide {
       .nl-img-wrap {
         position: relative;
         width: 100%;
-        height: 196px;
+        height: 230px;
         flex-shrink: 0;
         overflow: hidden;
         background: #e8eef5;
