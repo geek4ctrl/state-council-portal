@@ -371,13 +371,15 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
                       <button
                         type="button"
                         class="faq-question"
+                        [attr.aria-expanded]="openFaqId() === id"
                         (click)="toggleFaq(id)"
                         (mousemove)="mag($event)"
                         (mouseleave)="magOut($event)"
                       >
                         <span>{{ 'faqs.items.' + id + '.question' | i18n }}</span>
-                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <polyline points="6 9 12 15 18 9"></polyline>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                          <line class="faq-arm faq-arm-l" x1="6" y1="9" x2="12" y2="15"></line>
+                          <line class="faq-arm faq-arm-r" x1="12" y1="15" x2="18" y2="9"></line>
                         </svg>
                       </button>
                       <div class="faq-answer">
@@ -1019,11 +1021,28 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       width: 18px;
       height: 18px;
       flex-shrink: 0;
-      transition: transform 0.3s ease;
       color: var(--accent-text);
     }
-    .faq-item.open .faq-chevron {
-      transform: rotate(180deg);
+    /* Closed: a down chevron. Open: both arms level out into a minus sign. */
+    .faq-arm {
+      transform-box: view-box;
+    }
+    .faq-arm-l {
+      transform-origin: 9px 12px;
+    }
+    .faq-arm-r {
+      transform-origin: 15px 12px;
+    }
+    .faq-item.open .faq-arm-l {
+      transform: translateY(0) scaleX(0.75) rotate(-45deg);
+    }
+    .faq-item.open .faq-arm-r {
+      transform: translateY(0) scaleX(0.75) rotate(45deg);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .faq-arm {
+        transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
     }
     .faq-answer {
       max-height: 0;
