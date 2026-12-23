@@ -342,6 +342,7 @@ interface PresidentSlide {
           <p class="sec-sub anim-up a-d1">{{ 'home.offer.subtitle' | i18n }}</p>
           <div #offerGrid class="offer-grid">
             <div class="o-card" style="--i:0">
+              <span class="o-num" aria-hidden="true">01</span>
               <div class="o-card-header">
                 <div class="o-icon">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8V5.8z" /><path class="oi-star" pathLength="1" d="M12 7.6l1.3 2.6 2.8.4-2 2 .5 2.8L12 14.1l-2.6 1.3.5-2.8-2-2 2.8-.4z" /></svg>
@@ -351,6 +352,7 @@ interface PresidentSlide {
               <p>{{ 'home.offer.cards.1.body' | i18n }}</p>
             </div>
             <div class="o-card" style="--i:1">
+              <span class="o-num" aria-hidden="true">02</span>
               <div class="o-card-header">
                 <div class="o-icon">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M2.5 5.5c3-1.1 6.2-.8 9.5 1.2v13c-3.3-2-6.5-2.3-9.5-1.2z" /><path class="oi-page" pathLength="1" d="M21.5 5.5c-3-1.1-6.2-.8-9.5 1.2v13c3.3-2 6.5-2.3 9.5-1.2z" /></svg>
@@ -360,6 +362,7 @@ interface PresidentSlide {
               <p>{{ 'home.offer.cards.2.body' | i18n }}</p>
             </div>
             <div class="o-card" style="--i:2">
+              <span class="o-num" aria-hidden="true">03</span>
               <div class="o-card-header">
                 <div class="o-icon">
                   <svg class="oi-medal" viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="9" r="5.5" /><circle pathLength="1" cx="12" cy="9" r="2.2" /><path pathLength="1" d="M8.6 13.3L7 21.5l5-2.6 5 2.6-1.6-8.2" /></svg>
@@ -369,6 +372,7 @@ interface PresidentSlide {
               <p>{{ 'home.offer.cards.3.body' | i18n }}</p>
             </div>
             <div class="o-card" style="--i:3">
+              <span class="o-num" aria-hidden="true">04</span>
               <div class="o-card-header">
                 <div class="o-icon">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="12" r="9" /><path pathLength="1" d="M3 12h18" /><path pathLength="1" d="M4.6 7.5h14.8M4.6 16.5h14.8" /><path class="oi-meridian" pathLength="1" d="M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z" /></svg>
@@ -1850,7 +1854,8 @@ interface PresidentSlide {
         overflow: hidden;
       }
       .offer-section .sec-sub {
-        color: #1a1a1a;
+        color: #4a5a6e;
+        max-width: 720px;
       }
       .offer-section .sec-line {
         background: linear-gradient(90deg, #82BCDC, #1F9BD9);
@@ -1888,14 +1893,17 @@ interface PresidentSlide {
         margin: 0 auto;
         align-items: stretch;
       }
+      /* The site's blue: --oc for the icon and bar, --oc-soft for the icon's tile. */
       .o-card {
+        --oc: var(--accent-text);
+        --oc-soft: rgba(31, 155, 217, 0.12);
         display: flex;
         flex-direction: column;
         height: 100%;
         background: #fff;
-        padding: 24px 28px;
+        padding: 28px 26px 26px;
         border-radius: var(--radius-md);
-        gap: 12px;
+        gap: 14px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         transition:
           box-shadow 0.3s ease,
@@ -1904,89 +1912,92 @@ interface PresidentSlide {
         min-height: 160px;
         position: relative;
         overflow: hidden;
+        isolation: isolate;
       }
+      /* A bar in the card's colour slides across the top on hover. */
       .o-card::before {
         content: '';
         position: absolute;
-        inset: -2px;
-        border-radius: var(--radius-md);
-        padding: 2px;
-        background: linear-gradient(
-          135deg,
-          rgba(0, 127, 255, 0.3),
-          rgba(0, 127, 255, 0.1),
-          rgba(0, 127, 255, 0.3)
-        );
-        -webkit-mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        opacity: 0;
-        transition: opacity 0.3s ease;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 3px;
+        background: var(--oc);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       }
+      /* A soft wash of the card's colour from the top corner. */
       .o-card::after {
         content: '';
         position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: conic-gradient(
-          from 0deg at 50% 50%,
-          transparent 0deg,
-          rgba(0, 127, 255, 0.15) 90deg,
-          transparent 180deg,
-          rgba(0, 127, 255, 0.15) 270deg,
-          transparent 360deg
-        );
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        animation: cardRotateLight 4s linear infinite;
+        top: -60px;
+        right: -60px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--oc-soft), transparent 70%);
+        opacity: 0.6;
+        z-index: -1;
         pointer-events: none;
-      }
-      @keyframes cardRotateLight {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
+        transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .o-card:hover::before {
-        opacity: 1;
+        transform: scaleX(1);
       }
       .o-card:hover::after {
         opacity: 1;
+        transform: scale(1.25);
       }
       .o-card:hover {
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        transform: translateY(-4px);
+        border-color: color-mix(in srgb, var(--oc) 28%, transparent);
+      }
+      .o-num {
+        position: absolute;
+        top: 18px;
+        right: 22px;
+        font-size: 2.6rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: rgba(15, 35, 60, 0.06);
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+        transition: color 0.35s ease;
+      }
+      .o-card:hover .o-num {
+        color: color-mix(in srgb, var(--oc) 22%, transparent);
       }
       .o-card-header {
         display: flex;
-        align-items: center;
-        gap: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
         position: relative;
         z-index: 1;
       }
       .o-icon {
         flex-shrink: 0;
-        width: 56px;
-        height: 56px;
-        border-radius: var(--radius-md);
-        background: linear-gradient(135deg, rgba(0, 127, 255, 0.2), rgba(0, 127, 255, 0.04));
-        color: var(--accent-text);
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        background: var(--oc-soft);
+        color: var(--oc);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--oc) 14%, transparent);
         display: flex;
         align-items: center;
         justify-content: center;
         transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
+          background-color 0.35s ease,
+          color 0.35s ease,
+          box-shadow 0.35s ease,
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .o-card:hover .o-icon {
-        transform: scale(1.1);
-        box-shadow: 0 8px 20px rgba(0, 127, 255, 0.3);
+        background: var(--oc);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -6px color-mix(in srgb, var(--oc) 60%, transparent);
       }
 
       /* Each icon draws its strokes in as its card scrolls into view, card after card
@@ -2058,20 +2069,21 @@ interface PresidentSlide {
         stroke-linejoin: round;
       }
       .o-card h3 {
-        font-size: 1rem;
-        font-weight: 700;
-        color: #1a1a1a;
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: #10233d;
         margin: 0;
         line-height: 1.3;
-        flex: 1;
+        letter-spacing: -0.005em;
+        padding-right: 40px;
         position: relative;
         z-index: 1;
       }
       .o-card p {
         flex: 1;
-        font-size: 0.875rem;
-        color: #6b7280;
-        line-height: 1.6;
+        font-size: 0.9rem;
+        color: #5b6b80;
+        line-height: 1.65;
         margin: 0;
         position: relative;
         z-index: 1;
@@ -5335,6 +5347,9 @@ interface PresidentSlide {
       :host-context([data-theme="dark"]) .o-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
       :host-context([data-theme="dark"]) .o-card h3 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .o-card p { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .o-card { --oc-soft: rgba(79, 195, 247, 0.14); }
+      :host-context([data-theme="dark"]) .o-num { color: rgba(255, 255, 255, 0.06); }
+      :host-context([data-theme="dark"]) .o-card:hover .o-icon { color: #0b1626; }
 
       /* Expertise */
       :host-context([data-theme="dark"]) .exp-section .sec-sub { color: #9fb0c3; }
