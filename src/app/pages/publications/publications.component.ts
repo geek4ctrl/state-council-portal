@@ -5,10 +5,11 @@ import { FooterComponent } from '../../components/footer/footer.component';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { DECISIONS } from './decisions.data';
 
+import { DocIconComponent } from '../../components/doc-icon/doc-icon.component';
 @Component({
   selector: 'app-publications',
   standalone: true,
-  imports: [CommonModule, I18nPipe, FooterComponent],
+  imports: [DocIconComponent, CommonModule, I18nPipe, FooterComponent],
   template: `
     <div class="page-container">
       <section class="hero-section">
@@ -91,7 +92,7 @@ import { DECISIONS } from './decisions.data';
           @if (activeTab() === 'decisions') {
             @if (decisions.length > 0) {
               <div class="decisions-controls">
-                <div class="decisions-search">
+                <div class="decisions-search" [class.typing-a]="searchQuery().length % 2 === 1" [class.typing-b]="searchQuery().length > 0 && searchQuery().length % 2 === 0">
                   <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="8" />
                     <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -111,8 +112,8 @@ import { DECISIONS } from './decisions.data';
                       [attr.aria-label]="'publications.decisions.clearSearch' | i18n"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="18" y1="6" x2="6" y2="18" />
-                        <line x1="6" y1="6" x2="18" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" pathLength="1" />
+                        <line x1="18" y1="6" x2="6" y2="18" pathLength="1" />
                       </svg>
                     </button>
                   }
@@ -156,13 +157,7 @@ import { DECISIONS } from './decisions.data';
                 @for (decision of paginatedDecisions(); track decision.fileName) {
                   <article class="decision-card">
                     <div class="decision-preview">
-                      <svg class="docx-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M38 8H16a4 4 0 0 0-4 4v40a4 4 0 0 0 4 4h32a4 4 0 0 0 4-4V24L38 8z" />
-                        <polyline points="38 8 38 24 52 24" />
-                        <line x1="20" y1="36" x2="44" y2="36" />
-                        <line x1="20" y1="42" x2="44" y2="42" />
-                        <line x1="20" y1="48" x2="34" y2="48" />
-                      </svg>
+                      <app-doc-icon class="docx-icon" />
                       <span class="decision-label">{{ decision.label }}</span>
                     </div>
                     <div class="decision-info">
@@ -577,6 +572,96 @@ import { DECISIONS } from './decisions.data';
         height: 16px;
       }
 
+      /* Only our own clear button, not the browser's built-in one as well */
+      .decisions-search input::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
+        display: none;
+      }
+
+      /* Search: the glass tilts on focus and wiggles with each keystroke; the clear button draws in */
+      .decisions-search .search-icon {
+        transform-origin: 45% 45%;
+      }
+
+      .decisions-search:focus-within .search-icon {
+        color: var(--accent-text);
+      }
+
+      .clear-search svg line {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .decisions-search .search-icon {
+          transition: rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+        }
+
+        .decisions-search:focus-within .search-icon {
+          rotate: -14deg;
+          scale: 1.06;
+        }
+
+        .decisions-search.typing-a:focus-within .search-icon {
+          animation: searchWiggleA 0.4s ease;
+        }
+
+        .decisions-search.typing-b:focus-within .search-icon {
+          animation: searchWiggleB 0.4s ease;
+        }
+
+        .clear-search {
+          animation: clearPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        .clear-search svg {
+          transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .clear-search:hover svg,
+        .clear-search:focus-visible svg {
+          transform: rotate(90deg);
+        }
+
+        .clear-search svg line {
+          animation: clearDraw 0.22s cubic-bezier(0.65, 0, 0.35, 1) both;
+        }
+
+        .clear-search svg line:nth-child(1) {
+          animation-delay: 0.08s;
+        }
+
+        .clear-search svg line:nth-child(2) {
+          animation-delay: 0.2s;
+        }
+      }
+
+      /* Two identical wiggles: switching between them on each keystroke replays it */
+      @keyframes searchWiggleA {
+        0% { rotate: -14deg; scale: 1.06; }
+        35% { rotate: -24deg; scale: 1.12; }
+        70% { rotate: -8deg; scale: 1.06; }
+        100% { rotate: -14deg; scale: 1.06; }
+      }
+
+      @keyframes searchWiggleB {
+        0% { rotate: -14deg; scale: 1.06; }
+        35% { rotate: -24deg; scale: 1.12; }
+        70% { rotate: -8deg; scale: 1.06; }
+        100% { rotate: -14deg; scale: 1.06; }
+      }
+
+      @keyframes clearPop {
+        from { opacity: 0; scale: 0.5; }
+        to { opacity: 1; scale: 1; }
+      }
+
+      @keyframes clearDraw {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+      }
+
       .clear-search:hover {
         background: rgba(26, 41, 66, 0.08);
         color: #1a2942;
@@ -988,6 +1073,7 @@ import { DECISIONS } from './decisions.data';
       :host-context([data-theme="dark"]) .decisions-search input { background: #243447; border-color: rgba(240,246,252,0.15); color: #e4eaf0; }
       :host-context([data-theme="dark"]) .decisions-search input::placeholder { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .decisions-search .search-icon { color: #9fb0c3; }
+      :host-context([data-theme="dark"]) .decisions-search:focus-within .search-icon { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .clear-search { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .clear-search:hover { background: rgba(240,246,252,0.08); color: #e4eaf0; }
       :host-context([data-theme="dark"]) .decisions-sort label { color: #b0c4d4; }

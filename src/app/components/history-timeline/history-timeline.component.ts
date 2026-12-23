@@ -190,6 +190,34 @@ let nextId = 0;
         border-color: var(--ht-blue);
         background: var(--ht-blue);
       }
+      /* The dot pops and sends out a ring when the line reaches it (only while live,
+         so a timeline shown complete from the start stays still). */
+      .ht-dot::after {
+        content: '';
+        position: absolute;
+        inset: -1.5px;
+        border-radius: 50%;
+        border: 1.5px solid var(--ht-blue);
+        opacity: 0;
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .ht.live .ht-marker.on .ht-dot {
+          animation: htDotPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .ht.live .ht-marker.on .ht-dot::after {
+          animation: htDotRing 0.8s ease-out;
+        }
+      }
+      @keyframes htDotPop {
+        0% { scale: 1; }
+        40% { scale: 1.7; }
+        100% { scale: 1; }
+      }
+      @keyframes htDotRing {
+        0% { opacity: 0.7; scale: 1; }
+        100% { opacity: 0; scale: 3.2; }
+      }
       .ht-stem {
         width: 1.5px;
         height: var(--ht-stem);

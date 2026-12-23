@@ -141,6 +141,18 @@ export class App implements AfterViewInit {
     main?.scrollIntoView();
   }
 
+  /** A tap on the bottom bar: scroll up, and if the tile is the page you are already
+   *  on, replay its icon's move (a new page plays it by becoming the active tile). */
+  onMobileNavTap(event: MouseEvent): void {
+    this.scrollToTop();
+    const item = event.currentTarget as HTMLElement | null;
+    if (!item?.classList.contains('active')) return;
+    // Switching the animations off for one frame of layout restarts them.
+    item.classList.add('mn-replay');
+    void item.offsetWidth;
+    item.classList.remove('mn-replay');
+  }
+
   scrollToTop(): void {
     // Wait for route change to complete before scrolling
     setTimeout(() => {
