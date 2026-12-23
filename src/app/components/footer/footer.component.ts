@@ -357,6 +357,29 @@ import { CommonModule } from '@angular/common';
         width: 16px;
         height: 16px;
       }
+      /* A quick springy tilt as the tile lifts; the two icons lean opposite ways. */
+      @media (prefers-reduced-motion: no-preference) {
+        .social-icon:hover svg,
+        .social-icon:focus-visible svg {
+          animation: socialTilt 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .social-icon:nth-child(2):hover svg,
+        .social-icon:nth-child(2):focus-visible svg {
+          animation-name: socialTiltR;
+        }
+      }
+      @keyframes socialTilt {
+        0%, 100% { rotate: 0deg; scale: 1; }
+        30% { rotate: -14deg; scale: 1.15; }
+        60% { rotate: 6deg; }
+        80% { rotate: -2deg; }
+      }
+      @keyframes socialTiltR {
+        0%, 100% { rotate: 0deg; scale: 1; }
+        30% { rotate: 14deg; scale: 1.15; }
+        60% { rotate: -6deg; }
+        80% { rotate: 2deg; }
+      }
 
       /* Bottom Bar */
       .footer-bottom {
