@@ -39,7 +39,8 @@
 .mobile-nav {
   position: fixed;
   left: 50%;
-  bottom: 14px;
+  /* Clear of the iPhone home indicator, should the page ever extend under it. */
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   background: #f3f6fb;
   border: 1px solid rgba(60, 90, 120, 0.12);
@@ -57,7 +58,8 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  color: #7b85a0;
+  position: relative;
+  color: #4b5568;
   text-decoration: none;
   font-size: 0.72rem;
   font-weight: 600;
@@ -88,13 +90,28 @@
   height: 16px;
 }
 
+/* The page you're on: a blue tile, a darker label and a short bar under it. */
 .mobile-nav-item.active {
-  color: #7b85a0;
+  color: #135f9a;
 }
 
 .mobile-nav-item.active .mobile-nav-icon {
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 6px 14px rgba(24, 44, 70, 0.12);
+  background: #1f9bd9;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(31, 155, 217, 0.35);
+  transform: translateY(-1px);
+}
+
+.mobile-nav-item.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: #1f9bd9;
+  transform: translateX(-50%);
 }
 
 
@@ -180,7 +197,7 @@
 }
 
 :host-context([data-theme="dark"]) .mobile-nav-item {
-  color: #9fb0c3;
+  color: #b4c2d1;
 }
 
 :host-context([data-theme="dark"]) .mobile-nav-icon {
@@ -193,6 +210,11 @@
 }
 
 :host-context([data-theme="dark"]) .mobile-nav-item.active .mobile-nav-icon {
-  background: #2a3d52;
-  box-shadow: 0 6px 14px rgba(79, 195, 247, 0.15);
+  background: #4fc3f7;
+  color: #0f1a2a;
+  box-shadow: 0 6px 14px rgba(79, 195, 247, 0.25);
+}
+
+:host-context([data-theme="dark"]) .mobile-nav-item.active::after {
+  background: #4fc3f7;
 }
