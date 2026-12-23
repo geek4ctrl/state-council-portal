@@ -49,8 +49,8 @@ import { CommonModule } from '@angular/common';
               <h2>{{ 'footer.quickLinks.title' | i18n }}</h2>
               <ul>
                 <li><a routerLink="/presentation">{{ 'footer.quickLinks.about' | i18n }}</a></li>
-                <li><a routerLink="/judges">{{ 'footer.quickLinks.jurisprudence' | i18n }}</a></li>
-                <li><a routerLink="/steps">{{ 'footer.quickLinks.filing' | i18n }}</a></li>
+                <li><a routerLink="/publications" [queryParams]="{ tab: 'decisions' }">{{ 'footer.quickLinks.jurisprudence' | i18n }}</a></li>
+                <li><a routerLink="/steps" [queryParams]="{ tab: 'appeal' }">{{ 'footer.quickLinks.filing' | i18n }}</a></li>
                 <li><a routerLink="/news">{{ 'footer.quickLinks.news' | i18n }}</a></li>
                 <li><a routerLink="/publications">{{ 'footer.quickLinks.publications' | i18n }}</a></li>
               </ul>
@@ -61,10 +61,10 @@ import { CommonModule } from '@angular/common';
               <h2>{{ 'footer.resources.title' | i18n }}</h2>
               <ul>
                 <li><a routerLink="/publications">{{ 'footer.resources.legalDocs' | i18n }}</a></li>
-                <li><a routerLink="/news">{{ 'footer.resources.decisions' | i18n }}</a></li>
-                <li><a routerLink="/news">{{ 'footer.resources.reports' | i18n }}</a></li>
-                <li><a routerLink="/steps">{{ 'footer.resources.faqs' | i18n }}</a></li>
-                <li><a routerLink="/appointment">{{ 'footer.resources.appointment' | i18n }}</a></li>
+                <li><a routerLink="/publications" [queryParams]="{ tab: 'decisions' }">{{ 'footer.resources.decisions' | i18n }}</a></li>
+                <li><a routerLink="/publications" [queryParams]="{ tab: 'publications' }">{{ 'footer.resources.reports' | i18n }}</a></li>
+                <li><a routerLink="/steps" [queryParams]="{ tab: 'appeal' }" fragment="faqs">{{ 'footer.resources.faqs' | i18n }}</a></li>
+                <li><a routerLink="/steps" [queryParams]="{ tab: 'appointment' }">{{ 'footer.resources.appointment' | i18n }}</a></li>
               </ul>
             </div>
 
@@ -97,7 +97,7 @@ import { CommonModule } from '@angular/common';
       <div class="footer-bottom">
         <div class="footer-inner">
           <div class="footer-bottom-content">
-            <p class="copyright">{{ 'footer.copyright' | i18n }}</p>
+            <p class="copyright">© {{ year }} {{ 'footer.copyright' | i18n }}</p>
             <div class="footer-bottom-links">
               <a routerLink="/presentation">{{ 'footer.legal.privacy' | i18n }}</a>
               <span class="dot-separator"></span>
@@ -281,9 +281,12 @@ import { CommonModule } from '@angular/common';
         text-transform: uppercase;
         letter-spacing: 0.5px;
       }
+      /* Flush left under "Restez connecté" (overrides the centred global rule). */
       .social-icons {
         display: flex;
         gap: 10px;
+        justify-content: flex-start;
+        padding: 0;
       }
       .social-icon {
         width: 36px;
@@ -522,4 +525,5 @@ import { CommonModule } from '@angular/common';
 export class FooterComponent {
   private readonly i18n = inject(I18nService);
   footerLogo = computed(() => '/assets/new-logo-160.webp');
+  protected readonly year = new Date().getFullYear();
 }

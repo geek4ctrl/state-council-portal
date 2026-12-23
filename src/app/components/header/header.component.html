@@ -5,12 +5,12 @@
     <div class="container">
       <div class="top-bar-content">
         <div class="contact-info">
-          <span class="contact-item">
+          <a class="contact-item contact-link" href="tel:+243813494697">
             <app-icon name="phone" [size]="16" fill="#1F9BD9" stroke="none"></app-icon>
             {{ 'header.contact.phone' | i18n }}
-          </span>
+          </a>
           <span class="contact-item">
-            <app-icon name="clock" [size]="16" fill="#1F9BD9" stroke="none"></app-icon>
+            <app-icon class="clock-icon" name="clock" [size]="16" fill="none" stroke="#1F9BD9" [strokeWidth]="2.2"></app-icon>
             {{ 'header.contact.hours' | i18n }}
           </span>
         </div>

@@ -7,6 +7,7 @@ import { ActivatedRoute } from '@angular/router';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { I18nService } from '../../i18n/i18n.service';
 import { FooterComponent } from '../../components/footer/footer.component';
+import { StageLineComponent, type Stage } from '../../components/stage-line/stage-line.component';
 import emailjs from '@emailjs/browser';
 
 const EMAILJS_SERVICE_ID = 'service_xw3u5js';
@@ -16,7 +17,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
 @Component({
   selector: 'app-steps',
-  imports: [CommonModule, I18nPipe, FooterComponent],
+  imports: [CommonModule, I18nPipe, FooterComponent, StageLineComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-wrap page-container">
@@ -328,17 +329,20 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
                 <p class="form-subtitle anim-up a-d1">{{ 'appealSteps.subtitle' | i18n }}</p>
               </div>
 
+              <section class="appeal-flow">
+              <app-stage-line [stages]="appealStages" labelKey="appealSteps.title" />
               <div class="appeal-steps">
                 @for (step of appealStepIds; track step) {
                   <div class="appeal-step anim-up" [style.animation-delay]="(0.1 * $index) + 's'">
                     <div class="step-number">{{ step }}</div>
                     <div class="step-body">
-                      <h3>{{ 'appealSteps.steps.' + step + '.title' | i18n }}</h3>
+                      <h3 class="appeal-step-title" [id]="'appeal-step-' + step">{{ 'appealSteps.steps.' + step + '.title' | i18n }}</h3>
                       <p>{{ 'appealSteps.steps.' + step + '.body' | i18n }}</p>
                     </div>
                   </div>
                 }
               </div>
+              </section>
 
               <!-- Have questions? Send email -->
               <div class="have-questions anim-up">
@@ -356,7 +360,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
               </div>
 
               <!-- Collapsible FAQs -->
-              <div class="faqs-section">
+              <div class="faqs-section" id="faqs">
                 <div class="form-header">
                   <div class="form-header-line anim-line"></div>
                   <h2 class="anim-up">{{ 'faqs.title' | i18n }}</h2>
@@ -905,6 +909,17 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+    /* No card padding to break out of: the pinned stage line keeps the list's width. */
+    .appeal-flow {
+      --panel-padding: 0px;
+    }
+    /* The line's background matches this page's, which is darker than a card in dark mode. */
+    :host-context([data-theme="dark"]) .appeal-flow app-stage-line {
+      --sl-bg: #1a2332;
+    }
+    .appeal-step-title:focus {
+      outline: none;
     }
     .step-body h3 {
       font-size: 1.1rem;
@@ -1462,6 +1477,10 @@ export class StepsComponent implements OnInit, AfterViewInit {
 
   activeTab = signal<'report' | 'appointment' | 'appeal'>('report');
   appealStepIds = ['1', '2', '3', '4', '5'];
+  protected readonly appealStages: Stage[] = this.appealStepIds.map((n) => ({
+    labelKey: `appealSteps.steps.${n}.title`,
+    target: `appeal-step-${n}`,
+  }));
   faqIds = ['1', '2', '3', '4', '5'];
   openFaqId = signal<string | null>(null);
 

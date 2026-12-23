@@ -2,12 +2,12 @@
   "header": {
     "siteName": "Consiglio di Stato della RDC",
     "contact": {
-      "phone": "+243 813494697",
+      "phone": "+243 813 494 697",
       "hours": "Lunedi - venerdi 8:30 - 16:00"
     },
     "social": {
       "facebook": "Facebook",
-      "twitter": "Twitter",
+      "twitter": "X (Twitter)",
       "instagram": "Instagram"
     },
     "lang": {
@@ -360,7 +360,7 @@
       "linkedin": "LinkedIn"
     },
     "privacy": "Privacy",
-    "copyright": "Copyright Consiglio di Stato. Tutti i diritti riservati",
+    "copyright": "Consiglio di Stato. Tutti i diritti riservati",
     "about": {
       "description": "Il Consiglio di Stato è la giurisdizione amministrativa suprema della Repubblica Democratica del Congo, garantendo lo stato di diritto e la protezione dei diritti dei cittadini."
     },

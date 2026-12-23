@@ -52,6 +52,30 @@
   min-width: 0; /* Remove any default min-width */
 }
 
+/* The clock is a line icon: drawn, not filled, so it doesn't read as a status dot. */
+.contact-item .clock-icon svg {
+  fill: none;
+  stroke: #1F9BD9;
+}
+
+.contact-link {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+  border-color: #1F9BD9;
+  background: #fff;
+}
+
+:host-context([data-theme="dark"]) .contact-link:hover,
+:host-context([data-theme="dark"]) .contact-link:focus-visible {
+  border-color: #4fc3f7;
+  background: rgba(79, 195, 247, 0.1);
+}
+
 .contact-item + .contact-item {
   position: relative;
   padding-left: 0.75rem; /* Same left padding as first item */
