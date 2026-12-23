@@ -275,7 +275,7 @@ interface PresidentSlide {
 
                 <ol class="ce-list">
                   <li class="ce-item ce-c1" (mouseenter)="balanceLean.set(1)" (mouseleave)="balanceLean.set(0)">
-                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="14.5" r="2.3" /><path d="M1 22.5v-1a4 4 0 0 1 8 0v1" /><circle cx="19" cy="14.5" r="2.3" /><path d="M15 22.5v-1a4 4 0 0 1 8 0v1" /><path d="M2.5 1.5h6A1.5 1.5 0 0 1 10 3v2.5A1.5 1.5 0 0 1 8.5 7H6l-2 2V7h-1.5A1.5 1.5 0 0 1 1 5.5V3a1.5 1.5 0 0 1 1.5-1.5z" /><path d="M15.5 3.5h6A1.5 1.5 0 0 1 23 5v2.5A1.5 1.5 0 0 1 21.5 9H20v2l-2-2h-2.5A1.5 1.5 0 0 1 14 7.5V5a1.5 1.5 0 0 1 1.5-1.5z" /></svg></div>
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="5" cy="14.5" r="2.3" /><path pathLength="1" d="M1 22.5v-1a4 4 0 0 1 8 0v1" /><circle pathLength="1" cx="19" cy="14.5" r="2.3" /><path pathLength="1" d="M15 22.5v-1a4 4 0 0 1 8 0v1" /><path pathLength="1" d="M2.5 1.5h6A1.5 1.5 0 0 1 10 3v2.5A1.5 1.5 0 0 1 8.5 7H6l-2 2V7h-1.5A1.5 1.5 0 0 1 1 5.5V3a1.5 1.5 0 0 1 1.5-1.5z" /><path pathLength="1" d="M15.5 3.5h6A1.5 1.5 0 0 1 23 5v2.5A1.5 1.5 0 0 1 21.5 9H20v2l-2-2h-2.5A1.5 1.5 0 0 1 14 7.5V5a1.5 1.5 0 0 1 1.5-1.5z" /></svg></div>
                     <div class="ce-text">
                       <h3>{{ 'home.explainer.items.1.title' | i18n }}</h3>
                       <p>{{ 'home.explainer.items.1.body' | i18n }}</p>
@@ -283,7 +283,7 @@ interface PresidentSlide {
                     <div class="ce-num" aria-hidden="true">01</div>
                   </li>
                   <li class="ce-item ce-c2" (mouseenter)="balanceLean.set(-1)" (mouseleave)="balanceLean.set(0)">
-                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18" /><path d="M4 10h16" /><path d="M12 3l8 4H4z" /><path d="M6 10v8M10 10v8M14 10v8M18 10v8" /></svg></div>
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 21h18" /><path pathLength="1" d="M4 10h16" /><path pathLength="1" d="M12 3l8 4H4z" /><path pathLength="1" d="M6 10v8M10 10v8M14 10v8M18 10v8" /></svg></div>
                     <div class="ce-text">
                       <h3>{{ 'home.explainer.items.2.title' | i18n }}</h3>
                       <p>{{ 'home.explainer.items.2.body' | i18n }}</p>
@@ -291,7 +291,7 @@ interface PresidentSlide {
                     <div class="ce-num" aria-hidden="true">02</div>
                   </li>
                   <li class="ce-item ce-c3">
-                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" /><path d="M7 21h10" /><path d="M5 7h14" /><path d="M5 7l-3 7a3 3 0 0 0 6 0z" /><path d="M19 7l-3 7a3 3 0 0 0 6 0z" /></svg></div>
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 3v18" /><path pathLength="1" d="M7 21h10" /><path pathLength="1" d="M5 7h14" /><path pathLength="1" d="M5 7l-3 7a3 3 0 0 0 6 0z" /><path pathLength="1" d="M19 7l-3 7a3 3 0 0 0 6 0z" /></svg></div>
                     <div class="ce-text">
                       <h3>{{ 'home.explainer.items.3.title' | i18n }}</h3>
                       <p>{{ 'home.explainer.items.3.body' | i18n }}</p>
@@ -299,7 +299,7 @@ interface PresidentSlide {
                     <div class="ce-num" aria-hidden="true">03</div>
                   </li>
                   <li class="ce-item ce-c4">
-                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3" /><path d="M6 21v-2a6 6 0 0 1 12 0v2" /><circle cx="4.5" cy="10" r="2" /><path d="M1.5 19v-1a3.5 3.5 0 0 1 4-3.4" /><circle cx="19.5" cy="10" r="2" /><path d="M22.5 19v-1a3.5 3.5 0 0 0-4-3.4" /></svg></div>
+                    <div class="ce-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="7" r="3" /><path pathLength="1" d="M6 21v-2a6 6 0 0 1 12 0v2" /><circle pathLength="1" cx="4.5" cy="10" r="2" /><path pathLength="1" d="M1.5 19v-1a3.5 3.5 0 0 1 4-3.4" /><circle pathLength="1" cx="19.5" cy="10" r="2" /><path pathLength="1" d="M22.5 19v-1a3.5 3.5 0 0 0-4-3.4" /></svg></div>
                     <div class="ce-text">
                       <h3>{{ 'home.explainer.items.4.title' | i18n }}</h3>
                       <p>{{ 'home.explainer.items.4.body' | i18n }}</p>
@@ -1840,6 +1840,25 @@ interface PresidentSlide {
       .ce-in .ce-item:nth-child(2) .ce-icon { transition-delay: 0.9s; }
       .ce-in .ce-item:nth-child(3) .ce-icon { transition-delay: 1.02s; }
       .ce-in .ce-item:nth-child(4) .ce-icon { transition-delay: 1.14s; }
+
+      /* Once its tile has popped in, each icon traces its lines, one stroke after another. */
+      .ce-ready .ce-icon svg > * {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      .ce-in .ce-item:nth-child(1) { --draw: 0.95s; }
+      .ce-in .ce-item:nth-child(2) { --draw: 1.07s; }
+      .ce-in .ce-item:nth-child(3) { --draw: 1.19s; }
+      .ce-in .ce-item:nth-child(4) { --draw: 1.31s; }
+      .ce-in .ce-icon svg > * {
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 0.7s cubic-bezier(0.65, 0, 0.35, 1) var(--draw, 0s);
+      }
+      .ce-in .ce-icon svg > :nth-child(2) { transition-delay: calc(var(--draw, 0s) + 0.1s); }
+      .ce-in .ce-icon svg > :nth-child(3) { transition-delay: calc(var(--draw, 0s) + 0.2s); }
+      .ce-in .ce-icon svg > :nth-child(4) { transition-delay: calc(var(--draw, 0s) + 0.3s); }
+      .ce-in .ce-icon svg > :nth-child(5) { transition-delay: calc(var(--draw, 0s) + 0.4s); }
+      .ce-in .ce-icon svg > :nth-child(6) { transition-delay: calc(var(--draw, 0s) + 0.5s); }
       @media (max-width: 520px) {
         .ce-head { padding: 20px 18px 16px; }
         .ce-body { padding: 12px; }
