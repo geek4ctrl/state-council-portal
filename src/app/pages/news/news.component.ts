@@ -17,6 +17,7 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
 import { I18nService } from '../../i18n/i18n.service';
 import { LAST_SIX_MONTHS, SvgChartComponent, monthLabels, type ChartConfig } from '../../components/svg-chart/svg-chart.component';
 import { FooterComponent } from '../../components/footer/footer.component';
+import { EmptyGlassComponent } from '../../components/empty-glass/empty-glass.component';
 
 export interface VideoItem {
   id: string;
@@ -27,7 +28,7 @@ export interface VideoItem {
 
 @Component({
   selector: 'app-news',
-  imports: [CommonModule, SkeletonLoaderComponent, IconComponent, I18nPipe, FooterComponent, RouterLink, SvgChartComponent],
+  imports: [CommonModule, SkeletonLoaderComponent, IconComponent, I18nPipe, FooterComponent, RouterLink, SvgChartComponent, EmptyGlassComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-wrap page-container">
@@ -88,6 +89,7 @@ export interface VideoItem {
                 }
               } @else if (articles().length === 0) {
                 <div class="news-empty" role="status" aria-live="polite">
+                  <app-empty-glass />
                   <h3>{{ 'news.empty.title' | i18n }}</h3>
                   <p>{{ 'news.empty.body' | i18n }}</p>
                 </div>

@@ -636,7 +636,10 @@
       "loading": "A carregar notícias…",
       "unavailable": "Não é possível mostrar as notícias neste momento.",
       "empty": "Ainda não há notícias. Volte em breve.",
-      "retry": "Tentar novamente"
+      "retry": "Tentar novamente",
+      "categories": {
+        "announcements": "Anúncios"
+      }
     },
     "explainer": {
       "eyebrow": "República Democrática do Congo",

@@ -163,29 +163,26 @@ interface PresidentSlide {
                   <div class="nl-img-wrap img-zoom">
                     <img [src]="post.image" [alt]="post.title" loading="lazy" />
                     <div class="img-sheen"></div>
-                    <div class="nl-img-badge">{{ post.date }} | {{ post.category }}</div>
-                    <div class="nl-img-scan"></div>
+                    <span class="nl-chip" [attr.data-cat]="post.categoryGroup ?? null">
+                      <span class="nl-chip-dot" aria-hidden="true"></span>
+                      @if (post.categoryKey) { {{ post.categoryKey | i18n }} } @else { {{ post.category }} }
+                    </span>
                   </div>
                   <div class="nl-body">
+                    @if (post.date) {
+                      <span class="nl-date">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>
+                        {{ post.date }}
+                      </span>
+                    }
                     <h3>{{ post.title }}</h3>
                     <span class="nl-link">
                       {{ 'home.newsletter.readMore' | i18n }}
-                      <span class="nl-arr">
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.5"
-                        >
-                          <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
+                      <span class="nl-arr" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                       </span>
-                      <span class="nl-underline"></span>
                     </span>
                   </div>
-                  <div class="nl-card-glow"></div>
                 </a>
               }
               @for (post of newsletterPosts(); track post.id + '-clone') {
@@ -198,29 +195,26 @@ interface PresidentSlide {
                   <div class="nl-img-wrap img-zoom">
                     <img [src]="post.image" [alt]="''" loading="lazy" />
                     <div class="img-sheen"></div>
-                    <div class="nl-img-badge">{{ post.date }} | {{ post.category }}</div>
-                    <div class="nl-img-scan"></div>
+                    <span class="nl-chip" [attr.data-cat]="post.categoryGroup ?? null">
+                      <span class="nl-chip-dot" aria-hidden="true"></span>
+                      @if (post.categoryKey) { {{ post.categoryKey | i18n }} } @else { {{ post.category }} }
+                    </span>
                   </div>
                   <div class="nl-body">
+                    @if (post.date) {
+                      <span class="nl-date">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>
+                        {{ post.date }}
+                      </span>
+                    }
                     <h3>{{ post.title }}</h3>
                     <span class="nl-link" aria-hidden="true">
                       {{ 'home.newsletter.readMore' | i18n }}
-                      <span class="nl-arr">
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.5"
-                        >
-                          <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
+                      <span class="nl-arr" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                       </span>
-                      <span class="nl-underline"></span>
                     </span>
                   </div>
-                  <div class="nl-card-glow"></div>
                 </a>
               }
             </div>
@@ -551,47 +545,67 @@ interface PresidentSlide {
       <section class="pres-section">
         <div class="pres-aurora pres-a1"></div>
         <div class="pres-aurora pres-a2"></div>
-        <div class="pres-aurora pres-a3"></div>
         <div class="container">
           <div class="pres-layout">
-            <div class="pres-img-stage" >
-              
-              <div class="pres-img-frame">
+            <figure class="pres-media">
+              <div class="pres-img-stage">
                 <img
                   [src]="presSlides[currentPresSlide()].image"
                   [alt]="'home.president.imageAlt' | i18n"
                 />
                 <div class="pres-img-overlay"></div>
-                <div class="pres-img-grid"></div>
+                <figcaption class="pres-caption">
+                  <span class="pres-caption-bar" aria-hidden="true"></span>
+                  <strong>{{ 'organization.chart.peopleFirstPresidentName' | i18n }}</strong>
+                  <span>{{ 'organization.chart.roles.firstPresident' | i18n }}</span>
+                </figcaption>
               </div>
-              <div class="pres-img-shadow"></div>
-            </div>
+            </figure>
             <div class="pres-content">
-              <h2 class="pres-title">{{ presSlides[currentPresSlide()].titleKey | i18n }}</h2>
-              @for (p of presSlides[currentPresSlide()].paragraphKeys; track p) {
-                <p class="pres-para">{{ p | i18n }}</p>
+              <span class="pres-eyebrow">
+                <span class="pres-eyebrow-dot" aria-hidden="true"></span>
+                {{ 'organization.chart.roles.firstPresident' | i18n }}
+              </span>
+              @for (slide of [presSlides[currentPresSlide()]]; track slide.id) {
+                <div class="pres-slide">
+                  <h2 class="pres-title">{{ slide.titleKey | i18n }}</h2>
+                  @for (p of slide.paragraphKeys; track p; let first = $first) {
+                    <p class="pres-para" [class.pres-lead]="first">{{ p | i18n }}</p>
+                  }
+                </div>
               }
-              <a
-                class="pres-btn mag-btn"
-                routerLink="/presentation/premiere-presidente"
-              >
-                <span>{{ 'home.president.cta' | i18n }}</span>
-                <div class="pres-btn-aura"></div>
-              </a>
-              <div class="pres-dots">
-                @for (s of presSlides; track s.id; let i = $index) {
-                  <button
-                    type="button"
-                    class="pres-dot"
-                    [class.on]="i === currentPresSlide()"
-                    [attr.aria-label]="'a11y.goToSlide' | i18n: { n: i + 1 }"
-                    [attr.aria-current]="i === currentPresSlide() ? 'true' : null"
-                    (click)="gotoPresSlide(i)"
-                  >
-                    <span class="pdot-inner"></span>
-                    <span class="pdot-wave"></span>
+              <div class="pres-foot">
+                <a class="pres-btn" routerLink="/presentation/premiere-presidente">
+                  <span>{{ 'home.president.cta' | i18n }}</span>
+                  <span class="pres-btn-arr" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
+                </a>
+                <div class="pres-nav">
+                  <button type="button" class="pres-arrow" [attr.aria-label]="'a11y.prevSlide' | i18n" (click)="prevPresSlide()">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
                   </button>
-                }
+                  <div class="pres-dots">
+                    @for (s of presSlides; track s.id; let i = $index) {
+                      <button
+                        type="button"
+                        class="pres-dot"
+                        [class.on]="i === currentPresSlide()"
+                        [attr.aria-label]="'a11y.goToSlide' | i18n: { n: i + 1 }"
+                        [attr.aria-current]="i === currentPresSlide() ? 'true' : null"
+                        (click)="gotoPresSlide(i)"
+                      >
+                        <span class="pres-dot-fill"></span>
+                      </button>
+                    }
+                  </div>
+                  <button type="button" class="pres-arrow" [attr.aria-label]="'a11y.nextSlide' | i18n" (click)="nextPresSlide(true)">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                  </button>
+                  <span class="pres-count" aria-hidden="true">
+                    <b>{{ currentPresSlide() + 1 }}</b> / {{ presSlides.length }}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -613,20 +627,17 @@ interface PresidentSlide {
           <div class="quick-links-marquee" [class.is-paused]="tickersPaused()">
             <div class="quick-links-container">
               <a class="quick-link-item glass-card" routerLink="/news">
-                <div class="quick-link-icon non-border news-img">
+                <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_pad,b_auto:predominant,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
                     [alt]="'home.quickLinks.items.report.alt' | i18n"
                   />
                 </div>
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.news.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.news.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.news.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.news.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/audiences">
@@ -639,11 +650,8 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.excerpts.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.excerpts.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.excerpts.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.excerpts.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'report' }">
@@ -656,11 +664,8 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.report.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.report.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.report.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.report.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'appointment' }">
@@ -673,27 +678,22 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.appointment.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.appointment.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.appointment.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.appointment.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/news" aria-hidden="true" tabindex="-1">
-                <div class="quick-link-icon non-border news-img">
+                <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_pad,b_auto:predominant,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
                     [alt]="''"
                   />
                 </div>
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.news.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.news.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.news.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.news.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/audiences" aria-hidden="true" tabindex="-1">
@@ -706,11 +706,8 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.excerpts.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.excerpts.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.excerpts.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.excerpts.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'report' }" aria-hidden="true" tabindex="-1">
@@ -723,11 +720,8 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.report.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.report.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.report.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.report.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'appointment' }" aria-hidden="true" tabindex="-1">
@@ -740,9 +734,7 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.appointment.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.appointment.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.appointment.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.appointment.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
               </a>
             </div>
@@ -946,11 +938,11 @@ interface PresidentSlide {
       @keyframes presImgIn {
         from {
           opacity: 0;
-          transform: translateX(-60px) rotateY(20deg);
+          transform: translateX(-40px);
         }
         to {
           opacity: 1;
-          transform: translateX(0) rotateY(0);
+          transform: translateX(0);
         }
       }
       @keyframes presContentIn {
@@ -961,16 +953,6 @@ interface PresidentSlide {
         to {
           opacity: 1;
           transform: translateX(0);
-        }
-      }
-      @keyframes dotWave {
-        from {
-          transform: scale(1);
-          opacity: 0.8;
-        }
-        to {
-          transform: scale(3);
-          opacity: 0;
         }
       }
       @keyframes gridMove {
@@ -990,14 +972,6 @@ interface PresidentSlide {
         }
         100% {
           transform: translateZ(0) rotateX(0);
-        }
-      }
-      @keyframes imgScanMove {
-        from {
-          top: -100%;
-        }
-        to {
-          top: 200%;
         }
       }
 
@@ -1439,7 +1413,7 @@ interface PresidentSlide {
 
       /* ━━━━━━━━━━━━━━ QUICK LINKS ━━━━━━━━━━━━━━ */
       .ql-section {
-        background: #ececf1;
+        background: var(--ql-bg, #f3f6fa);
         padding: 28px 0;
         border-top: 1px solid rgba(255, 255, 255, 0.2);
         border-bottom: 1px solid rgba(255, 255, 255, 0.2);
@@ -2383,8 +2357,11 @@ interface PresidentSlide {
 
       /* ━━━━━━━━━━━━━━ PRESIDENT ━━━━━━━━━━━━━━ */
       .pres-section {
-        padding: 90px 0;
-        background: #ececf1;
+        --pres-ink: #10233d;
+        --pres-text: #4a5a6e;
+        --pres-line: rgba(15, 35, 60, 0.1);
+        padding: 100px 0;
+        background: linear-gradient(180deg, #f3f6fa 0%, #eef2f7 100%);
         position: relative;
         overflow: hidden;
       }
@@ -2395,217 +2372,357 @@ interface PresidentSlide {
         pointer-events: none;
       }
       .pres-a1 {
-        width: 600px;
-        height: 600px;
-        top: -200px;
-        right: -150px;
-        background: radial-gradient(circle, rgba(184, 134, 11, 0.22), transparent 70%);
-        animation: auroraShift 10s ease-in-out infinite;
+        width: 560px;
+        height: 560px;
+        top: -220px;
+        right: -160px;
+        background: radial-gradient(circle, rgba(226, 169, 30, 0.16), transparent 70%);
+        animation: auroraShift 14s ease-in-out infinite;
       }
       .pres-a2 {
-        width: 400px;
-        height: 400px;
-        bottom: -100px;
-        left: -100px;
-        background: radial-gradient(circle, rgba(44, 62, 80, 0.12), transparent 70%);
-        animation: auroraShift 14s ease-in-out infinite reverse;
-      }
-      .pres-a3 {
-        width: 250px;
-        height: 250px;
-        top: 40%;
-        left: 40%;
-        background: radial-gradient(circle, rgba(184, 134, 11, 0.08), transparent 70%);
-        animation: auroraShift 7s ease-in-out infinite;
+        width: 460px;
+        height: 460px;
+        bottom: -180px;
+        left: -140px;
+        background: radial-gradient(circle, rgba(31, 155, 217, 0.14), transparent 70%);
+        animation: auroraShift 18s ease-in-out infinite reverse;
       }
       .pres-layout {
         display: grid;
-        grid-template-columns: 420px 1fr;
-        gap: 70px;
+        grid-template-columns: 400px 1fr;
+        gap: 84px;
         align-items: center;
         position: relative;
         z-index: 1;
       }
-      .pres-img-stage {
+
+      /* Portrait: rounded photo with an offset outline frame and a dotted corner behind it. */
+      .pres-media {
         position: relative;
-        height: 520px;
-        border-radius: var(--radius-lg);
-        overflow: hidden;
+        height: 500px;
+        margin: 0;
         animation: presImgIn 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both;
-        transform-style: preserve-3d;
       }
-      .pres-img-frame {
+      .pres-media::before {
+        content: '';
+        position: absolute;
+        inset: 22px -22px -22px 22px;
+        border: 1.5px solid rgba(31, 155, 217, 0.35);
+        border-radius: 24px;
+        pointer-events: none;
+      }
+      .pres-media::after {
+        content: '';
+        position: absolute;
+        top: -26px;
+        left: -26px;
+        width: 120px;
+        height: 120px;
+        background-image: radial-gradient(rgba(31, 155, 217, 0.45) 1.5px, transparent 1.6px);
+        background-size: 14px 14px;
+        pointer-events: none;
+      }
+      .pres-img-stage {
         position: absolute;
         inset: 0;
+        z-index: 1;
+        border-radius: 24px;
+        overflow: hidden;
+        background: linear-gradient(160deg, #ffffff 0%, #dde7f2 100%);
+        box-shadow:
+          0 2px 6px rgba(15, 35, 60, 0.06),
+          0 30px 60px -18px rgba(15, 35, 60, 0.3);
       }
-      .pres-img-frame img {
+      .pres-img-stage img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.6s ease;
+        object-position: top center;
+        display: block;
+        transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .pres-img-stage:hover .pres-img-frame img {
-        transform: scale(1.05);
+      .pres-media:hover .pres-img-stage img {
+        transform: scale(1.03);
       }
       .pres-img-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, transparent 40%, rgba(0, 18, 45, 0.5) 100%);
+        background: linear-gradient(180deg, transparent 55%, rgba(8, 22, 44, 0.55) 100%);
         pointer-events: none;
       }
-      .pres-img-grid {
+
+      /* Name plate over the bottom of the photo. */
+      .pres-caption {
         position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-        background-size: 30px 30px;
-        opacity: 0;
-        transition: opacity 0.4s ease;
-        pointer-events: none;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        display: grid;
+        gap: 2px;
+        padding: 14px 16px 13px 20px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.86);
+        -webkit-backdrop-filter: blur(10px) saturate(1.4);
+        backdrop-filter: blur(10px) saturate(1.4);
+        box-shadow: 0 10px 24px rgba(8, 22, 44, 0.18);
+        overflow: hidden;
       }
-      .pres-img-stage:hover .pres-img-grid {
-        opacity: 1;
-      }
-      .pres-img-shadow {
+      .pres-caption-bar {
         position: absolute;
-        bottom: -20px;
-        left: 10%;
-        right: 10%;
-        height: 40px;
-        background: radial-gradient(ellipse, rgba(0, 0, 0, 0.3), transparent 70%);
-        filter: blur(10px);
-        pointer-events: none;
-        transition:
-          transform 0.5s ease,
-          opacity 0.5s ease;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+        background: linear-gradient(180deg, #007fff 0 62%, #f7d618 62% 76%, #ce1021 76% 100%);
       }
-      .pres-img-stage:hover .pres-img-shadow {
-        transform: translateY(8px) scaleX(0.9);
-        opacity: 0.6;
+      .pres-caption strong {
+        font-size: 0.98rem;
+        font-weight: 800;
+        color: var(--pres-ink);
+        line-height: 1.25;
+      }
+      .pres-caption span:last-child {
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-text);
       }
 
       .pres-content {
+        min-width: 0;
         animation: presContentIn 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.4s both;
       }
+      .pres-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px 6px 10px;
+        margin-bottom: 18px;
+        border-radius: 999px;
+        background: rgba(31, 155, 217, 0.1);
+        color: var(--accent-text);
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .pres-eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #1f9bd9;
+        box-shadow: 0 0 0 3px rgba(31, 155, 217, 0.2);
+      }
+
+      /* The slide's text is rebuilt on each change, so it eases in every time. */
+      .pres-slide {
+        min-height: 300px;
+      }
       .pres-title {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #2c3e50;
-        margin-bottom: 24px;
-        line-height: 1.2;
-        letter-spacing: 1px;
+        font-size: clamp(1.75rem, 2.4vw, 2.35rem);
+        font-weight: 800;
+        color: var(--pres-ink);
+        margin: 0 0 26px;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
         position: relative;
-        padding-bottom: 14px;
+        padding-bottom: 18px;
       }
       .pres-title::after {
         content: '';
         position: absolute;
         left: 0;
         bottom: 0;
-        width: 70px;
-        height: 3px;
-        background: linear-gradient(90deg, #1F9BD9, transparent);
+        width: 64px;
+        height: 4px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #007fff 0 62%, #f7d618 62% 76%, #ce1021 76% 100%);
       }
       .pres-para {
-        font-size: 0.93rem;
-        line-height: 1.8;
-        color: #4b5563;
-        margin-bottom: 14px;
+        font-size: 0.95rem;
+        line-height: 1.75;
+        color: var(--pres-text);
+        margin: 0 0 14px;
         display: -webkit-box;
         -webkit-line-clamp: 3;
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
+      .pres-para.pres-lead {
+        -webkit-line-clamp: 4;
+        font-size: 1.05rem;
+        color: var(--pres-ink);
+        font-weight: 500;
+      }
+
+      .pres-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px 28px;
+        margin-top: 30px;
+        padding-top: 26px;
+        border-top: 1px solid var(--pres-line);
+      }
       .pres-btn {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        padding: 14px 36px;
-        background: transparent;
-        color: var(--accent-text);
-        border: 1.5px solid #1F9BD9;
-        font-size: 0.88rem;
+        gap: 12px;
+        min-height: var(--btn-height, 48px);
+        padding: 6px 6px 6px 24px;
+        border-radius: 999px;
+        border: none;
+        background: var(--btn-primary-bg, #146fa3);
+        color: var(--btn-primary-text, #ffffff);
+        font-size: var(--btn-font-size, 0.9rem);
         font-weight: 700;
-        cursor: pointer;
-        margin-top: 18px;
-        text-transform: capitalize;
         text-decoration: none;
-        border-radius: var(--radius-sm);
-        align-self: flex-start;
-        position: relative;
-        overflow: hidden;
+        box-shadow: 0 10px 22px -8px rgba(20, 111, 163, 0.6);
         transition:
-          color 0.3s ease,
-          background 0.3s ease,
-          transform 0.25s ease;
+          background-color 0.3s ease,
+          box-shadow 0.3s ease,
+          transform 0.3s ease;
       }
       .pres-btn:hover {
-        background: #1F9BD9;
-        color: #fff;
+        background: var(--btn-primary-bg-hover, #0f5a86);
+        transform: translateY(-2px);
+        box-shadow: 0 16px 28px -10px rgba(20, 111, 163, 0.7);
       }
-      .pres-btn-aura {
-        position: absolute;
-        inset: -2px;
-        border-radius: inherit;
-        background: radial-gradient(circle, rgba(0, 127, 255, 0.4), transparent 70%);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s ease;
+      .pres-btn:focus-visible {
+        outline: 2px solid #1f9bd9;
+        outline-offset: 3px;
       }
-      .pres-btn:hover .pres-btn-aura {
-        opacity: 1;
+      .pres-btn-arr {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.18);
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .pres-btn:hover .pres-btn-arr {
+        transform: translateX(3px);
+      }
+
+      /* Slide controls: arrows, progress pills and a counter. */
+      .pres-nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .pres-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--pres-line);
+        background: #ffffff;
+        color: var(--pres-ink);
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(15, 35, 60, 0.06);
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .pres-arrow:hover {
+        background: var(--accent-text);
+        border-color: var(--accent-text);
+        color: #ffffff;
+      }
+      .pres-arrow:focus-visible,
+      .pres-dot:focus-visible {
+        outline: 2px solid #1f9bd9;
+        outline-offset: 3px;
       }
       .pres-dots {
         display: flex;
-        gap: 12px;
-        margin-top: 24px;
+        align-items: center;
+        gap: 6px;
       }
       .pres-dot {
         position: relative;
-        width: 13px;
-        height: 13px;
-        background: #d0d0d0;
-        border: none;
-        border-radius: 50%;
-        cursor: pointer;
+        width: 10px;
+        height: 6px;
         padding: 0;
-        transition: all 0.3s ease;
-        overflow: visible;
+        border: none;
+        border-radius: 999px;
+        background: rgba(15, 35, 60, 0.16);
+        cursor: pointer;
+        overflow: hidden;
+        transition:
+          width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.3s ease;
       }
+      /* A bigger invisible target for fingers. */
       .pres-dot::before {
         content: '';
         position: absolute;
-        inset: -14px -6px;
+        inset: -14px -4px;
       }
       .pres-dot:hover {
-        transform: scale(1.3);
+        background: rgba(15, 35, 60, 0.3);
       }
       .pres-dot.on {
-        background: #1F9BD9;
-        transform: scale(1.2);
+        width: 40px;
+        background: rgba(31, 155, 217, 0.2);
       }
-      .pdot-inner {
+      .pres-dot-fill {
         position: absolute;
-        inset: 3px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.5);
-        opacity: 0;
-        transition: opacity 0.3s ease;
+        inset: 0;
+        border-radius: inherit;
+        background: #1f9bd9;
+        transform-origin: left center;
+        transform: scaleX(0);
       }
-      .pres-dot.on .pdot-inner {
-        opacity: 1;
+      .pres-dot.on .pres-dot-fill {
+        transform: scaleX(1);
       }
-      .pdot-wave {
-        position: absolute;
-        inset: -5px;
-        border: 2px solid #1F9BD9;
-        border-radius: 50%;
-        opacity: 0;
-        pointer-events: none;
+      .pres-count {
+        min-width: 40px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--pres-text);
+        font-variant-numeric: tabular-nums;
       }
-      .pres-dot.on .pdot-wave {
-        animation: dotWave 1.2s ease-out infinite;
+      .pres-count b {
+        color: var(--pres-ink);
+        font-weight: 800;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .pres-slide {
+          animation: presSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        /* The active pill fills over the 8 s the slide stays up. */
+        .pres-dot.on .pres-dot-fill {
+          animation: presDotFill 8s linear both;
+        }
+      }
+      @keyframes presSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes presDotFill {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
       }
 
       /* ━━━━━━━━━━━━━━ NEWSLETTER ━━━━━━━━━━━━━━ */
@@ -2645,7 +2762,7 @@ interface PresidentSlide {
         overflow: hidden;
         margin: 55px 0 44px;
         padding-bottom: 20px;
-        min-height: 420px;
+        min-height: 450px;
       }
       .nl-track {
         display: flex;
@@ -2685,163 +2802,213 @@ interface PresidentSlide {
         }
       }
       .nl-card {
+        --nl-ink: #10233d;
+        --nl-muted: #5b6b80;
+        --nl-line: rgba(15, 35, 60, 0.08);
         background: #ffffff;
         border-radius: var(--radius-lg);
+        border: 1px solid var(--nl-line);
         overflow: hidden;
         display: flex;
         flex-direction: column;
+        text-decoration: none;
         box-shadow:
-          0 6px 16px rgba(0, 0, 0, 0.12),
-          0 2px 6px rgba(0, 0, 0, 0.08);
-        height: 380px;
-        flex: 0 0 270px;
+          0 1px 2px rgba(15, 35, 60, 0.04),
+          0 10px 26px rgba(15, 35, 60, 0.08);
+        height: 420px;
+        flex: 0 0 300px;
         transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s ease,
+          border-color 0.35s ease;
         will-change: transform;
       }
-      .nl-card:hover {
+      .nl-card:hover,
+      .nl-card:focus-visible {
         transform: translateY(-6px);
+        border-color: rgba(31, 155, 217, 0.35);
         box-shadow:
-          0 16px 32px rgba(0, 0, 0, 0.18),
-          0 8px 16px rgba(0, 0, 0, 0.12);
+          0 2px 4px rgba(15, 35, 60, 0.05),
+          0 22px 44px rgba(15, 35, 60, 0.16);
       }
+      .nl-card:focus-visible {
+        outline: 2px solid #1f9bd9;
+        outline-offset: 3px;
+      }
+
+      /* Photo: faces sit high in most press photos, so keep the top in frame. */
       .nl-img-wrap {
         position: relative;
         width: 100%;
-        height: 220px;
+        height: 230px;
+        flex-shrink: 0;
         overflow: hidden;
-        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        background: #e8eef5;
       }
       .nl-img-wrap img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.5s ease;
+        object-position: 50% 22%;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .nl-card:hover .nl-img-wrap img {
+      .nl-card:hover .nl-img-wrap img,
+      .nl-card:focus-visible .nl-img-wrap img {
         transform: scale(1.05);
       }
-      .nl-img-overlay {
+      .nl-img-wrap::after {
+        content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, transparent 50%, rgba(0, 18, 45, 0.55));
-        opacity: 0;
-        transition: opacity 0.35s ease;
+        background: linear-gradient(180deg, rgba(10, 25, 45, 0.28) 0%, transparent 34%);
         pointer-events: none;
       }
-      .nl-card:hover .nl-img-overlay {
-        opacity: 1;
-      }
-      .nl-img-badge {
+
+      /* Category: a frosted chip with a coloured dot. */
+      .nl-chip {
         position: absolute;
-        top: 16px;
-        left: 16px;
-        background: rgba(197, 122, 69, 0.95);
-        color: #fff;
-        font-size: 0.625rem;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-        padding: 8px 16px;
-        border-radius: var(--radius-sm);
+        top: 14px;
+        left: 14px;
         z-index: 2;
-        backdrop-filter: blur(6px);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-        transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        max-width: calc(100% - 28px);
+        padding: 6px 12px 6px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        color: var(--nl-ink);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
         white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        box-shadow: 0 4px 14px rgba(10, 25, 45, 0.18);
       }
-      .nl-card:hover .nl-img-badge {
-        transform: translateY(-3px);
-        box-shadow: 0 6px 18px rgba(191, 152, 116, 0.5);
+      .nl-chip-dot {
+        flex-shrink: 0;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #1f9bd9;
+        box-shadow: 0 0 0 3px rgba(31, 155, 217, 0.18);
       }
-      .nl-img-scan {
-        position: absolute;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(90deg, transparent, rgba(191, 152, 116, 0.6), transparent);
-        top: 0;
-        opacity: 0;
-        pointer-events: none;
+      .nl-chip[data-cat='event'] .nl-chip-dot {
+        background: #e2a91e;
+        box-shadow: 0 0 0 3px rgba(226, 169, 30, 0.22);
       }
-      .nl-card:hover .nl-img-scan {
-        opacity: 1;
-        animation: imgScanMove 1.5s linear infinite;
+      .nl-chip[data-cat='announcement'] .nl-chip-dot {
+        background: #ce1021;
+        box-shadow: 0 0 0 3px rgba(206, 16, 33, 0.18);
       }
+
+      /* Body: date, title, then the link on its own line at the foot. */
       .nl-body {
-        padding: 24px 22px 22px;
+        position: relative;
+        padding: 18px 20px 16px;
         flex: 1;
+        min-height: 0;
         display: flex;
         flex-direction: column;
         background: #ffffff;
       }
-      .nl-body h3 {
-        font-size: 1.1rem;
-        font-weight: 700;
-        line-height: 1.45;
-        color: #1a1a1a;
-        margin: 0 0 18px;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        min-height: 3rem;
+      /* A line in the colours of the flag runs along the top on hover. */
+      .nl-body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #007fff 0 62%, #f7d618 62% 74%, #ce1021 74% 100%);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .nl-link {
+      .nl-card:hover .nl-body::before,
+      .nl-card:focus-visible .nl-body::before {
+        transform: scaleX(1);
+      }
+      .nl-date {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: var(--accent-text);
-        font-size: 0.875rem;
-        font-weight: 700;
-        text-decoration: none;
-        margin-top: auto;
-        padding-top: 8px;
-        align-self: flex-start;
-        position: relative;
-        overflow: hidden;
-        transition:
-          gap 0.3s ease,
-          color 0.3s ease;
+        color: var(--nl-muted);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        margin-bottom: 8px;
       }
-      .nl-link:hover {
-        color: #0066cc;
+      .nl-date svg {
+        width: 14px;
+        height: 14px;
+        color: #1f9bd9;
+      }
+      .nl-body h3 {
+        font-size: 1.04rem;
+        font-weight: 700;
+        line-height: 1.45;
+        color: var(--nl-ink);
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        transition: color 0.25s ease;
+      }
+      .nl-card:hover .nl-body h3,
+      .nl-card:focus-visible .nl-body h3 {
+        color: #0f5e9c;
+      }
+      .nl-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         gap: 10px;
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px solid var(--nl-line);
+        color: var(--accent-text);
+        font-size: 0.86rem;
+        font-weight: 700;
       }
       .nl-arr {
         display: inline-flex;
-        transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(31, 155, 217, 0.1);
+        color: var(--accent-text);
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease,
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
-      .nl-link:hover .nl-arr {
-        transform: translateX(6px) scale(1.2);
+      .nl-card:hover .nl-arr,
+      .nl-card:focus-visible .nl-arr {
+        background: #1f9bd9;
+        color: #ffffff;
+        transform: translateX(3px);
       }
-      .nl-underline {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        height: 1.5px;
-        width: 0;
-        background: linear-gradient(90deg, #bf9874, #d4a06a);
-        transition: width 0.35s ease;
-        border-radius: 99px;
-      }
-      .nl-link:hover .nl-underline {
-        width: 100%;
-      }
-      .nl-card-glow {
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: radial-gradient(circle at 50% 100%, rgba(191, 152, 116, 0.1), transparent 70%);
-        opacity: 0;
-        transition: opacity 0.4s ease;
-        pointer-events: none;
-      }
-      .nl-card:hover .nl-card-glow {
-        opacity: 1;
+      @media (prefers-reduced-motion: reduce) {
+        .nl-card,
+        .nl-img-wrap img,
+        .nl-body::before,
+        .nl-arr {
+          transition: none;
+        }
+        .nl-card:hover,
+        .nl-card:focus-visible,
+        .nl-card:hover .nl-img-wrap img,
+        .nl-card:hover .nl-arr {
+          transform: none;
+        }
       }
       .nl-action {
         text-align: center;
@@ -2907,8 +3074,11 @@ interface PresidentSlide {
           grid-template-columns: repeat(2, 1fr);
         }
         .pres-layout {
-          grid-template-columns: 360px 1fr;
-          gap: 50px;
+          grid-template-columns: 340px 1fr;
+          gap: 64px;
+        }
+        .pres-media {
+          height: 440px;
         }
       }
       @media (max-width: 1023px) {
@@ -2957,12 +3127,15 @@ interface PresidentSlide {
         }
         .pres-layout {
           grid-template-columns: 1fr;
-          gap: 40px;
+          gap: 56px;
         }
-        .pres-img-stage {
-          max-width: 400px;
+        .pres-media {
+          width: min(380px, calc(100% - 22px));
           margin: 0 auto;
-          height: 400px;
+          height: 460px;
+        }
+        .pres-slide {
+          min-height: 0;
         }
       }
       @media (max-width: 767px) {
@@ -3063,14 +3236,25 @@ interface PresidentSlide {
         .pres-layout {
           gap: 32px;
         }
-        .pres-img-stage {
-          width: 100%;
-          max-width: 100%;
+        .pres-media {
+          width: calc(100% - 14px);
           margin: 0;
           height: auto;
           aspect-ratio: 4/5;
         }
-        .pres-img-frame img {
+        .pres-media::before {
+          inset: 14px -14px -14px 14px;
+        }
+        .pres-media::after {
+          top: -14px;
+          left: -14px;
+          width: 84px;
+          height: 84px;
+        }
+        .pres-foot {
+          justify-content: flex-start;
+        }
+        .pres-img-stage img {
           object-position: top center;
         }
       }
@@ -3107,9 +3291,6 @@ interface PresidentSlide {
         }
         .nl-head h2 {
           font-size: 1.4rem;
-        }
-        .pres-img-stage {
-          max-width: 100%;
         }
       }
       @media (max-width: 374px) {
@@ -3422,30 +3603,40 @@ interface PresidentSlide {
         z-index: 1;
       }
 
+      .ql-section {
+        --quick-link-width: 340px;
+        --ql-bg: #f3f6fa;
+        --ql-ink: #10233d;
+        --ql-muted: #5b6b80;
+      }
+
       .quick-links-marquee {
         overflow: hidden;
         position: relative;
+        /* Room for the cards' lift and shadow inside the clipped strip. */
+        padding: 8px 0 14px;
       }
 
+      /* Soft fades at both ends, in the section's own colour. */
       .quick-links-marquee::before,
       .quick-links-marquee::after {
         content: '';
         position: absolute;
         top: 0;
         bottom: 0;
-        width: 40px;
+        width: 48px;
         z-index: 2;
         pointer-events: none;
       }
 
       .quick-links-marquee::before {
         left: 0;
-        background: linear-gradient(90deg, #f9fafb 0%, rgba(249, 250, 251, 0) 100%);
+        background: linear-gradient(90deg, var(--ql-bg) 0%, transparent 100%);
       }
 
       .quick-links-marquee::after {
         right: 0;
-        background: linear-gradient(270deg, #f9fafb 0%, rgba(249, 250, 251, 0) 100%);
+        background: linear-gradient(270deg, var(--ql-bg) 0%, transparent 100%);
       }
 
       .quick-links-container {
@@ -3453,7 +3644,7 @@ interface PresidentSlide {
         align-items: stretch;
         gap: 18px;
         width: max-content;
-        animation: quick-links-marquee 30s linear infinite;
+        animation: quick-links-marquee 36s linear infinite;
         will-change: transform;
       }
 
@@ -3464,62 +3655,59 @@ interface PresidentSlide {
 
       .quick-link-item {
         display: flex;
-        align-items: stretch;
-        gap: 12px;
+        align-items: center;
+        gap: 16px;
         flex: 0 0 var(--quick-link-width);
         position: relative;
-        padding: 12px 14px;
+        padding: 14px 16px 14px 14px;
         border-radius: var(--radius-md);
-        border: 1px solid rgba(26, 41, 66, 0.05);
-        background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72));
+        border: 1px solid rgba(15, 35, 60, 0.07);
+        background: #ffffff;
         text-decoration: none;
         color: inherit;
         cursor: pointer;
         box-shadow:
-          0 12px 22px rgba(9, 16, 40, 0.12),
-          inset 0 1px 0 rgba(255, 255, 255, 0.65);
+          0 1px 2px rgba(15, 35, 60, 0.04),
+          0 8px 20px rgba(15, 35, 60, 0.07);
         transition:
-          transform 0.3s ease,
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
           border-color 0.3s ease,
-          box-shadow 0.3s ease;
+          box-shadow 0.35s ease;
       }
 
-      .quick-link-item::after {
+      .quick-link-item:hover,
+      .quick-link-item:focus-visible {
+        transform: translateY(-4px);
+        border-color: rgba(31, 155, 217, 0.35);
+        box-shadow:
+          0 2px 4px rgba(15, 35, 60, 0.05),
+          0 16px 32px rgba(15, 35, 60, 0.13);
+      }
+
+      .quick-link-item:focus-visible {
+        outline: 2px solid #1f9bd9;
+        outline-offset: 3px;
+      }
+
+      /* Photo: one square size for all four, softly rounded. */
+      .quick-link-icon {
+        position: relative;
+        width: 76px;
+        height: 76px;
+        flex-shrink: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #e8eef5;
+        box-shadow: 0 6px 14px rgba(15, 35, 60, 0.14);
+      }
+
+      .quick-link-icon::after {
         content: '';
         position: absolute;
-        inset: 0.5px;
-        border-radius: var(--radius-md);
-        border: 1px solid rgba(255, 255, 255, 0.7);
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px rgba(15, 35, 60, 0.08);
         pointer-events: none;
-      }
-
-      .quick-link-item:hover {
-        transform: translateY(-3px);
-        border-color: rgba(0, 127, 255, 0.32);
-        box-shadow:
-          0 18px 30px rgba(9, 16, 40, 0.16),
-          inset 0 1px 0 rgba(255, 255, 255, 0.7);
-      }
-
-      .quick-link-icon {
-        width: 80px;
-        height: 80px;
-        flex-shrink: 0;
-        border-radius: var(--radius-md);
-        overflow: hidden;
-        background: linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.75));
-        border: 1px solid rgba(255, 255, 255, 0.6);
-        box-shadow: 0 8px 14px rgba(7, 12, 28, 0.14);
-      }
-
-      .quick-link-icon.news-img {
-        width: 60px;
-        height: 100%;
-        align-self: stretch;
-      }
-
-      .quick-link-icon.news-img img {
-        object-fit: initial;
       }
 
       .quick-link-icon img {
@@ -3527,73 +3715,88 @@ interface PresidentSlide {
         height: 100%;
         object-fit: cover;
         display: block;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .quick-link-item:hover .quick-link-icon img,
+      .quick-link-item:focus-visible .quick-link-icon img {
+        transform: scale(1.08);
       }
 
       .quick-link-content {
         flex: 1;
+        min-width: 0;
         display: flex;
         flex-direction: column;
-        height: 100%;
         text-align: left;
       }
 
+      /* Title with a short bar in the flag's colours before it. */
       .quick-link-content h3 {
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: #273243;
-        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--ql-ink);
+        margin: 0 0 5px;
         text-transform: uppercase;
-        letter-spacing: 1.1px;
+        letter-spacing: 0.09em;
         line-height: 1.25;
         text-align: left;
       }
 
-      .quick-link-content p {
-        font-size: 0.8rem;
-        color: #667085;
-        line-height: 1.6;
-        margin-bottom: 6px;
-        text-align: left;
+      .quick-link-content h3::before {
+        content: '';
+        flex-shrink: 0;
+        width: 14px;
+        height: 3px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #007fff 0 62%, #f7d618 62% 76%, #ce1021 76% 100%);
       }
 
-      .quick-link-action {
-        color: #1a1a1a;
-        font-size: 0.75rem;
-        font-weight: 700;
+      .quick-link-content p {
+        font-size: 0.84rem;
+        color: var(--ql-muted);
+        line-height: 1.5;
+        margin: 0 0 8px;
+        text-align: left;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .ql-go {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        text-decoration: none;
-        text-transform: capitalize;
-        margin-top: 8px;
-        line-height: 1.2;
-        text-align: left;
-        position: relative;
-        z-index: 1;
-        transition:
-          gap 0.3s ease,
-          color 0.3s ease;
-      }
-      .quick-link-action::after {
-        content: '→';
-        font-size: 0.85rem;
-        transition: transform 0.3s ease;
-      }
-      .quick-link-item:hover .quick-link-action {
-        color: var(--accent-text);
         gap: 8px;
-      }
-      .quick-link-item:hover .quick-link-action::after {
-        transform: translateX(3px);
+        align-self: flex-start;
+        color: var(--accent-text);
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.2;
       }
 
-      .connector-line {
-        width: 1px;
-        height: 70px;
-        background: linear-gradient(to bottom, transparent, rgba(0, 127, 255, 0.6), transparent);
-        margin: 0 12px;
-        flex-shrink: 0;
-        opacity: 0.35;
+      .ql-go-arr {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: rgba(31, 155, 217, 0.1);
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease,
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .quick-link-item:hover .ql-go-arr,
+      .quick-link-item:focus-visible .ql-go-arr {
+        background: #1f9bd9;
+        color: #ffffff;
+        transform: translateX(3px);
       }
 
       @keyframes quick-links-marquee {
@@ -4434,14 +4637,6 @@ interface PresidentSlide {
           height: 42px;
         }
 
-        .quick-links-section {
-          --quick-link-width: 240px;
-        }
-
-        .connector-line {
-          display: none;
-        }
-
         .offer-section,
         .expertise-section,
         .president-section,
@@ -4585,13 +4780,13 @@ interface PresidentSlide {
           white-space: normal;
         }
 
-        .quick-links-section {
-          --quick-link-width: 220px;
+        .ql-section {
+          --quick-link-width: 300px;
         }
 
         .quick-link-icon {
-          width: 54px;
-          height: 54px;
+          width: 64px;
+          height: 64px;
         }
 
         .quick-link-content h3 {
@@ -4822,18 +5017,18 @@ interface PresidentSlide {
           height: 190px;
         }
 
-        .quick-links-section {
-          --quick-link-width: 240px;
+        .ql-section {
+          --quick-link-width: 280px;
         }
 
         .quick-link-item {
-          padding: 10px 12px;
-          gap: 10px;
+          padding: 12px;
+          gap: 12px;
         }
 
         .quick-link-icon {
-          width: 46px;
-          height: 46px;
+          width: 60px;
+          height: 60px;
         }
 
         .quick-link-content h3 {
@@ -4845,13 +5040,6 @@ interface PresidentSlide {
           font-size: 0.8rem;
           line-height: 1.4;
           margin-bottom: 4px;
-        }
-
-        .quick-link-action {
-          font-size: 0.75rem;
-          padding: 8px 12px;
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.12);
         }
 
         .read-more-link {
@@ -5118,29 +5306,27 @@ interface PresidentSlide {
       :host-context([data-theme="dark"]) .sec-sub { color: #9fb0c3; }
 
       /* Quick Links */
-      :host-context([data-theme="dark"]) .ql-section { background: #243447; border-color: #2d4156; }
+      :host-context([data-theme="dark"]) .ql-section { border-color: #2d4156; }
       :host-context([data-theme="dark"]) .ql-info h3 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .ql-info p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .ql-cta { color: #4fc3f7; }
 
       /* Quick Link marquee cards */
+      :host-context([data-theme="dark"]) .ql-section { --ql-bg: #1a2332; --ql-ink: #e4eaf0; --ql-muted: #9fb0c3; }
       :host-context([data-theme="dark"]) .quick-link-item {
-        background: linear-gradient(160deg, rgba(36, 52, 71, 0.9), rgba(36, 52, 71, 0.6));
-        border-color: #2d4156;
-        box-shadow: 0 12px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        background: #243447;
+        border-color: rgba(255, 255, 255, 0.07);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
       }
-      :host-context([data-theme="dark"]) .quick-link-item::after { border-color: rgba(79, 195, 247, 0.1); }
-      :host-context([data-theme="dark"]) .quick-link-item:hover {
-        border-color: rgba(79, 195, 247, 0.3);
-        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      :host-context([data-theme="dark"]) .quick-link-item:hover,
+      :host-context([data-theme="dark"]) .quick-link-item:focus-visible {
+        border-color: rgba(79, 195, 247, 0.4);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
       }
-      :host-context([data-theme="dark"]) .quick-link-icon { background: #2a3d52; border-color: #2d4156; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.3); }
-      :host-context([data-theme="dark"]) .quick-link-content h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .quick-link-content p { color: #a0b0c0; }
-      :host-context([data-theme="dark"]) .quick-link-action { color: #4fc3f7; }
-      :host-context([data-theme="dark"]) .quick-link-item:hover .quick-link-action { color: #81d4fa; }
-      :host-context([data-theme="dark"]) .quick-links-marquee::before { background: linear-gradient(90deg, #1a2332 0%, rgba(26, 35, 50, 0) 100%); }
-      :host-context([data-theme="dark"]) .quick-links-marquee::after { background: linear-gradient(270deg, #1a2332 0%, rgba(26, 35, 50, 0) 100%); }
+      :host-context([data-theme="dark"]) .quick-link-icon { background: #1b2a3a; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); }
+      :host-context([data-theme="dark"]) .ql-go { color: #4fc3f7; }
+      :host-context([data-theme="dark"]) .ql-go-arr { background: rgba(79, 195, 247, 0.14); }
+      :host-context([data-theme="dark"]) .quick-link-item:hover .ql-go-arr { background: #4fc3f7; color: #0b1626; }
 
       /* Offer */
       :host-context([data-theme="dark"]) .offer-section { background: #1a2332; }
@@ -5165,22 +5351,41 @@ interface PresidentSlide {
       :host-context([data-theme="dark"]) .ct-sep { background: linear-gradient(to bottom, transparent, rgba(79,195,247,0.4), transparent); }
 
       /* President */
-      :host-context([data-theme="dark"]) .pres-section { background: #243447; }
-      :host-context([data-theme="dark"]) .pres-title { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .pres-para { color: #9fb0c3; }
-      :host-context([data-theme="dark"]) .pres-dot { background: #2d4156; }
-      :host-context([data-theme="dark"]) .pres-dot.on { background: #4fc3f7; }
+      :host-context([data-theme="dark"]) .pres-section {
+        --pres-ink: #e4eaf0;
+        --pres-text: #9fb0c3;
+        --pres-line: rgba(255, 255, 255, 0.1);
+        background: linear-gradient(180deg, #1d2b3c 0%, #1a2332 100%);
+      }
+      :host-context([data-theme="dark"]) .pres-media::before { border-color: rgba(79, 195, 247, 0.3); }
+      :host-context([data-theme="dark"]) .pres-media::after { background-image: radial-gradient(rgba(79, 195, 247, 0.4) 1.5px, transparent 1.6px); }
+      :host-context([data-theme="dark"]) .pres-img-stage { box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.6); }
+      :host-context([data-theme="dark"]) .pres-caption { background: rgba(26, 35, 50, 0.85); }
+      :host-context([data-theme="dark"]) .pres-caption span:last-child,
+      :host-context([data-theme="dark"]) .pres-eyebrow { color: #4fc3f7; }
+      :host-context([data-theme="dark"]) .pres-eyebrow { background: rgba(79, 195, 247, 0.12); }
+      :host-context([data-theme="dark"]) .pres-btn { box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.6); }
+      :host-context([data-theme="dark"]) .pres-arrow { background: #243447; color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .pres-arrow:hover { background: #4fc3f7; border-color: #4fc3f7; color: #0b1626; }
+      :host-context([data-theme="dark"]) .pres-dot { background: rgba(255, 255, 255, 0.16); }
+      :host-context([data-theme="dark"]) .pres-dot.on { background: rgba(79, 195, 247, 0.2); }
+      :host-context([data-theme="dark"]) .pres-dot-fill { background: #4fc3f7; }
 
       /* Newsletter / News */
       :host-context([data-theme="dark"]) .nl-section { background: #1a2332; }
       :host-context([data-theme="dark"]) .feature-img-section { background: #1a2332; }
       :host-context([data-theme="dark"]) .nl-head h2 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .nl-card { background: #243447; box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
-      :host-context([data-theme="dark"]) .nl-card:hover { box-shadow: 0 16px 32px rgba(0,0,0,0.5); }
+      :host-context([data-theme="dark"]) .nl-card { --nl-ink: #e4eaf0; --nl-muted: #9fb0c3; --nl-line: rgba(255,255,255,0.08); background: #243447; box-shadow: 0 10px 26px rgba(0,0,0,0.35); }
+      :host-context([data-theme="dark"]) .nl-card:hover,
+      :host-context([data-theme="dark"]) .nl-card:focus-visible { border-color: rgba(79,195,247,0.4); box-shadow: 0 22px 44px rgba(0,0,0,0.5); }
       :host-context([data-theme="dark"]) .nl-body { background: #243447; }
-      :host-context([data-theme="dark"]) .nl-body h3 { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .nl-card:hover .nl-body h3 { color: #81d4fa; }
+      :host-context([data-theme="dark"]) .nl-img-wrap { background: #1b2a3a; }
+      :host-context([data-theme="dark"]) .nl-chip { background: rgba(16, 28, 44, 0.82); }
+      :host-context([data-theme="dark"]) .nl-date svg { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .nl-link { color: #4fc3f7; }
-      :host-context([data-theme="dark"]) .nl-link:hover { color: #81d4fa; }
+      :host-context([data-theme="dark"]) .nl-arr { background: rgba(79,195,247,0.14); color: #4fc3f7; }
+      :host-context([data-theme="dark"]) .nl-card:hover .nl-arr { background: #4fc3f7; color: #0b1626; }
       /* News area: placeholder cards while loading, message when nothing can be shown */
       .nl-skeletons {
         display: grid;
@@ -5268,18 +5473,18 @@ interface PresidentSlide {
       }
       :host-context([data-theme="dark"]) .ce-aside .nl-btn.ce-cta { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
       :host-context([data-theme="dark"]) .ce-aside .nl-btn.ce-cta:hover { background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover); color: var(--btn-primary-text); }
-      .nl-btn:not(.ce-cta), .pres-btn {
+      .nl-btn:not(.ce-cta) {
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         min-height: var(--btn-height); padding: 0 28px; border-radius: var(--btn-radius);
         font-size: var(--btn-font-size); font-weight: var(--btn-font-weight);
         letter-spacing: normal; text-transform: none; text-decoration: none; line-height: 1.2;
         background: transparent; color: var(--btn-outline); border: 1.5px solid var(--btn-outline);
       }
-      .nl-btn:not(.ce-cta):hover, .pres-btn:hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); border-color: var(--btn-outline); }
-      :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta), :host-context([data-theme="dark"]) .pres-btn { background: transparent; color: var(--btn-outline); border-color: var(--btn-outline); }
-      :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta):hover, :host-context([data-theme="dark"]) .pres-btn:hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); }
+      .nl-btn:not(.ce-cta):hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); border-color: var(--btn-outline); }
+      :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta) { background: transparent; color: var(--btn-outline); border-color: var(--btn-outline); }
+      :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta):hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); }
       .exp-cta, .practice-cta, .quick-link-action, .president-learn-btn, .newsletter-learn-btn { text-transform: none; letter-spacing: normal; }
-      .nl-btn::before, .pres-btn::before { display: none; }
+      .nl-btn::before { display: none; }
       /* ── Shared section titles and spacing (variables live in styles.css) ── */
       .nl-head h2,
       .sec-title,
@@ -5408,7 +5613,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   ql = [
     {
       key: 'news',
-      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg',
+      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_pad,b_auto:predominant,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg',
       title: 'home.quickLinks.items.news.title',
       body: 'home.quickLinks.items.news.body',
       action: 'home.quickLinks.items.news.action',
@@ -5540,11 +5745,22 @@ export class HomeComponent implements OnInit, AfterViewInit {
     return `url('${url.replace('/upload/', `/upload/w_${this.heroWidth},q_auto,f_auto/`)}')`;
   }
 
-  nextPresSlide() {
+  /** `manual` restarts the 8 s timer, so a picked slide gets its full time (and its pill fills in step). */
+  nextPresSlide(manual = false) {
     this.currentPresSlide.update((c) => (c === this.presSlides.length - 1 ? 0 : c + 1));
+    if (manual) this.restartPresTimer();
+  }
+  prevPresSlide() {
+    this.currentPresSlide.update((c) => (c === 0 ? this.presSlides.length - 1 : c - 1));
+    this.restartPresTimer();
   }
   gotoPresSlide(i: number) {
     this.currentPresSlide.set(i);
+    this.restartPresTimer();
+  }
+  private restartPresTimer() {
+    if (this.presIntervalId) window.clearInterval(this.presIntervalId);
+    this.presIntervalId = window.setInterval(() => this.nextPresSlide(), 8000);
   }
 
   private transitionToSlide(nextIndex: number) {
@@ -5684,6 +5900,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       image,
       date: this.formatDate(post.date),
       link: post.external_link?.trim() || undefined,
+      ...newsCategory(category),
     };
   }
 
@@ -5725,10 +5942,40 @@ type PostsResponse = {
   posts?: ApiPost[];
 };
 
+/** The feed's categories, in English or French, mapped to their wording on the site. */
+const NEWS_CATEGORIES: Record<string, { group: string; key: string }> = {
+  news: { group: 'news', key: 'header.nav.news' },
+  actualite: { group: 'news', key: 'header.nav.news' },
+  actualites: { group: 'news', key: 'header.nav.news' },
+  event: { group: 'event', key: 'news.insights.topics.series.events' },
+  events: { group: 'event', key: 'news.insights.topics.series.events' },
+  evenement: { group: 'event', key: 'news.insights.topics.series.events' },
+  evenements: { group: 'event', key: 'news.insights.topics.series.events' },
+  announcement: { group: 'announcement', key: 'home.newsletter.categories.announcements' },
+  announcements: { group: 'announcement', key: 'home.newsletter.categories.announcements' },
+  annonce: { group: 'announcement', key: 'home.newsletter.categories.announcements' },
+  annonces: { group: 'announcement', key: 'home.newsletter.categories.announcements' },
+};
+
+/** Looks a category up ignoring case and accents; any other category shows as sent. */
+function newsCategory(category: string): { categoryKey?: string; categoryGroup?: string } {
+  const id = category
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+  const match = NEWS_CATEGORIES[id];
+  return match ? { categoryKey: match.key, categoryGroup: match.group } : {};
+}
+
 type HomeNewsPost = {
   id: number;
   title: string;
   category: string;
+  /** Translation key for the category, when there is one. */
+  categoryKey?: string;
+  /** news, event or announcement: sets the colour of the chip's dot. */
+  categoryGroup?: string;
   image: string;
   date: string;
   link?: string;

@@ -636,7 +636,10 @@
       "loading": "Nachrichten werden geladen…",
       "unavailable": "Die Nachrichten können derzeit nicht angezeigt werden.",
       "empty": "Noch keine Nachrichten. Schauen Sie bald wieder vorbei.",
-      "retry": "Erneut versuchen"
+      "retry": "Erneut versuchen",
+      "categories": {
+        "announcements": "Ankündigungen"
+      }
     },
     "explainer": {
       "eyebrow": "Demokratische Republik Kongo",
