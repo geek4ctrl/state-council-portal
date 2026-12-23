@@ -545,47 +545,67 @@ interface PresidentSlide {
       <section class="pres-section">
         <div class="pres-aurora pres-a1"></div>
         <div class="pres-aurora pres-a2"></div>
-        <div class="pres-aurora pres-a3"></div>
         <div class="container">
           <div class="pres-layout">
-            <div class="pres-img-stage" >
-              
-              <div class="pres-img-frame">
+            <figure class="pres-media">
+              <div class="pres-img-stage">
                 <img
                   [src]="presSlides[currentPresSlide()].image"
                   [alt]="'home.president.imageAlt' | i18n"
                 />
                 <div class="pres-img-overlay"></div>
-                <div class="pres-img-grid"></div>
+                <figcaption class="pres-caption">
+                  <span class="pres-caption-bar" aria-hidden="true"></span>
+                  <strong>{{ 'organization.chart.peopleFirstPresidentName' | i18n }}</strong>
+                  <span>{{ 'organization.chart.roles.firstPresident' | i18n }}</span>
+                </figcaption>
               </div>
-              <div class="pres-img-shadow"></div>
-            </div>
+            </figure>
             <div class="pres-content">
-              <h2 class="pres-title">{{ presSlides[currentPresSlide()].titleKey | i18n }}</h2>
-              @for (p of presSlides[currentPresSlide()].paragraphKeys; track p) {
-                <p class="pres-para">{{ p | i18n }}</p>
+              <span class="pres-eyebrow">
+                <span class="pres-eyebrow-dot" aria-hidden="true"></span>
+                {{ 'organization.chart.roles.firstPresident' | i18n }}
+              </span>
+              @for (slide of [presSlides[currentPresSlide()]]; track slide.id) {
+                <div class="pres-slide">
+                  <h2 class="pres-title">{{ slide.titleKey | i18n }}</h2>
+                  @for (p of slide.paragraphKeys; track p; let first = $first) {
+                    <p class="pres-para" [class.pres-lead]="first">{{ p | i18n }}</p>
+                  }
+                </div>
               }
-              <a
-                class="pres-btn mag-btn"
-                routerLink="/presentation/premiere-presidente"
-              >
-                <span>{{ 'home.president.cta' | i18n }}</span>
-                <div class="pres-btn-aura"></div>
-              </a>
-              <div class="pres-dots">
-                @for (s of presSlides; track s.id; let i = $index) {
-                  <button
-                    type="button"
-                    class="pres-dot"
-                    [class.on]="i === currentPresSlide()"
-                    [attr.aria-label]="'a11y.goToSlide' | i18n: { n: i + 1 }"
-                    [attr.aria-current]="i === currentPresSlide() ? 'true' : null"
-                    (click)="gotoPresSlide(i)"
-                  >
-                    <span class="pdot-inner"></span>
-                    <span class="pdot-wave"></span>
+              <div class="pres-foot">
+                <a class="pres-btn" routerLink="/presentation/premiere-presidente">
+                  <span>{{ 'home.president.cta' | i18n }}</span>
+                  <span class="pres-btn-arr" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
+                </a>
+                <div class="pres-nav">
+                  <button type="button" class="pres-arrow" [attr.aria-label]="'a11y.prevSlide' | i18n" (click)="prevPresSlide()">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
                   </button>
-                }
+                  <div class="pres-dots">
+                    @for (s of presSlides; track s.id; let i = $index) {
+                      <button
+                        type="button"
+                        class="pres-dot"
+                        [class.on]="i === currentPresSlide()"
+                        [attr.aria-label]="'a11y.goToSlide' | i18n: { n: i + 1 }"
+                        [attr.aria-current]="i === currentPresSlide() ? 'true' : null"
+                        (click)="gotoPresSlide(i)"
+                      >
+                        <span class="pres-dot-fill"></span>
+                      </button>
+                    }
+                  </div>
+                  <button type="button" class="pres-arrow" [attr.aria-label]="'a11y.nextSlide' | i18n" (click)="nextPresSlide(true)">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                  </button>
+                  <span class="pres-count" aria-hidden="true">
+                    <b>{{ currentPresSlide() + 1 }}</b> / {{ presSlides.length }}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -918,11 +938,11 @@ interface PresidentSlide {
       @keyframes presImgIn {
         from {
           opacity: 0;
-          transform: translateX(-60px) rotateY(20deg);
+          transform: translateX(-40px);
         }
         to {
           opacity: 1;
-          transform: translateX(0) rotateY(0);
+          transform: translateX(0);
         }
       }
       @keyframes presContentIn {
@@ -933,16 +953,6 @@ interface PresidentSlide {
         to {
           opacity: 1;
           transform: translateX(0);
-        }
-      }
-      @keyframes dotWave {
-        from {
-          transform: scale(1);
-          opacity: 0.8;
-        }
-        to {
-          transform: scale(3);
-          opacity: 0;
         }
       }
       @keyframes gridMove {
@@ -2347,8 +2357,11 @@ interface PresidentSlide {
 
       /* ━━━━━━━━━━━━━━ PRESIDENT ━━━━━━━━━━━━━━ */
       .pres-section {
-        padding: 90px 0;
-        background: #ececf1;
+        --pres-ink: #10233d;
+        --pres-text: #4a5a6e;
+        --pres-line: rgba(15, 35, 60, 0.1);
+        padding: 100px 0;
+        background: linear-gradient(180deg, #f3f6fa 0%, #eef2f7 100%);
         position: relative;
         overflow: hidden;
       }
@@ -2359,217 +2372,357 @@ interface PresidentSlide {
         pointer-events: none;
       }
       .pres-a1 {
-        width: 600px;
-        height: 600px;
-        top: -200px;
-        right: -150px;
-        background: radial-gradient(circle, rgba(184, 134, 11, 0.22), transparent 70%);
-        animation: auroraShift 10s ease-in-out infinite;
+        width: 560px;
+        height: 560px;
+        top: -220px;
+        right: -160px;
+        background: radial-gradient(circle, rgba(226, 169, 30, 0.16), transparent 70%);
+        animation: auroraShift 14s ease-in-out infinite;
       }
       .pres-a2 {
-        width: 400px;
-        height: 400px;
-        bottom: -100px;
-        left: -100px;
-        background: radial-gradient(circle, rgba(44, 62, 80, 0.12), transparent 70%);
-        animation: auroraShift 14s ease-in-out infinite reverse;
-      }
-      .pres-a3 {
-        width: 250px;
-        height: 250px;
-        top: 40%;
-        left: 40%;
-        background: radial-gradient(circle, rgba(184, 134, 11, 0.08), transparent 70%);
-        animation: auroraShift 7s ease-in-out infinite;
+        width: 460px;
+        height: 460px;
+        bottom: -180px;
+        left: -140px;
+        background: radial-gradient(circle, rgba(31, 155, 217, 0.14), transparent 70%);
+        animation: auroraShift 18s ease-in-out infinite reverse;
       }
       .pres-layout {
         display: grid;
-        grid-template-columns: 420px 1fr;
-        gap: 70px;
+        grid-template-columns: 400px 1fr;
+        gap: 84px;
         align-items: center;
         position: relative;
         z-index: 1;
       }
-      .pres-img-stage {
+
+      /* Portrait: rounded photo with an offset outline frame and a dotted corner behind it. */
+      .pres-media {
         position: relative;
-        height: 520px;
-        border-radius: var(--radius-lg);
-        overflow: hidden;
+        height: 500px;
+        margin: 0;
         animation: presImgIn 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both;
-        transform-style: preserve-3d;
       }
-      .pres-img-frame {
+      .pres-media::before {
+        content: '';
+        position: absolute;
+        inset: 22px -22px -22px 22px;
+        border: 1.5px solid rgba(31, 155, 217, 0.35);
+        border-radius: 24px;
+        pointer-events: none;
+      }
+      .pres-media::after {
+        content: '';
+        position: absolute;
+        top: -26px;
+        left: -26px;
+        width: 120px;
+        height: 120px;
+        background-image: radial-gradient(rgba(31, 155, 217, 0.45) 1.5px, transparent 1.6px);
+        background-size: 14px 14px;
+        pointer-events: none;
+      }
+      .pres-img-stage {
         position: absolute;
         inset: 0;
+        z-index: 1;
+        border-radius: 24px;
+        overflow: hidden;
+        background: linear-gradient(160deg, #ffffff 0%, #dde7f2 100%);
+        box-shadow:
+          0 2px 6px rgba(15, 35, 60, 0.06),
+          0 30px 60px -18px rgba(15, 35, 60, 0.3);
       }
-      .pres-img-frame img {
+      .pres-img-stage img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.6s ease;
+        object-position: top center;
+        display: block;
+        transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .pres-img-stage:hover .pres-img-frame img {
-        transform: scale(1.05);
+      .pres-media:hover .pres-img-stage img {
+        transform: scale(1.03);
       }
       .pres-img-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, transparent 40%, rgba(0, 18, 45, 0.5) 100%);
+        background: linear-gradient(180deg, transparent 55%, rgba(8, 22, 44, 0.55) 100%);
         pointer-events: none;
       }
-      .pres-img-grid {
+
+      /* Name plate over the bottom of the photo. */
+      .pres-caption {
         position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-        background-size: 30px 30px;
-        opacity: 0;
-        transition: opacity 0.4s ease;
-        pointer-events: none;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        display: grid;
+        gap: 2px;
+        padding: 14px 16px 13px 20px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.86);
+        -webkit-backdrop-filter: blur(10px) saturate(1.4);
+        backdrop-filter: blur(10px) saturate(1.4);
+        box-shadow: 0 10px 24px rgba(8, 22, 44, 0.18);
+        overflow: hidden;
       }
-      .pres-img-stage:hover .pres-img-grid {
-        opacity: 1;
-      }
-      .pres-img-shadow {
+      .pres-caption-bar {
         position: absolute;
-        bottom: -20px;
-        left: 10%;
-        right: 10%;
-        height: 40px;
-        background: radial-gradient(ellipse, rgba(0, 0, 0, 0.3), transparent 70%);
-        filter: blur(10px);
-        pointer-events: none;
-        transition:
-          transform 0.5s ease,
-          opacity 0.5s ease;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+        background: linear-gradient(180deg, #007fff 0 62%, #f7d618 62% 76%, #ce1021 76% 100%);
       }
-      .pres-img-stage:hover .pres-img-shadow {
-        transform: translateY(8px) scaleX(0.9);
-        opacity: 0.6;
+      .pres-caption strong {
+        font-size: 0.98rem;
+        font-weight: 800;
+        color: var(--pres-ink);
+        line-height: 1.25;
+      }
+      .pres-caption span:last-child {
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-text);
       }
 
       .pres-content {
+        min-width: 0;
         animation: presContentIn 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.4s both;
       }
+      .pres-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px 6px 10px;
+        margin-bottom: 18px;
+        border-radius: 999px;
+        background: rgba(31, 155, 217, 0.1);
+        color: var(--accent-text);
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .pres-eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #1f9bd9;
+        box-shadow: 0 0 0 3px rgba(31, 155, 217, 0.2);
+      }
+
+      /* The slide's text is rebuilt on each change, so it eases in every time. */
+      .pres-slide {
+        min-height: 300px;
+      }
       .pres-title {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #2c3e50;
-        margin-bottom: 24px;
-        line-height: 1.2;
-        letter-spacing: 1px;
+        font-size: clamp(1.75rem, 2.4vw, 2.35rem);
+        font-weight: 800;
+        color: var(--pres-ink);
+        margin: 0 0 26px;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
         position: relative;
-        padding-bottom: 14px;
+        padding-bottom: 18px;
       }
       .pres-title::after {
         content: '';
         position: absolute;
         left: 0;
         bottom: 0;
-        width: 70px;
-        height: 3px;
-        background: linear-gradient(90deg, #1F9BD9, transparent);
+        width: 64px;
+        height: 4px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #007fff 0 62%, #f7d618 62% 76%, #ce1021 76% 100%);
       }
       .pres-para {
-        font-size: 0.93rem;
-        line-height: 1.8;
-        color: #4b5563;
-        margin-bottom: 14px;
+        font-size: 0.95rem;
+        line-height: 1.75;
+        color: var(--pres-text);
+        margin: 0 0 14px;
         display: -webkit-box;
         -webkit-line-clamp: 3;
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
+      .pres-para.pres-lead {
+        -webkit-line-clamp: 4;
+        font-size: 1.05rem;
+        color: var(--pres-ink);
+        font-weight: 500;
+      }
+
+      .pres-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px 28px;
+        margin-top: 30px;
+        padding-top: 26px;
+        border-top: 1px solid var(--pres-line);
+      }
       .pres-btn {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        padding: 14px 36px;
-        background: transparent;
-        color: var(--accent-text);
-        border: 1.5px solid #1F9BD9;
-        font-size: 0.88rem;
+        gap: 12px;
+        min-height: var(--btn-height, 48px);
+        padding: 6px 6px 6px 24px;
+        border-radius: 999px;
+        border: none;
+        background: var(--btn-primary-bg, #146fa3);
+        color: var(--btn-primary-text, #ffffff);
+        font-size: var(--btn-font-size, 0.9rem);
         font-weight: 700;
-        cursor: pointer;
-        margin-top: 18px;
-        text-transform: capitalize;
         text-decoration: none;
-        border-radius: var(--radius-sm);
-        align-self: flex-start;
-        position: relative;
-        overflow: hidden;
+        box-shadow: 0 10px 22px -8px rgba(20, 111, 163, 0.6);
         transition:
-          color 0.3s ease,
-          background 0.3s ease,
-          transform 0.25s ease;
+          background-color 0.3s ease,
+          box-shadow 0.3s ease,
+          transform 0.3s ease;
       }
       .pres-btn:hover {
-        background: #1F9BD9;
-        color: #fff;
+        background: var(--btn-primary-bg-hover, #0f5a86);
+        transform: translateY(-2px);
+        box-shadow: 0 16px 28px -10px rgba(20, 111, 163, 0.7);
       }
-      .pres-btn-aura {
-        position: absolute;
-        inset: -2px;
-        border-radius: inherit;
-        background: radial-gradient(circle, rgba(0, 127, 255, 0.4), transparent 70%);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s ease;
+      .pres-btn:focus-visible {
+        outline: 2px solid #1f9bd9;
+        outline-offset: 3px;
       }
-      .pres-btn:hover .pres-btn-aura {
-        opacity: 1;
+      .pres-btn-arr {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.18);
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .pres-btn:hover .pres-btn-arr {
+        transform: translateX(3px);
+      }
+
+      /* Slide controls: arrows, progress pills and a counter. */
+      .pres-nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .pres-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--pres-line);
+        background: #ffffff;
+        color: var(--pres-ink);
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(15, 35, 60, 0.06);
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .pres-arrow:hover {
+        background: var(--accent-text);
+        border-color: var(--accent-text);
+        color: #ffffff;
+      }
+      .pres-arrow:focus-visible,
+      .pres-dot:focus-visible {
+        outline: 2px solid #1f9bd9;
+        outline-offset: 3px;
       }
       .pres-dots {
         display: flex;
-        gap: 12px;
-        margin-top: 24px;
+        align-items: center;
+        gap: 6px;
       }
       .pres-dot {
         position: relative;
-        width: 13px;
-        height: 13px;
-        background: #d0d0d0;
-        border: none;
-        border-radius: 50%;
-        cursor: pointer;
+        width: 10px;
+        height: 6px;
         padding: 0;
-        transition: all 0.3s ease;
-        overflow: visible;
+        border: none;
+        border-radius: 999px;
+        background: rgba(15, 35, 60, 0.16);
+        cursor: pointer;
+        overflow: hidden;
+        transition:
+          width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.3s ease;
       }
+      /* A bigger invisible target for fingers. */
       .pres-dot::before {
         content: '';
         position: absolute;
-        inset: -14px -6px;
+        inset: -14px -4px;
       }
       .pres-dot:hover {
-        transform: scale(1.3);
+        background: rgba(15, 35, 60, 0.3);
       }
       .pres-dot.on {
-        background: #1F9BD9;
-        transform: scale(1.2);
+        width: 40px;
+        background: rgba(31, 155, 217, 0.2);
       }
-      .pdot-inner {
+      .pres-dot-fill {
         position: absolute;
-        inset: 3px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.5);
-        opacity: 0;
-        transition: opacity 0.3s ease;
+        inset: 0;
+        border-radius: inherit;
+        background: #1f9bd9;
+        transform-origin: left center;
+        transform: scaleX(0);
       }
-      .pres-dot.on .pdot-inner {
-        opacity: 1;
+      .pres-dot.on .pres-dot-fill {
+        transform: scaleX(1);
       }
-      .pdot-wave {
-        position: absolute;
-        inset: -5px;
-        border: 2px solid #1F9BD9;
-        border-radius: 50%;
-        opacity: 0;
-        pointer-events: none;
+      .pres-count {
+        min-width: 40px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--pres-text);
+        font-variant-numeric: tabular-nums;
       }
-      .pres-dot.on .pdot-wave {
-        animation: dotWave 1.2s ease-out infinite;
+      .pres-count b {
+        color: var(--pres-ink);
+        font-weight: 800;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .pres-slide {
+          animation: presSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        /* The active pill fills over the 8 s the slide stays up. */
+        .pres-dot.on .pres-dot-fill {
+          animation: presDotFill 8s linear both;
+        }
+      }
+      @keyframes presSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes presDotFill {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
       }
 
       /* ━━━━━━━━━━━━━━ NEWSLETTER ━━━━━━━━━━━━━━ */
@@ -2921,8 +3074,11 @@ interface PresidentSlide {
           grid-template-columns: repeat(2, 1fr);
         }
         .pres-layout {
-          grid-template-columns: 360px 1fr;
-          gap: 50px;
+          grid-template-columns: 340px 1fr;
+          gap: 64px;
+        }
+        .pres-media {
+          height: 440px;
         }
       }
       @media (max-width: 1023px) {
@@ -2971,12 +3127,15 @@ interface PresidentSlide {
         }
         .pres-layout {
           grid-template-columns: 1fr;
-          gap: 40px;
+          gap: 56px;
         }
-        .pres-img-stage {
-          max-width: 400px;
+        .pres-media {
+          width: min(380px, calc(100% - 22px));
           margin: 0 auto;
-          height: 400px;
+          height: 460px;
+        }
+        .pres-slide {
+          min-height: 0;
         }
       }
       @media (max-width: 767px) {
@@ -3077,14 +3236,25 @@ interface PresidentSlide {
         .pres-layout {
           gap: 32px;
         }
-        .pres-img-stage {
-          width: 100%;
-          max-width: 100%;
+        .pres-media {
+          width: calc(100% - 14px);
           margin: 0;
           height: auto;
           aspect-ratio: 4/5;
         }
-        .pres-img-frame img {
+        .pres-media::before {
+          inset: 14px -14px -14px 14px;
+        }
+        .pres-media::after {
+          top: -14px;
+          left: -14px;
+          width: 84px;
+          height: 84px;
+        }
+        .pres-foot {
+          justify-content: flex-start;
+        }
+        .pres-img-stage img {
           object-position: top center;
         }
       }
@@ -3121,9 +3291,6 @@ interface PresidentSlide {
         }
         .nl-head h2 {
           font-size: 1.4rem;
-        }
-        .pres-img-stage {
-          max-width: 100%;
         }
       }
       @media (max-width: 374px) {
@@ -5184,11 +5351,25 @@ interface PresidentSlide {
       :host-context([data-theme="dark"]) .ct-sep { background: linear-gradient(to bottom, transparent, rgba(79,195,247,0.4), transparent); }
 
       /* President */
-      :host-context([data-theme="dark"]) .pres-section { background: #243447; }
-      :host-context([data-theme="dark"]) .pres-title { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .pres-para { color: #9fb0c3; }
-      :host-context([data-theme="dark"]) .pres-dot { background: #2d4156; }
-      :host-context([data-theme="dark"]) .pres-dot.on { background: #4fc3f7; }
+      :host-context([data-theme="dark"]) .pres-section {
+        --pres-ink: #e4eaf0;
+        --pres-text: #9fb0c3;
+        --pres-line: rgba(255, 255, 255, 0.1);
+        background: linear-gradient(180deg, #1d2b3c 0%, #1a2332 100%);
+      }
+      :host-context([data-theme="dark"]) .pres-media::before { border-color: rgba(79, 195, 247, 0.3); }
+      :host-context([data-theme="dark"]) .pres-media::after { background-image: radial-gradient(rgba(79, 195, 247, 0.4) 1.5px, transparent 1.6px); }
+      :host-context([data-theme="dark"]) .pres-img-stage { box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.6); }
+      :host-context([data-theme="dark"]) .pres-caption { background: rgba(26, 35, 50, 0.85); }
+      :host-context([data-theme="dark"]) .pres-caption span:last-child,
+      :host-context([data-theme="dark"]) .pres-eyebrow { color: #4fc3f7; }
+      :host-context([data-theme="dark"]) .pres-eyebrow { background: rgba(79, 195, 247, 0.12); }
+      :host-context([data-theme="dark"]) .pres-btn { box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.6); }
+      :host-context([data-theme="dark"]) .pres-arrow { background: #243447; color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .pres-arrow:hover { background: #4fc3f7; border-color: #4fc3f7; color: #0b1626; }
+      :host-context([data-theme="dark"]) .pres-dot { background: rgba(255, 255, 255, 0.16); }
+      :host-context([data-theme="dark"]) .pres-dot.on { background: rgba(79, 195, 247, 0.2); }
+      :host-context([data-theme="dark"]) .pres-dot-fill { background: #4fc3f7; }
 
       /* Newsletter / News */
       :host-context([data-theme="dark"]) .nl-section { background: #1a2332; }
@@ -5292,18 +5473,18 @@ interface PresidentSlide {
       }
       :host-context([data-theme="dark"]) .ce-aside .nl-btn.ce-cta { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
       :host-context([data-theme="dark"]) .ce-aside .nl-btn.ce-cta:hover { background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover); color: var(--btn-primary-text); }
-      .nl-btn:not(.ce-cta), .pres-btn {
+      .nl-btn:not(.ce-cta) {
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         min-height: var(--btn-height); padding: 0 28px; border-radius: var(--btn-radius);
         font-size: var(--btn-font-size); font-weight: var(--btn-font-weight);
         letter-spacing: normal; text-transform: none; text-decoration: none; line-height: 1.2;
         background: transparent; color: var(--btn-outline); border: 1.5px solid var(--btn-outline);
       }
-      .nl-btn:not(.ce-cta):hover, .pres-btn:hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); border-color: var(--btn-outline); }
-      :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta), :host-context([data-theme="dark"]) .pres-btn { background: transparent; color: var(--btn-outline); border-color: var(--btn-outline); }
-      :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta):hover, :host-context([data-theme="dark"]) .pres-btn:hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); }
+      .nl-btn:not(.ce-cta):hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); border-color: var(--btn-outline); }
+      :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta) { background: transparent; color: var(--btn-outline); border-color: var(--btn-outline); }
+      :host-context([data-theme="dark"]) .nl-btn:not(.ce-cta):hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); }
       .exp-cta, .practice-cta, .quick-link-action, .president-learn-btn, .newsletter-learn-btn { text-transform: none; letter-spacing: normal; }
-      .nl-btn::before, .pres-btn::before { display: none; }
+      .nl-btn::before { display: none; }
       /* ── Shared section titles and spacing (variables live in styles.css) ── */
       .nl-head h2,
       .sec-title,
@@ -5564,11 +5745,22 @@ export class HomeComponent implements OnInit, AfterViewInit {
     return `url('${url.replace('/upload/', `/upload/w_${this.heroWidth},q_auto,f_auto/`)}')`;
   }
 
-  nextPresSlide() {
+  /** `manual` restarts the 8 s timer, so a picked slide gets its full time (and its pill fills in step). */
+  nextPresSlide(manual = false) {
     this.currentPresSlide.update((c) => (c === this.presSlides.length - 1 ? 0 : c + 1));
+    if (manual) this.restartPresTimer();
+  }
+  prevPresSlide() {
+    this.currentPresSlide.update((c) => (c === 0 ? this.presSlides.length - 1 : c - 1));
+    this.restartPresTimer();
   }
   gotoPresSlide(i: number) {
     this.currentPresSlide.set(i);
+    this.restartPresTimer();
+  }
+  private restartPresTimer() {
+    if (this.presIntervalId) window.clearInterval(this.presIntervalId);
+    this.presIntervalId = window.setInterval(() => this.nextPresSlide(), 8000);
   }
 
   private transitionToSlide(nextIndex: number) {
