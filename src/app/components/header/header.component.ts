@@ -51,6 +51,8 @@ export class HeaderComponent implements AfterViewInit {
 
   // Dark mode
   isDarkMode = signal(false);
+  /** True once the visitor has used the switch, so the icon only animates on a click, not on page load. */
+  themeAnimated = signal(false);
 
   // Scroll throttle
   private scrollRafId: number | null = null;
@@ -270,6 +272,7 @@ export class HeaderComponent implements AfterViewInit {
 
   // --- Dark mode ---
   toggleTheme(): void {
+    this.themeAnimated.set(true);
     const next = !this.isDarkMode();
     this.isDarkMode.set(next);
     if (typeof document !== 'undefined') {

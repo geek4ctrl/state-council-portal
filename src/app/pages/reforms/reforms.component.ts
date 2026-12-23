@@ -48,9 +48,9 @@ import { FooterComponent } from '../../components/footer/footer.component';
           <p class="section-description">{{ 'reforms.initiatives.body' | i18n }}</p>
 
           <!-- Process Flow -->
-          <div class="process-flow-container">
+          <div class="process-flow-container" #processFlow>
             <!-- Step 1 -->
-            <div class="process-step">
+            <div class="process-step" style="--k:0">
               <div class="step-number">01</div>
               <div class="step-content tilt-card" style="--i:0">
                 <div class="step-icon-wrapper" style="background: linear-gradient(135deg, #82BCDC 0%, #1EA2DD 100%);">
@@ -65,20 +65,18 @@ import { FooterComponent } from '../../components/footer/footer.component';
                 <p>{{ 'reforms.initiatives.steps.1.body' | i18n }}</p>
                 <div class="step-badge critical">{{ 'reforms.initiatives.badges.critical' | i18n }}</div>
               </div>
-              <div class="arrow-connector">
-                <svg viewBox="0 0 100 60" preserveAspectRatio="none">
-                  <defs>
-                    <marker id="arrowhead1" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-                      <polygon points="0 0, 10 3, 0 6" fill="#82BCDC"/>
-                    </marker>
-                  </defs>
-                  <path d="M0,30 Q50,10 100,30" stroke="#82BCDC" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#arrowhead1)"/>
+              <div class="arrow-connector" aria-hidden="true">
+                <svg class="arrow-line" viewBox="0 0 100 60" preserveAspectRatio="none" focusable="false">
+                  <path class="arrow-path" pathLength="100" d="M0,30 Q50,10 100,30" />
+                </svg>
+                <svg class="arrow-head up" viewBox="0 0 10 6" focusable="false">
+                  <polygon points="0 0, 10 3, 0 6" />
                 </svg>
               </div>
             </div>
 
             <!-- Step 2 -->
-            <div class="process-step">
+            <div class="process-step" style="--k:1">
               <div class="step-number">02</div>
               <div class="step-content tilt-card" style="--i:1">
                 <div class="step-icon-wrapper" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);">
@@ -91,20 +89,18 @@ import { FooterComponent } from '../../components/footer/footer.component';
                 <p>{{ 'reforms.initiatives.steps.2.body' | i18n }}</p>
                 <div class="step-badge high">{{ 'reforms.initiatives.badges.high' | i18n }}</div>
               </div>
-              <div class="arrow-connector">
-                <svg viewBox="0 0 100 60" preserveAspectRatio="none">
-                  <defs>
-                    <marker id="arrowhead2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-                      <polygon points="0 0, 10 3, 0 6" fill="#82BCDC"/>
-                    </marker>
-                  </defs>
-                  <path d="M0,30 Q50,50 100,30" stroke="#82BCDC" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#arrowhead2)"/>
+              <div class="arrow-connector" aria-hidden="true">
+                <svg class="arrow-line" viewBox="0 0 100 60" preserveAspectRatio="none" focusable="false">
+                  <path class="arrow-path" pathLength="100" d="M0,30 Q50,50 100,30" />
+                </svg>
+                <svg class="arrow-head down" viewBox="0 0 10 6" focusable="false">
+                  <polygon points="0 0, 10 3, 0 6" />
                 </svg>
               </div>
             </div>
 
             <!-- Step 3 -->
-            <div class="process-step">
+            <div class="process-step" style="--k:2">
               <div class="step-number">03</div>
               <div class="step-content tilt-card" style="--i:2">
                 <div class="step-icon-wrapper" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);">
@@ -118,20 +114,18 @@ import { FooterComponent } from '../../components/footer/footer.component';
                 <p>{{ 'reforms.initiatives.steps.3.body' | i18n }}</p>
                 <div class="step-badge medium">{{ 'reforms.initiatives.badges.medium' | i18n }}</div>
               </div>
-              <div class="arrow-connector">
-                <svg viewBox="0 0 100 60" preserveAspectRatio="none">
-                  <defs>
-                    <marker id="arrowhead3" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-                      <polygon points="0 0, 10 3, 0 6" fill="#82BCDC"/>
-                    </marker>
-                  </defs>
-                  <path d="M0,30 Q50,10 100,30" stroke="#82BCDC" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#arrowhead3)"/>
+              <div class="arrow-connector" aria-hidden="true">
+                <svg class="arrow-line" viewBox="0 0 100 60" preserveAspectRatio="none" focusable="false">
+                  <path class="arrow-path" pathLength="100" d="M0,30 Q50,10 100,30" />
+                </svg>
+                <svg class="arrow-head up" viewBox="0 0 10 6" focusable="false">
+                  <polygon points="0 0, 10 3, 0 6" />
                 </svg>
               </div>
             </div>
 
             <!-- Step 4 -->
-            <div class="process-step">
+            <div class="process-step" style="--k:3">
               <div class="step-number">04</div>
               <div class="step-content tilt-card" style="--i:3">
                 <div class="step-icon-wrapper" style="background: linear-gradient(135deg, #7d8a96 0%, #8d9aa6 100%);">
@@ -145,20 +139,18 @@ import { FooterComponent } from '../../components/footer/footer.component';
                 <p>{{ 'reforms.initiatives.steps.4.body' | i18n }}</p>
                 <div class="step-badge high">{{ 'reforms.initiatives.badges.high' | i18n }}</div>
               </div>
-              <div class="arrow-connector">
-                <svg viewBox="0 0 100 60" preserveAspectRatio="none">
-                  <defs>
-                    <marker id="arrowhead4" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-                      <polygon points="0 0, 10 3, 0 6" fill="#82BCDC"/>
-                    </marker>
-                  </defs>
-                  <path d="M0,30 Q50,50 100,30" stroke="#82BCDC" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#arrowhead4)"/>
+              <div class="arrow-connector" aria-hidden="true">
+                <svg class="arrow-line" viewBox="0 0 100 60" preserveAspectRatio="none" focusable="false">
+                  <path class="arrow-path" pathLength="100" d="M0,30 Q50,50 100,30" />
+                </svg>
+                <svg class="arrow-head down" viewBox="0 0 10 6" focusable="false">
+                  <polygon points="0 0, 10 3, 0 6" />
                 </svg>
               </div>
             </div>
 
             <!-- Step 5 -->
-            <div class="process-step last-step">
+            <div class="process-step last-step" style="--k:4">
               <div class="step-number">05</div>
               <div class="step-content tilt-card" style="--i:4">
                 <div class="step-icon-wrapper" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
@@ -531,14 +523,85 @@ import { FooterComponent } from '../../components/footer/footer.component';
       color: #2e7d32;
     }
 
+    /* Runs from the right of this step's number to the left of the next one */
     .arrow-connector {
       position: absolute;
-      top: 25px;
-      left: calc(100% - 25px);
-      width: 100px;
+      top: -5px;
+      left: calc(50% + 31px);
+      width: calc(100% - 59px);
       height: 60px;
       z-index: 1;
       pointer-events: none;
+    }
+
+    .arrow-line {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .arrow-path {
+      fill: none;
+      stroke: #82BCDC;
+      stroke-width: 2;
+      stroke-dasharray: 5 5;
+    }
+
+    .arrow-head {
+      position: absolute;
+      right: -1px;
+      top: 30px;
+      width: 10px;
+      height: 6px;
+      fill: #82BCDC;
+      overflow: visible;
+      transform-origin: 100% 50%;
+      translate: 0 -50%;
+      rotate: 14deg;
+    }
+
+    .arrow-head.down {
+      rotate: -14deg;
+    }
+
+    /* Drawn in step by step once the row scrolls into view (classes added from script) */
+    .flow-ready .arrow-path {
+      stroke-dasharray: 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 0 110;
+      stroke-dashoffset: 100;
+    }
+
+    .flow-ready .arrow-head {
+      opacity: 0;
+    }
+
+    .flow-in .arrow-path {
+      animation: flowDraw 0.45s cubic-bezier(0.65, 0, 0.35, 1) calc(0.3s + var(--k) * 0.55s) both;
+    }
+
+    .flow-in .arrow-head {
+      animation: flowHead 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.68s + var(--k) * 0.55s) both;
+    }
+
+    .flow-in .step-number {
+      animation: flowPulse 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.2s + var(--k) * 0.55s) both;
+    }
+
+    @keyframes flowDraw {
+      from { stroke-dashoffset: 100; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes flowHead {
+      from { opacity: 0; scale: 0.3; }
+      to { opacity: 1; scale: 1; }
+    }
+
+    @keyframes flowPulse {
+      0% { scale: 1; box-shadow: 0 4px 12px rgba(30, 162, 221, 0.3), 0 0 0 0 rgba(30, 162, 221, 0.45); }
+      40% { scale: 1.14; box-shadow: 0 6px 16px rgba(30, 162, 221, 0.35), 0 0 0 8px rgba(30, 162, 221, 0.18); }
+      100% { scale: 1; box-shadow: 0 4px 12px rgba(200, 149, 107, 0.3), 0 0 0 14px rgba(30, 162, 221, 0); }
     }
 
     .process-step.last-step .arrow-connector {
@@ -702,8 +765,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
       }
 
       .arrow-connector {
-        width: 80px;
-        left: calc(100% - 20px);
+        width: calc(100% - 60px);
       }
 
       .stakeholders-grid {
@@ -1323,6 +1385,30 @@ export class ReformsComponent implements AfterViewInit {
     }
   ];
 
-  ngAfterViewInit() {}
+  @ViewChild('processFlow') private processFlow?: ElementRef<HTMLElement>;
+
+  ngAfterViewInit() {
+    this.initProcessFlow();
+  }
+
+  /** Draws the arrows between the steps, one after another, when the row scrolls into view. */
+  private initProcessFlow() {
+    const flow = this.processFlow?.nativeElement;
+    if (!flow || typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    flow.classList.add('flow-ready');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          flow.classList.add('flow-in');
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -25% 0px' }
+    );
+    observer.observe(flow);
+    this.destroyRef.onDestroy(() => observer.disconnect());
+  }
 
 }
