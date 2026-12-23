@@ -607,20 +607,17 @@ interface PresidentSlide {
           <div class="quick-links-marquee" [class.is-paused]="tickersPaused()">
             <div class="quick-links-container">
               <a class="quick-link-item glass-card" routerLink="/news">
-                <div class="quick-link-icon non-border news-img">
+                <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_pad,b_auto:predominant,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
                     [alt]="'home.quickLinks.items.report.alt' | i18n"
                   />
                 </div>
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.news.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.news.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.news.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.news.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/audiences">
@@ -633,11 +630,8 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.excerpts.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.excerpts.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.excerpts.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.excerpts.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'report' }">
@@ -650,11 +644,8 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.report.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.report.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.report.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.report.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'appointment' }">
@@ -667,27 +658,22 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.appointment.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.appointment.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.appointment.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.appointment.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/news" aria-hidden="true" tabindex="-1">
-                <div class="quick-link-icon non-border news-img">
+                <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
+                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_pad,b_auto:predominant,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
                     [alt]="''"
                   />
                 </div>
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.news.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.news.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.news.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.news.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/audiences" aria-hidden="true" tabindex="-1">
@@ -700,11 +686,8 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.excerpts.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.excerpts.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.excerpts.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.excerpts.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'report' }" aria-hidden="true" tabindex="-1">
@@ -717,11 +700,8 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.report.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.report.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.report.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.report.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
-                <div class="connector-line"></div>
               </a>
 
               <a class="quick-link-item glass-card" routerLink="/steps" [queryParams]="{ tab: 'appointment' }" aria-hidden="true" tabindex="-1">
@@ -734,9 +714,7 @@ interface PresidentSlide {
                 <div class="quick-link-content">
                   <h3>{{ 'home.quickLinks.items.appointment.title' | i18n }}</h3>
                   <p>{{ 'home.quickLinks.items.appointment.body' | i18n }}</p>
-                  <span class="quick-link-action">{{
-                    'home.quickLinks.items.appointment.action' | i18n
-                  }}</span>
+                  <span class="ql-go">{{ 'home.quickLinks.items.appointment.action' | i18n }}<span class="ql-go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span></span>
                 </div>
               </a>
             </div>
@@ -1425,7 +1403,7 @@ interface PresidentSlide {
 
       /* ━━━━━━━━━━━━━━ QUICK LINKS ━━━━━━━━━━━━━━ */
       .ql-section {
-        background: #ececf1;
+        background: var(--ql-bg, #f3f6fa);
         padding: 28px 0;
         border-top: 1px solid rgba(255, 255, 255, 0.2);
         border-bottom: 1px solid rgba(255, 255, 255, 0.2);
@@ -3458,30 +3436,40 @@ interface PresidentSlide {
         z-index: 1;
       }
 
+      .ql-section {
+        --quick-link-width: 340px;
+        --ql-bg: #f3f6fa;
+        --ql-ink: #10233d;
+        --ql-muted: #5b6b80;
+      }
+
       .quick-links-marquee {
         overflow: hidden;
         position: relative;
+        /* Room for the cards' lift and shadow inside the clipped strip. */
+        padding: 8px 0 14px;
       }
 
+      /* Soft fades at both ends, in the section's own colour. */
       .quick-links-marquee::before,
       .quick-links-marquee::after {
         content: '';
         position: absolute;
         top: 0;
         bottom: 0;
-        width: 40px;
+        width: 48px;
         z-index: 2;
         pointer-events: none;
       }
 
       .quick-links-marquee::before {
         left: 0;
-        background: linear-gradient(90deg, #f9fafb 0%, rgba(249, 250, 251, 0) 100%);
+        background: linear-gradient(90deg, var(--ql-bg) 0%, transparent 100%);
       }
 
       .quick-links-marquee::after {
         right: 0;
-        background: linear-gradient(270deg, #f9fafb 0%, rgba(249, 250, 251, 0) 100%);
+        background: linear-gradient(270deg, var(--ql-bg) 0%, transparent 100%);
       }
 
       .quick-links-container {
@@ -3489,7 +3477,7 @@ interface PresidentSlide {
         align-items: stretch;
         gap: 18px;
         width: max-content;
-        animation: quick-links-marquee 30s linear infinite;
+        animation: quick-links-marquee 36s linear infinite;
         will-change: transform;
       }
 
@@ -3500,62 +3488,59 @@ interface PresidentSlide {
 
       .quick-link-item {
         display: flex;
-        align-items: stretch;
-        gap: 12px;
+        align-items: center;
+        gap: 16px;
         flex: 0 0 var(--quick-link-width);
         position: relative;
-        padding: 12px 14px;
+        padding: 14px 16px 14px 14px;
         border-radius: var(--radius-md);
-        border: 1px solid rgba(26, 41, 66, 0.05);
-        background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72));
+        border: 1px solid rgba(15, 35, 60, 0.07);
+        background: #ffffff;
         text-decoration: none;
         color: inherit;
         cursor: pointer;
         box-shadow:
-          0 12px 22px rgba(9, 16, 40, 0.12),
-          inset 0 1px 0 rgba(255, 255, 255, 0.65);
+          0 1px 2px rgba(15, 35, 60, 0.04),
+          0 8px 20px rgba(15, 35, 60, 0.07);
         transition:
-          transform 0.3s ease,
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
           border-color 0.3s ease,
-          box-shadow 0.3s ease;
+          box-shadow 0.35s ease;
       }
 
-      .quick-link-item::after {
+      .quick-link-item:hover,
+      .quick-link-item:focus-visible {
+        transform: translateY(-4px);
+        border-color: rgba(31, 155, 217, 0.35);
+        box-shadow:
+          0 2px 4px rgba(15, 35, 60, 0.05),
+          0 16px 32px rgba(15, 35, 60, 0.13);
+      }
+
+      .quick-link-item:focus-visible {
+        outline: 2px solid #1f9bd9;
+        outline-offset: 3px;
+      }
+
+      /* Photo: one square size for all four, softly rounded. */
+      .quick-link-icon {
+        position: relative;
+        width: 76px;
+        height: 76px;
+        flex-shrink: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #e8eef5;
+        box-shadow: 0 6px 14px rgba(15, 35, 60, 0.14);
+      }
+
+      .quick-link-icon::after {
         content: '';
         position: absolute;
-        inset: 0.5px;
-        border-radius: var(--radius-md);
-        border: 1px solid rgba(255, 255, 255, 0.7);
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px rgba(15, 35, 60, 0.08);
         pointer-events: none;
-      }
-
-      .quick-link-item:hover {
-        transform: translateY(-3px);
-        border-color: rgba(0, 127, 255, 0.32);
-        box-shadow:
-          0 18px 30px rgba(9, 16, 40, 0.16),
-          inset 0 1px 0 rgba(255, 255, 255, 0.7);
-      }
-
-      .quick-link-icon {
-        width: 80px;
-        height: 80px;
-        flex-shrink: 0;
-        border-radius: var(--radius-md);
-        overflow: hidden;
-        background: linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.75));
-        border: 1px solid rgba(255, 255, 255, 0.6);
-        box-shadow: 0 8px 14px rgba(7, 12, 28, 0.14);
-      }
-
-      .quick-link-icon.news-img {
-        width: 60px;
-        height: 100%;
-        align-self: stretch;
-      }
-
-      .quick-link-icon.news-img img {
-        object-fit: initial;
       }
 
       .quick-link-icon img {
@@ -3563,73 +3548,88 @@ interface PresidentSlide {
         height: 100%;
         object-fit: cover;
         display: block;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .quick-link-item:hover .quick-link-icon img,
+      .quick-link-item:focus-visible .quick-link-icon img {
+        transform: scale(1.08);
       }
 
       .quick-link-content {
         flex: 1;
+        min-width: 0;
         display: flex;
         flex-direction: column;
-        height: 100%;
         text-align: left;
       }
 
+      /* Title with a short bar in the flag's colours before it. */
       .quick-link-content h3 {
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: #273243;
-        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--ql-ink);
+        margin: 0 0 5px;
         text-transform: uppercase;
-        letter-spacing: 1.1px;
+        letter-spacing: 0.09em;
         line-height: 1.25;
         text-align: left;
       }
 
-      .quick-link-content p {
-        font-size: 0.8rem;
-        color: #667085;
-        line-height: 1.6;
-        margin-bottom: 6px;
-        text-align: left;
+      .quick-link-content h3::before {
+        content: '';
+        flex-shrink: 0;
+        width: 14px;
+        height: 3px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #007fff 0 62%, #f7d618 62% 76%, #ce1021 76% 100%);
       }
 
-      .quick-link-action {
-        color: #1a1a1a;
-        font-size: 0.75rem;
-        font-weight: 700;
+      .quick-link-content p {
+        font-size: 0.84rem;
+        color: var(--ql-muted);
+        line-height: 1.5;
+        margin: 0 0 8px;
+        text-align: left;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .ql-go {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        text-decoration: none;
-        text-transform: capitalize;
-        margin-top: 8px;
-        line-height: 1.2;
-        text-align: left;
-        position: relative;
-        z-index: 1;
-        transition:
-          gap 0.3s ease,
-          color 0.3s ease;
-      }
-      .quick-link-action::after {
-        content: '→';
-        font-size: 0.85rem;
-        transition: transform 0.3s ease;
-      }
-      .quick-link-item:hover .quick-link-action {
-        color: var(--accent-text);
         gap: 8px;
-      }
-      .quick-link-item:hover .quick-link-action::after {
-        transform: translateX(3px);
+        align-self: flex-start;
+        color: var(--accent-text);
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.2;
       }
 
-      .connector-line {
-        width: 1px;
-        height: 70px;
-        background: linear-gradient(to bottom, transparent, rgba(0, 127, 255, 0.6), transparent);
-        margin: 0 12px;
-        flex-shrink: 0;
-        opacity: 0.35;
+      .ql-go-arr {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: rgba(31, 155, 217, 0.1);
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease,
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .quick-link-item:hover .ql-go-arr,
+      .quick-link-item:focus-visible .ql-go-arr {
+        background: #1f9bd9;
+        color: #ffffff;
+        transform: translateX(3px);
       }
 
       @keyframes quick-links-marquee {
@@ -4470,14 +4470,6 @@ interface PresidentSlide {
           height: 42px;
         }
 
-        .quick-links-section {
-          --quick-link-width: 240px;
-        }
-
-        .connector-line {
-          display: none;
-        }
-
         .offer-section,
         .expertise-section,
         .president-section,
@@ -4621,13 +4613,13 @@ interface PresidentSlide {
           white-space: normal;
         }
 
-        .quick-links-section {
-          --quick-link-width: 220px;
+        .ql-section {
+          --quick-link-width: 300px;
         }
 
         .quick-link-icon {
-          width: 54px;
-          height: 54px;
+          width: 64px;
+          height: 64px;
         }
 
         .quick-link-content h3 {
@@ -4858,18 +4850,18 @@ interface PresidentSlide {
           height: 190px;
         }
 
-        .quick-links-section {
-          --quick-link-width: 240px;
+        .ql-section {
+          --quick-link-width: 280px;
         }
 
         .quick-link-item {
-          padding: 10px 12px;
-          gap: 10px;
+          padding: 12px;
+          gap: 12px;
         }
 
         .quick-link-icon {
-          width: 46px;
-          height: 46px;
+          width: 60px;
+          height: 60px;
         }
 
         .quick-link-content h3 {
@@ -4881,13 +4873,6 @@ interface PresidentSlide {
           font-size: 0.8rem;
           line-height: 1.4;
           margin-bottom: 4px;
-        }
-
-        .quick-link-action {
-          font-size: 0.75rem;
-          padding: 8px 12px;
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.12);
         }
 
         .read-more-link {
@@ -5154,29 +5139,27 @@ interface PresidentSlide {
       :host-context([data-theme="dark"]) .sec-sub { color: #9fb0c3; }
 
       /* Quick Links */
-      :host-context([data-theme="dark"]) .ql-section { background: #243447; border-color: #2d4156; }
+      :host-context([data-theme="dark"]) .ql-section { border-color: #2d4156; }
       :host-context([data-theme="dark"]) .ql-info h3 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .ql-info p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .ql-cta { color: #4fc3f7; }
 
       /* Quick Link marquee cards */
+      :host-context([data-theme="dark"]) .ql-section { --ql-bg: #1a2332; --ql-ink: #e4eaf0; --ql-muted: #9fb0c3; }
       :host-context([data-theme="dark"]) .quick-link-item {
-        background: linear-gradient(160deg, rgba(36, 52, 71, 0.9), rgba(36, 52, 71, 0.6));
-        border-color: #2d4156;
-        box-shadow: 0 12px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        background: #243447;
+        border-color: rgba(255, 255, 255, 0.07);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
       }
-      :host-context([data-theme="dark"]) .quick-link-item::after { border-color: rgba(79, 195, 247, 0.1); }
-      :host-context([data-theme="dark"]) .quick-link-item:hover {
-        border-color: rgba(79, 195, 247, 0.3);
-        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      :host-context([data-theme="dark"]) .quick-link-item:hover,
+      :host-context([data-theme="dark"]) .quick-link-item:focus-visible {
+        border-color: rgba(79, 195, 247, 0.4);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
       }
-      :host-context([data-theme="dark"]) .quick-link-icon { background: #2a3d52; border-color: #2d4156; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.3); }
-      :host-context([data-theme="dark"]) .quick-link-content h3 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .quick-link-content p { color: #a0b0c0; }
-      :host-context([data-theme="dark"]) .quick-link-action { color: #4fc3f7; }
-      :host-context([data-theme="dark"]) .quick-link-item:hover .quick-link-action { color: #81d4fa; }
-      :host-context([data-theme="dark"]) .quick-links-marquee::before { background: linear-gradient(90deg, #1a2332 0%, rgba(26, 35, 50, 0) 100%); }
-      :host-context([data-theme="dark"]) .quick-links-marquee::after { background: linear-gradient(270deg, #1a2332 0%, rgba(26, 35, 50, 0) 100%); }
+      :host-context([data-theme="dark"]) .quick-link-icon { background: #1b2a3a; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); }
+      :host-context([data-theme="dark"]) .ql-go { color: #4fc3f7; }
+      :host-context([data-theme="dark"]) .ql-go-arr { background: rgba(79, 195, 247, 0.14); }
+      :host-context([data-theme="dark"]) .quick-link-item:hover .ql-go-arr { background: #4fc3f7; color: #0b1626; }
 
       /* Offer */
       :host-context([data-theme="dark"]) .offer-section { background: #1a2332; }
@@ -5449,7 +5432,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   ql = [
     {
       key: 'news',
-      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_fill,g_auto,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg',
+      img: 'https://res.cloudinary.com/dhqvb8wbn/image/upload/c_pad,b_auto:predominant,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg',
       title: 'home.quickLinks.items.news.title',
       body: 'home.quickLinks.items.news.body',
       action: 'home.quickLinks.items.news.action',
