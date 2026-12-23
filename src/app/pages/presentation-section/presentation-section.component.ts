@@ -353,10 +353,14 @@ type OrganisationTile = {
         <section class="greffe-coming-soon">
           <div class="container">
             <div class="coming-soon-content">
-              <div class="coming-soon-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <div class="coming-soon-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
                   <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
+                  <g class="cs-tick">
+                    <path class="cs-hand cs-minute" d="M12 12V6"></path>
+                  </g>
+                  <path class="cs-hand cs-hour" d="M12 12l4 2"></path>
+                  <circle class="cs-pin" cx="12" cy="12" r="0.6"></circle>
                 </svg>
               </div>
               <h2 class="coming-soon-title">{{ 'comingSoon.subtitle' | i18n }}</h2>
@@ -1632,6 +1636,47 @@ type OrganisationTile = {
         width: 56px;
         height: 56px;
         color: #fff;
+      }
+
+      /* On arrival the minute hand sweeps a full turn and the hour hand moves on
+         into place; then the minute hand ticks round, one step a second. */
+      .greffe-coming-soon .cs-hand,
+      .greffe-coming-soon .cs-tick {
+        transform-box: view-box;
+        transform-origin: 12px 12px;
+      }
+
+      .greffe-coming-soon .cs-pin {
+        fill: currentColor;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .greffe-coming-soon .cs-minute {
+          animation: csSweep 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.2s both;
+        }
+
+        .greffe-coming-soon .cs-hour {
+          animation: csHour 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.2s both;
+        }
+
+        .greffe-coming-soon .cs-tick {
+          animation: csTick 60s steps(60, end) 1.8s infinite;
+        }
+      }
+
+      @keyframes csSweep {
+        from { rotate: -360deg; }
+        to { rotate: 0deg; }
+      }
+
+      @keyframes csHour {
+        from { rotate: -30deg; }
+        to { rotate: 0deg; }
+      }
+
+      @keyframes csTick {
+        from { rotate: 0deg; }
+        to { rotate: 360deg; }
       }
 
       .greffe-coming-soon .coming-soon-title {

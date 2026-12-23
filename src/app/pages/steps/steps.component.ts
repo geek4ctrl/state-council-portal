@@ -30,9 +30,16 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
           role="status"
           aria-live="polite"
         >
-          <span class="toast-icon">
-            @if (toastType() === 'success') { ✓ }
-            @else { ✕ }
+          <span class="toast-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <circle class="toast-ring" cx="12" cy="12" r="10" pathLength="1" />
+              @if (toastType() === 'success') {
+                <path class="toast-mark" d="M7.5 12.5l3 3 6-6.5" pathLength="1" />
+              } @else {
+                <path class="toast-mark" d="M8.75 8.75l6.5 6.5" pathLength="1" />
+                <path class="toast-mark toast-mark-2" d="M15.25 8.75l-6.5 6.5" pathLength="1" />
+              }
+            </svg>
           </span>
           <span class="toast-text">{{ toastMessage() }}</span>
           <button
@@ -41,7 +48,9 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
             (click)="toastMessage.set(null)"
             [attr.aria-label]="'steps.toast.close' | i18n"
           >
-            ✕
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <path d="M7 7l10 10M17 7L7 17" />
+            </svg>
           </button>
         </div>
       }
@@ -475,14 +484,80 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
     .toast-icon {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
-      font-size: 0.85rem;
+      width: 28px;
+      height: 28px;
       flex-shrink: 0;
+    }
+
+    .toast-icon svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* A ring that draws round from the top, then the check mark (or the two
+       strokes of the cross) inside it. */
+    .toast-ring {
+      fill: rgba(255, 255, 255, 0.22);
+      transform-box: view-box;
+      transform-origin: 12px 12px;
+      rotate: -90deg;
+    }
+
+    .toast-ring,
+    .toast-mark {
+      stroke-dasharray: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .toast-ring {
+        animation:
+          toastRing 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both,
+          toastFill 0.3s ease 0.4s both;
+      }
+
+      .toast-mark {
+        animation: toastDraw 0.28s cubic-bezier(0.65, 0, 0.35, 1) 0.55s both;
+      }
+
+      .toast-mark-2 {
+        animation-delay: 0.72s;
+      }
+
+      .toast-success .toast-icon svg {
+        animation: toastPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s;
+      }
+
+      .toast-error .toast-icon svg {
+        animation: toastShake 0.4s ease 0.95s;
+      }
+    }
+
+    @keyframes toastRing {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes toastDraw {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes toastFill {
+      from { fill-opacity: 0; }
+      to { fill-opacity: 1; }
+    }
+
+    @keyframes toastPop {
+      0%, 100% { scale: 1; }
+      45% { scale: 1.18; }
+    }
+
+    @keyframes toastShake {
+      0%, 100% { translate: 0; }
+      25% { translate: -2px; }
+      50% { translate: 2px; }
+      75% { translate: -1px; }
     }
 
     .toast-text {
@@ -491,10 +566,10 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
     }
 
     .toast-close {
+      display: flex;
       background: transparent;
       border: none;
       color: inherit;
-      font-size: 1rem;
       cursor: pointer;
       padding: 4px;
       line-height: 1;
@@ -504,6 +579,11 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
     .toast-close:hover {
       opacity: 1;
+    }
+
+    .toast-close svg {
+      width: 16px;
+      height: 16px;
     }
 
     @keyframes toastSlideIn {

@@ -636,7 +636,10 @@
       "loading": "Chargement des actualités…",
       "unavailable": "Les actualités ne peuvent pas être affichées pour le moment.",
       "empty": "Aucune actualité pour le moment. Revenez bientôt.",
-      "retry": "Réessayer"
+      "retry": "Réessayer",
+      "categories": {
+        "announcements": "Annonces"
+      }
     },
     "explainer": {
       "eyebrow": "République démocratique du Congo",

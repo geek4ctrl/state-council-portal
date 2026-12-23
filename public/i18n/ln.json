@@ -636,7 +636,10 @@
       "loading": "Bansango ezali koya…",
       "unavailable": "Bansango ekoki komonana sikawa te.",
       "empty": "Nsango moko te sikawa. Zonga noki.",
-      "retry": "Meka lisusu"
+      "retry": "Meka lisusu",
+      "categories": {
+        "announcements": "Masango"
+      }
     },
     "explainer": {
       "eyebrow": "Republiki demokratiki ya Kongo",

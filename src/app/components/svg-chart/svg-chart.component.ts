@@ -84,7 +84,7 @@ const X_LABELS = 24;
               </text>
             }
           </svg>
-          <ul class="legend" aria-hidden="true">
+          <ul class="legend legend-cols" aria-hidden="true">
             @for (slice of donut(); track $index) {
               <li (pointerenter)="hover.set($index)" (pointerleave)="hover.set(-1)">
                 <span class="swatch" [style.--c]="slice.color" [style.--cd]="slice.dark"></span>
@@ -421,6 +421,13 @@ const X_LABELS = 24;
         display: inline-flex;
         align-items: center;
         gap: 6px;
+      }
+      /* The donut's legend: two even columns, so four slices read as a 2 × 2 grid. */
+      .legend-cols {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        justify-content: center;
+        gap: 6px 22px;
       }
       .swatch {
         display: inline-block;

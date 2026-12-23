@@ -636,7 +636,10 @@
       "loading": "Mapangadika a lumu adi alua…",
       "unavailable": "Mapangadika a lumu kaena mua kumueneka katataka.",
       "empty": "Kakuena lumu katataka. Pingana kabidi.",
-      "retry": "Teta kabidi"
+      "retry": "Teta kabidi",
+      "categories": {
+        "announcements": "Mamanyisha"
+      }
     },
     "explainer": {
       "eyebrow": "Ditunga dia Kongu wa Ditunga",
