@@ -351,7 +351,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
                 [class.active]="selectedService() === 'divisions'"
                 (click)="selectService('divisions')"
               >
-                <span class="service-icon">📋</span>
+                <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 3h5a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M12 7.5v3.5 M5 11h14 M5 11v3.5 M12 11v3.5 M19 11v3.5 M3.5 14.5h3a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4.5a1 1 0 0 1 1-1z M10.5 14.5h3a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4.5a1 1 0 0 1 1-1z M17.5 14.5h3a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4.5a1 1 0 0 1 1-1z" /></svg></span>
                 <div class="service-text">
                   <h3>{{ 'organization.services.divisions.title' | i18n }}</h3>
                   <ol>
@@ -367,7 +367,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
                 [class.active]="selectedService() === 'rooms'"
                 (click)="selectService('rooms')"
               >
-                <span class="service-icon">🏛️</span>
+                <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 12 3.5 21 9 M4 9h16 M6.5 9v8.5 M10 9v8.5 M14 9v8.5 M17.5 9v8.5 M4 17.5h16 M2.5 20.5h19" /></svg></span>
                 <div class="service-text">
                   <h3>{{ 'organization.services.rooms.title' | i18n }}</h3>
                   <p>{{ 'organization.services.rooms.body' | i18n }}</p>
@@ -379,7 +379,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
                 [class.active]="selectedService() === 'council'"
                 (click)="selectService('council')"
               >
-                <span class="service-icon">⚖️</span>
+                <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v17 M8 20.5h8 M4.5 6.5h15 M12 4.5l-1.5 2 M12 4.5l1.5 2 M4.5 6.5 2 12.5 M4.5 6.5 7 12.5 M1.5 12.5h6a3 3 0 0 1-6 0z M19.5 6.5 17 12.5 M19.5 6.5 22 12.5 M16.5 12.5h6a3 3 0 0 1-6 0z" /></svg></span>
                 <div class="service-text">
                   <h3>{{ 'organization.services.council.title' | i18n }}</h3>
                   <p>{{ 'organization.services.council.body' | i18n }}</p>
@@ -391,7 +391,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
                 [class.active]="selectedService() === 'registers'"
                 (click)="selectService('registers')"
               >
-                <span class="service-icon">📚</span>
+                <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20.5h18 M4.5 20.5V6.5h3.5v14 M9.5 20.5V4h4v16.5 M9.5 8h4 M9.5 16h4 M15.2 7.2l3.4-.8 3 13.2-3.4.8z" /></svg></span>
                 <div class="service-text">
                   <h3>{{ 'organization.services.registers.title' | i18n }}</h3>
                   <p>{{ 'organization.services.registers.body' | i18n }}</p>
@@ -403,7 +403,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
             <div class="service-details">
               @if (selectedService() === 'divisions') {
                 <div class="detail-box active reveal-on-scroll">
-                  <span class="detail-icon">📋</span>
+                  <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 3h5a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M12 7.5v3.5 M5 11h14 M5 11v3.5 M12 11v3.5 M19 11v3.5 M3.5 14.5h3a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4.5a1 1 0 0 1 1-1z M10.5 14.5h3a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4.5a1 1 0 0 1 1-1z M17.5 14.5h3a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4.5a1 1 0 0 1 1-1z" /></svg></span>
                   <div class="detail-content">
                     <h3>{{ 'organization.services.details.chambers.title' | i18n }}</h3>
                     <ol>
@@ -420,7 +420,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
               @if (selectedService() === 'rooms') {
                 <div class="detail-box active reveal-on-scroll">
-                  <span class="detail-icon">🏛️</span>
+                  <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 12 3.5 21 9 M4 9h16 M6.5 9v8.5 M10 9v8.5 M14 9v8.5 M17.5 9v8.5 M4 17.5h16 M2.5 20.5h19" /></svg></span>
                   <div class="detail-content">
                     <h3>{{ 'organization.services.details.rooms.title' | i18n }}</h3>
                     <p>{{ 'organization.services.details.rooms.body1' | i18n }}</p>
@@ -433,7 +433,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
               @if (selectedService() === 'council') {
                 <div class="detail-box active reveal-on-scroll">
-                  <span class="detail-icon">⚖️</span>
+                  <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v17 M8 20.5h8 M4.5 6.5h15 M12 4.5l-1.5 2 M12 4.5l1.5 2 M4.5 6.5 2 12.5 M4.5 6.5 7 12.5 M1.5 12.5h6a3 3 0 0 1-6 0z M19.5 6.5 17 12.5 M19.5 6.5 22 12.5 M16.5 12.5h6a3 3 0 0 1-6 0z" /></svg></span>
                   <div class="detail-content">
                     <h3>{{ 'organization.services.details.council.title' | i18n }}</h3>
                     <p>{{ 'organization.services.details.council.body1' | i18n }}</p>
@@ -446,7 +446,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
               @if (selectedService() === 'registers') {
                 <div class="detail-box active reveal-on-scroll">
-                  <span class="detail-icon">📚</span>
+                  <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20.5h18 M4.5 20.5V6.5h3.5v14 M9.5 20.5V4h4v16.5 M9.5 8h4 M9.5 16h4 M15.2 7.2l3.4-.8 3 13.2-3.4.8z" /></svg></span>
                   <div class="detail-content">
                     <h3>{{ 'organization.services.details.registers.title' | i18n }}</h3>
                     <p>{{ 'organization.services.details.registers.body1' | i18n }}</p>
@@ -1547,6 +1547,18 @@ import { FooterComponent } from '../../components/footer/footer.component';
         justify-content: center;
         font-size: 1.1rem;
         box-shadow: 0 10px 18px rgba(139, 115, 85, 0.35);
+      }
+
+      /* Line icons, drawn like the home page's: white strokes on the blue tile. */
+      .service-icon svg,
+      .detail-icon svg {
+        width: 58%;
+        height: 58%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
 
       .service-item.active .service-icon {

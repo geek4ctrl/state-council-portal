@@ -2,12 +2,12 @@
   "header": {
     "siteName": "Staatsrat der DR Kongo",
     "contact": {
-      "phone": "+243 813494697",
+      "phone": "+243 813 494 697",
       "hours": "Montag - freitag 8:30 - 16:00"
     },
     "social": {
       "facebook": "Facebook",
-      "twitter": "Twitter",
+      "twitter": "X (Twitter)",
       "instagram": "Instagram"
     },
     "lang": {
@@ -360,7 +360,7 @@
       "linkedin": "LinkedIn"
     },
     "privacy": "Datenschutz",
-    "copyright": "Copyright Staatsrat. Alle Rechte vorbehalten",
+    "copyright": "Staatsrat. Alle Rechte vorbehalten",
     "about": {
       "description": "Der Staatsrat ist die oberste Verwaltungsgerichtsbarkeit der Demokratischen Republik Kongo und gewährleistet die Rechtsstaatlichkeit und den Schutz der Bürgerrechte."
     },

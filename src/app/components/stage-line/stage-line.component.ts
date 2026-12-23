@@ -36,6 +36,7 @@ let nextId = 0;
  */
 @Component({
   selector: 'app-stage-line',
+  host: { '[class.no-pin]': '!pinnable()' },
   standalone: true,
   imports: [I18nPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -97,6 +98,11 @@ let nextId = 0;
           margin-inline: calc(-1 * var(--panel-padding, 40px));
           padding: 0.9rem var(--panel-padding, 40px) 0.6rem;
           background: var(--sl-bg);
+        }
+        :host(.no-pin) .sl-bar {
+          margin-inline: 0;
+          padding-inline: 0;
+          background: none;
         }
         .sl-bar.pinned {
           position: fixed;
@@ -253,6 +259,9 @@ export class StageLineComponent implements AfterViewInit {
   readonly stages = input.required<Stage[]>();
   /** Translation key naming the procedure, for screen readers. */
   readonly labelKey = input.required<string>();
+  /** Pin the line to the top of the screen on wide screens while its section is read.
+   *  Off for a short list that fits on one screen. */
+  readonly pinnable = input(true);
 
   @ViewChild('clipRect', { static: true }) private clipRect!: ElementRef<SVGRectElement>;
   @ViewChild('bar', { static: true }) private barRef!: ElementRef<HTMLElement>;
@@ -288,7 +297,7 @@ export class StageLineComponent implements AfterViewInit {
     event.preventDefault();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Land the heading just under the pinned bar (or near the top on small screens).
-    const offset = window.matchMedia(PIN_QUERY).matches ? this.barRef.nativeElement.offsetHeight + 28 : 24;
+    const offset = this.pinnable() && window.matchMedia(PIN_QUERY).matches ? this.barRef.nativeElement.offsetHeight + 28 : 24;
     const gap = () => el.getBoundingClientRect().top - offset;
     window.scrollTo({ top: window.scrollY + gap(), behavior: reduce ? 'auto' : 'smooth' });
     // The page header shrinks once the page scrolls, which moves the text up after
@@ -310,6 +319,7 @@ export class StageLineComponent implements AfterViewInit {
     const rect = this.clipRect.nativeElement;
     const bar = this.barRef.nativeElement;
     const pinQuery = window.matchMedia(PIN_QUERY);
+    const canPin = () => this.pinnable() && pinQuery.matches;
     const n = this.stages().length;
     let pinned = false;
 
@@ -319,7 +329,7 @@ export class StageLineComponent implements AfterViewInit {
       const hostBox = host.getBoundingClientRect();
       const sectionBottom = section.getBoundingClientRect().bottom;
       const barH = bar.offsetHeight;
-      const want = pinQuery.matches && hostBox.top <= 0 && sectionBottom > barH;
+      const want = canPin() && hostBox.top <= 0 && sectionBottom > barH;
       if (want !== pinned) {
         pinned = want;
         host.style.height = want ? `${barH}px` : '';
@@ -346,7 +356,7 @@ export class StageLineComponent implements AfterViewInit {
       // just under the bar when it is pinned, otherwise a third of the way down.
       // (Measured from the bar's height, not its position, so a line that is not
       // pinned yet, further down the page, judges the same way.)
-      const readLine = pinQuery.matches ? bar.offsetHeight + 40 : vh * 0.35;
+      const readLine = canPin() ? bar.offsetHeight + 40 : vh * 0.35;
       const tops = this.stages().map(
         (s) => document.getElementById(s.target)?.getBoundingClientRect().top ?? Infinity,
       );

@@ -60,7 +60,7 @@ export class HeaderComponent implements AfterViewInit {
 
   readonly languages: { code: LanguageCode; label: string; flag: string }[] = [
     { code: 'en', label: 'Anglais', flag: '🇬🇧' },
-    { code: 'fr', label: 'Francais', flag: '🇫🇷' },
+    { code: 'fr', label: 'Français', flag: '🇫🇷' },
     { code: 'de', label: 'Allemand', flag: '🇩🇪' },
     { code: 'it', label: 'Italien', flag: '🇮🇹' },
     { code: 'es', label: 'Espagnol', flag: '🇪🇸' },

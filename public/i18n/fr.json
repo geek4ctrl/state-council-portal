@@ -2,12 +2,12 @@
   "header": {
     "siteName": "Conseil d'État de la RDC",
     "contact": {
-      "phone": "+243 813494697",
+      "phone": "+243 813 494 697",
       "hours": "Du Lundi au Vendredi de 8h30 à 16h"
     },
     "social": {
       "facebook": "Facebook",
-      "twitter": "Twitter",
+      "twitter": "X (Twitter)",
       "instagram": "Instagram"
     },
     "lang": {
@@ -360,7 +360,7 @@
       "linkedin": "LinkedIn"
     },
     "privacy": "Confidentialité",
-    "copyright": "Copyright Conseil d'État. Tous droits réservés",
+    "copyright": "Conseil d'État. Tous droits réservés",
     "about": {
       "description": "Le Conseil d'État est la juridiction administrative suprême de la République démocratique du Congo, garantissant l'état de droit et la protection des droits des citoyens."
     },
