@@ -1,14 +1,26 @@
 /* Skip to content link for accessibility */
+/* Reading progress in the colours of the flag: sky blue, a thin yellow edge, the red
+   band, yellow again, sky blue. The colours are laid across the whole screen and the
+   bar uncovers them as the visitor reads, so they never squeeze or stretch. */
 .scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
-  height: 2.5px;
-  background: linear-gradient(90deg, #1F9BD9, #0d7ab8, #1F9BD9);
-  background-size: 200% 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #00a3e0 0 38%,
+    #fcd116 38% 41%,
+    #ce1021 41% 59%,
+    #fcd116 59% 62%,
+    #00a3e0 62% 100%
+  );
+  background-size: 100vw 100%;
+  background-repeat: no-repeat;
   z-index: 10001;
   border-radius: 0 2px 2px 0;
   pointer-events: none;
+  box-shadow: 0 1px 2px rgba(10, 20, 40, 0.15);
 }
 
 /* Visually hidden class for form labels */

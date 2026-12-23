@@ -44,10 +44,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
           <div
             class="president-card-large tilt-card"
             style="--i:0"
-            (mousemove)="tilt($event)"
-            (mouseleave)="tiltReset($event)"
           >
-            <div class="tilt-shine"></div>
             <div class="president-image-large img-zoom">
               <img
                 ngSrc="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_limit,w_900,q_auto,f_auto/v1772555485/Brigitte_NSENSELE_wa_NSENSELE_OK.jpg_ndsjzg.jpg"
@@ -1596,10 +1593,10 @@ import { FooterComponent } from '../../components/footer/footer.component';
         align-items: flex-start;
         padding: 28px 30px;
         min-width: 0;
-        background: linear-gradient(140deg, #ffffff 0%, #f8f4ee 100%);
-        border-radius: var(--radius-lg);
-        border: 1px solid rgba(26, 41, 66, 0.08);
-        box-shadow: 0 18px 36px rgba(20, 28, 40, 0.12);
+        background: var(--card-bg);
+        border-radius: var(--card-radius);
+        border: var(--card-border);
+        box-shadow: var(--card-shadow);
       }
 
       .detail-icon {
@@ -2470,20 +2467,6 @@ import { FooterComponent } from '../../components/footer/footer.component';
         opacity: 0;
         animation: cardIn 0.7s cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i, 0) * 0.1s) forwards;
       }
-      .tilt-shine {
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        pointer-events: none;
-        z-index: 10;
-        background: linear-gradient(
-          105deg,
-          transparent 45%,
-          rgba(255, 255, 255, 0.18) 50%,
-          transparent 55%
-        );
-        transform: translateX(-120%) skewX(-20deg);
-      }
       .img-zoom {
         overflow: hidden;
         position: relative;
@@ -2593,7 +2576,6 @@ import { FooterComponent } from '../../components/footer/footer.component';
       :host-context([data-theme="dark"]) .service-text h3 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .service-text p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .service-text ol { color: #9fb0c3; }
-      :host-context([data-theme="dark"]) .detail-box { background: linear-gradient(140deg, #243447 0%, #2a3d52 100%); border-color: #2d4156; box-shadow: 0 18px 36px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .detail-content h4 { color: #e4eaf0; }
       :host-context([data-theme="dark"]) .detail-content p { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .detail-content ol { color: #9fb0c3; }
@@ -2775,33 +2757,6 @@ export class OrganizationComponent implements AfterViewInit {
 
   private revealAll(elements: HTMLElement[]) {
     elements.forEach((element) => element.classList.add('is-visible'));
-  }
-
-  tilt(e: MouseEvent) {
-    const el = e.currentTarget as HTMLElement;
-    const r = el.getBoundingClientRect();
-    const dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
-    const dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
-    const tx = -dy * 14;
-    const ty = dx * 14;
-    el.style.transform = `perspective(900px) rotateX(${tx}deg) rotateY(${ty}deg) translateZ(14px)`;
-    el.style.boxShadow = `${-ty * 1.5}px ${tx * 1.5}px 50px rgba(0,0,0,.18)`;
-    const shine = el.querySelector<HTMLElement>('.tilt-shine');
-    if (shine) {
-      shine.style.transform = `translateX(${dx * 60}%) translateY(${dy * 40}%) skewX(-20deg)`;
-      shine.style.opacity = '.7';
-    }
-  }
-
-  tiltReset(e: MouseEvent) {
-    const el = e.currentTarget as HTMLElement;
-    el.style.transform = '';
-    el.style.boxShadow = '';
-    const shine = el.querySelector<HTMLElement>('.tilt-shine');
-    if (shine) {
-      shine.style.transform = 'translateX(-120%) skewX(-20deg)';
-      shine.style.opacity = '0';
-    }
   }
 
   mag(e: MouseEvent) {

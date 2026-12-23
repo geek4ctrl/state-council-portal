@@ -769,7 +769,7 @@ interface PresidentSlide {
               
               <div class="kf-meta">
                 <h3>{{ 'home.keyFacts.cards.volume.title' | i18n }}</h3>
-                <span class="kf-tag">{{ 'home.keyFacts.cards.volume.note' | i18n }}</span>
+                <span class="card-chip">{{ 'home.keyFacts.cards.volume.note' | i18n }}</span>
               </div>
               <app-svg-chart
                 class="kf-chart"
@@ -778,8 +778,6 @@ interface PresidentSlide {
                 role="figure"
                 [attr.aria-label]="'home.keyFacts.cards.volume.aria' | i18n"
               ></app-svg-chart>
-              <div class="card-edge-r"></div>
-              <div class="card-edge-b"></div>
             </div>
             <div
               class="kf-card"
@@ -790,7 +788,7 @@ interface PresidentSlide {
               
               <div class="kf-meta">
                 <h3>{{ 'home.keyFacts.cards.processing.title' | i18n }}</h3>
-                <span class="kf-tag">{{ 'home.keyFacts.cards.processing.note' | i18n }}</span>
+                <span class="card-chip">{{ 'home.keyFacts.cards.processing.note' | i18n }}</span>
               </div>
               <app-svg-chart
                 class="kf-chart"
@@ -799,8 +797,6 @@ interface PresidentSlide {
                 role="figure"
                 [attr.aria-label]="'home.keyFacts.cards.processing.aria' | i18n"
               ></app-svg-chart>
-              <div class="card-edge-r"></div>
-              <div class="card-edge-b"></div>
             </div>
             <div
               class="kf-card"
@@ -811,7 +807,7 @@ interface PresidentSlide {
               
               <div class="kf-meta">
                 <h3>{{ 'home.keyFacts.cards.decisions.title' | i18n }}</h3>
-                <span class="kf-tag">{{ 'home.keyFacts.cards.decisions.note' | i18n }}</span>
+                <span class="card-chip">{{ 'home.keyFacts.cards.decisions.note' | i18n }}</span>
               </div>
               <app-svg-chart
                 class="kf-chart"
@@ -820,8 +816,6 @@ interface PresidentSlide {
                 role="figure"
                 [attr.aria-label]="'home.keyFacts.cards.decisions.aria' | i18n"
               ></app-svg-chart>
-              <div class="card-edge-r"></div>
-              <div class="card-edge-b"></div>
             </div>
           </div>
         </div>
@@ -1361,15 +1355,17 @@ interface PresidentSlide {
         display: flex;
         flex-direction: column;
         height: 100%;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5));
-        border-radius: var(--radius-md);
-        padding: 20px 20px 14px;
-        backdrop-filter: blur(14px) saturate(130%);
-        box-shadow:
-          0 12px 40px rgba(26, 41, 66, 0.12),
-          inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        background: var(--card-bg);
+        border: var(--card-border);
+        border-radius: var(--card-radius);
+        padding: 22px 24px 18px;
+        box-shadow: var(--card-shadow);
+        transition: box-shadow 0.25s ease;
         position: relative;
         overflow: visible;
+      }
+      .kf-card:hover {
+        box-shadow: var(--card-shadow-hover);
       }
       .kf-meta {
         display: flex;
@@ -1383,45 +1379,11 @@ interface PresidentSlide {
         font-weight: 700;
         color: #1a1a1a;
       }
-      .kf-tag {
-        font-size: 0.72rem;
-        color: var(--accent-text);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-weight: 700;
-        white-space: nowrap;
-        animation: labelPulse 3s ease-in-out infinite;
-      }
       .kf-chart {
         flex: 1;
-        min-height: 250px;
         width: 100%;
         overflow: visible;
         display: block;
-      }
-      .card-edge-r {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 3px;
-        height: 100%;
-        background: linear-gradient(to bottom, transparent, rgba(0, 127, 255, 0.5), transparent);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-      .card-edge-b {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        height: 3px;
-        width: 100%;
-        background: linear-gradient(to right, transparent, rgba(0, 127, 255, 0.5), transparent);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-      .kf-card:hover .card-edge-r,
-      .kf-card:hover .card-edge-b {
-        opacity: 1;
       }
 
       /* ━━━━━━━━━━━━━━ SEC HEADERS ━━━━━━━━━━━━━━ */
@@ -5069,7 +5031,7 @@ interface PresidentSlide {
       /* Key Facts */
       :host-context([data-theme="dark"]) .kf-section { background: linear-gradient(180deg, #243447, #1a2332); border-color: #2d4156; }
       :host-context([data-theme="dark"]) .kf-section .sec-sub { color: #9fb0c3; }
-      :host-context([data-theme="dark"]) .kf-card { background: linear-gradient(135deg, rgba(36,52,71,0.85), rgba(36,52,71,0.5)); box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+      :host-context([data-theme="dark"]) .kf-card { background: var(--card-bg); }
       :host-context([data-theme="dark"]) .kf-meta h3 { color: #e4eaf0; }
 
       /* Section headers */
