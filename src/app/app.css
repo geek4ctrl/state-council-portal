@@ -150,6 +150,72 @@
   to { width: 18px; opacity: 1; }
 }
 
+/* Each icon does a small move of its own as its tile becomes the active one:
+   the house's door swings open and shut, the grid's squares shuffle round one
+   place, the form's check mark draws in, the news page's lines write in. */
+.mn-door,
+.mn-sq {
+  transform-box: view-box;
+}
+
+.mn-door {
+  transform-origin: 9.5px 17.5px;
+}
+
+.mn-check,
+.mn-line {
+  stroke-dasharray: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav-item.active .mn-door {
+    animation: mnDoor 0.7s ease-in-out 0.15s;
+  }
+
+  .mobile-nav-item.active .mn-sq {
+    animation: 0.55s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+  }
+
+  .mobile-nav-item.active .mn-sq1 { animation-name: mnSq1; }
+  .mobile-nav-item.active .mn-sq2 { animation-name: mnSq2; }
+  .mobile-nav-item.active .mn-sq3 { animation-name: mnSq3; }
+  .mobile-nav-item.active .mn-sq4 { animation-name: mnSq4; }
+
+  .mobile-nav-item.active .mn-check {
+    animation: mnDraw 0.35s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+  }
+
+  .mobile-nav-item.active .mn-line {
+    animation: mnDraw 0.25s ease-out both;
+  }
+
+  .mobile-nav-item.active .mn-line:nth-of-type(2) { animation-delay: 0.15s; }
+  .mobile-nav-item.active .mn-line:nth-of-type(3) { animation-delay: 0.3s; }
+  .mobile-nav-item.active .mn-line:nth-of-type(4) { animation-delay: 0.45s; }
+}
+
+.mobile-nav-item.mn-replay .mobile-nav-icon,
+.mobile-nav-item.mn-replay .mobile-nav-icon * {
+  animation: none !important;
+}
+
+/* The door narrows towards its hinge, as if swinging inwards, then closes. */
+@keyframes mnDoor {
+  0%, 100% { scale: 1 1; }
+  45%, 60% { scale: 0.25 1; }
+}
+
+/* Clockwise by one place; the squares are identical, so the end matches the start. */
+@keyframes mnSq1 { from { translate: 0 0; } to { translate: 11px 0; } }
+@keyframes mnSq2 { from { translate: 0 0; } to { translate: 0 11px; } }
+@keyframes mnSq3 { from { translate: 0 0; } to { translate: -11px 0; } }
+@keyframes mnSq4 { from { translate: 0 0; } to { translate: 0 -11px; } }
+
+@keyframes mnDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav,
   .mobile-nav-item,
