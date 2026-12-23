@@ -163,29 +163,26 @@ interface PresidentSlide {
                   <div class="nl-img-wrap img-zoom">
                     <img [src]="post.image" [alt]="post.title" loading="lazy" />
                     <div class="img-sheen"></div>
-                    <div class="nl-img-badge">{{ post.date }} | {{ post.category }}</div>
-                    <div class="nl-img-scan"></div>
+                    <span class="nl-chip" [attr.data-cat]="post.categoryKey ? post.category.toLowerCase() : null">
+                      <span class="nl-chip-dot" aria-hidden="true"></span>
+                      @if (post.categoryKey) { {{ post.categoryKey | i18n }} } @else { {{ post.category }} }
+                    </span>
                   </div>
                   <div class="nl-body">
+                    @if (post.date) {
+                      <span class="nl-date">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>
+                        {{ post.date }}
+                      </span>
+                    }
                     <h3>{{ post.title }}</h3>
                     <span class="nl-link">
                       {{ 'home.newsletter.readMore' | i18n }}
-                      <span class="nl-arr">
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.5"
-                        >
-                          <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
+                      <span class="nl-arr" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                       </span>
-                      <span class="nl-underline"></span>
                     </span>
                   </div>
-                  <div class="nl-card-glow"></div>
                 </a>
               }
               @for (post of newsletterPosts(); track post.id + '-clone') {
@@ -198,29 +195,26 @@ interface PresidentSlide {
                   <div class="nl-img-wrap img-zoom">
                     <img [src]="post.image" [alt]="''" loading="lazy" />
                     <div class="img-sheen"></div>
-                    <div class="nl-img-badge">{{ post.date }} | {{ post.category }}</div>
-                    <div class="nl-img-scan"></div>
+                    <span class="nl-chip" [attr.data-cat]="post.categoryKey ? post.category.toLowerCase() : null">
+                      <span class="nl-chip-dot" aria-hidden="true"></span>
+                      @if (post.categoryKey) { {{ post.categoryKey | i18n }} } @else { {{ post.category }} }
+                    </span>
                   </div>
                   <div class="nl-body">
+                    @if (post.date) {
+                      <span class="nl-date">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>
+                        {{ post.date }}
+                      </span>
+                    }
                     <h3>{{ post.title }}</h3>
                     <span class="nl-link" aria-hidden="true">
                       {{ 'home.newsletter.readMore' | i18n }}
-                      <span class="nl-arr">
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.5"
-                        >
-                          <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
+                      <span class="nl-arr" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                       </span>
-                      <span class="nl-underline"></span>
                     </span>
                   </div>
-                  <div class="nl-card-glow"></div>
                 </a>
               }
             </div>
@@ -990,14 +984,6 @@ interface PresidentSlide {
         }
         100% {
           transform: translateZ(0) rotateX(0);
-        }
-      }
-      @keyframes imgScanMove {
-        from {
-          top: -100%;
-        }
-        to {
-          top: 200%;
         }
       }
 
@@ -2685,163 +2671,210 @@ interface PresidentSlide {
         }
       }
       .nl-card {
+        --nl-ink: #10233d;
+        --nl-muted: #5b6b80;
+        --nl-line: rgba(15, 35, 60, 0.08);
         background: #ffffff;
         border-radius: var(--radius-lg);
+        border: 1px solid var(--nl-line);
         overflow: hidden;
         display: flex;
         flex-direction: column;
+        text-decoration: none;
         box-shadow:
-          0 6px 16px rgba(0, 0, 0, 0.12),
-          0 2px 6px rgba(0, 0, 0, 0.08);
-        height: 380px;
-        flex: 0 0 270px;
+          0 1px 2px rgba(15, 35, 60, 0.04),
+          0 10px 26px rgba(15, 35, 60, 0.08);
+        height: 384px;
+        flex: 0 0 290px;
         transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s ease,
+          border-color 0.35s ease;
         will-change: transform;
       }
-      .nl-card:hover {
+      .nl-card:hover,
+      .nl-card:focus-visible {
         transform: translateY(-6px);
+        border-color: rgba(31, 155, 217, 0.35);
         box-shadow:
-          0 16px 32px rgba(0, 0, 0, 0.18),
-          0 8px 16px rgba(0, 0, 0, 0.12);
+          0 2px 4px rgba(15, 35, 60, 0.05),
+          0 22px 44px rgba(15, 35, 60, 0.16);
       }
+      .nl-card:focus-visible {
+        outline: 2px solid #1f9bd9;
+        outline-offset: 3px;
+      }
+
+      /* Photo: faces sit high in most press photos, so keep the top in frame. */
       .nl-img-wrap {
         position: relative;
         width: 100%;
-        height: 220px;
+        height: 196px;
+        flex-shrink: 0;
         overflow: hidden;
-        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        background: #e8eef5;
       }
       .nl-img-wrap img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.5s ease;
+        object-position: 50% 22%;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .nl-card:hover .nl-img-wrap img {
+      .nl-card:hover .nl-img-wrap img,
+      .nl-card:focus-visible .nl-img-wrap img {
         transform: scale(1.05);
       }
-      .nl-img-overlay {
+      .nl-img-wrap::after {
+        content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, transparent 50%, rgba(0, 18, 45, 0.55));
-        opacity: 0;
-        transition: opacity 0.35s ease;
+        background: linear-gradient(180deg, rgba(10, 25, 45, 0.28) 0%, transparent 34%);
         pointer-events: none;
       }
-      .nl-card:hover .nl-img-overlay {
-        opacity: 1;
-      }
-      .nl-img-badge {
+
+      /* Category: a frosted chip with a coloured dot. */
+      .nl-chip {
         position: absolute;
-        top: 16px;
-        left: 16px;
-        background: rgba(197, 122, 69, 0.95);
-        color: #fff;
-        font-size: 0.625rem;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-        padding: 8px 16px;
-        border-radius: var(--radius-sm);
+        top: 14px;
+        left: 14px;
         z-index: 2;
-        backdrop-filter: blur(6px);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-        transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        max-width: calc(100% - 28px);
+        padding: 6px 12px 6px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        color: var(--nl-ink);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
         white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        box-shadow: 0 4px 14px rgba(10, 25, 45, 0.18);
       }
-      .nl-card:hover .nl-img-badge {
-        transform: translateY(-3px);
-        box-shadow: 0 6px 18px rgba(191, 152, 116, 0.5);
+      .nl-chip-dot {
+        flex-shrink: 0;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #1f9bd9;
+        box-shadow: 0 0 0 3px rgba(31, 155, 217, 0.18);
       }
-      .nl-img-scan {
-        position: absolute;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(90deg, transparent, rgba(191, 152, 116, 0.6), transparent);
-        top: 0;
-        opacity: 0;
-        pointer-events: none;
+      .nl-chip[data-cat='event'] .nl-chip-dot,
+      .nl-chip[data-cat='events'] .nl-chip-dot {
+        background: #e2a91e;
+        box-shadow: 0 0 0 3px rgba(226, 169, 30, 0.22);
       }
-      .nl-card:hover .nl-img-scan {
-        opacity: 1;
-        animation: imgScanMove 1.5s linear infinite;
-      }
+
+      /* Body: date, title, then the link on its own line at the foot. */
       .nl-body {
-        padding: 24px 22px 22px;
+        position: relative;
+        padding: 18px 20px 16px;
         flex: 1;
+        min-height: 0;
         display: flex;
         flex-direction: column;
         background: #ffffff;
       }
-      .nl-body h3 {
-        font-size: 1.1rem;
-        font-weight: 700;
-        line-height: 1.45;
-        color: #1a1a1a;
-        margin: 0 0 18px;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        min-height: 3rem;
+      /* A line in the colours of the flag runs along the top on hover. */
+      .nl-body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #007fff 0 62%, #f7d618 62% 74%, #ce1021 74% 100%);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .nl-link {
+      .nl-card:hover .nl-body::before,
+      .nl-card:focus-visible .nl-body::before {
+        transform: scaleX(1);
+      }
+      .nl-date {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: var(--accent-text);
-        font-size: 0.875rem;
-        font-weight: 700;
-        text-decoration: none;
-        margin-top: auto;
-        padding-top: 8px;
-        align-self: flex-start;
-        position: relative;
-        overflow: hidden;
-        transition:
-          gap 0.3s ease,
-          color 0.3s ease;
+        color: var(--nl-muted);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        margin-bottom: 8px;
       }
-      .nl-link:hover {
-        color: #0066cc;
+      .nl-date svg {
+        width: 14px;
+        height: 14px;
+        color: #1f9bd9;
+      }
+      .nl-body h3 {
+        font-size: 1.04rem;
+        font-weight: 700;
+        line-height: 1.45;
+        color: var(--nl-ink);
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        transition: color 0.25s ease;
+      }
+      .nl-card:hover .nl-body h3,
+      .nl-card:focus-visible .nl-body h3 {
+        color: #0f5e9c;
+      }
+      .nl-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         gap: 10px;
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px solid var(--nl-line);
+        color: var(--accent-text);
+        font-size: 0.86rem;
+        font-weight: 700;
       }
       .nl-arr {
         display: inline-flex;
-        transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(31, 155, 217, 0.1);
+        color: var(--accent-text);
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease,
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
-      .nl-link:hover .nl-arr {
-        transform: translateX(6px) scale(1.2);
+      .nl-card:hover .nl-arr,
+      .nl-card:focus-visible .nl-arr {
+        background: #1f9bd9;
+        color: #ffffff;
+        transform: translateX(3px);
       }
-      .nl-underline {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        height: 1.5px;
-        width: 0;
-        background: linear-gradient(90deg, #bf9874, #d4a06a);
-        transition: width 0.35s ease;
-        border-radius: 99px;
-      }
-      .nl-link:hover .nl-underline {
-        width: 100%;
-      }
-      .nl-card-glow {
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: radial-gradient(circle at 50% 100%, rgba(191, 152, 116, 0.1), transparent 70%);
-        opacity: 0;
-        transition: opacity 0.4s ease;
-        pointer-events: none;
-      }
-      .nl-card:hover .nl-card-glow {
-        opacity: 1;
+      @media (prefers-reduced-motion: reduce) {
+        .nl-card,
+        .nl-img-wrap img,
+        .nl-body::before,
+        .nl-arr {
+          transition: none;
+        }
+        .nl-card:hover,
+        .nl-card:focus-visible,
+        .nl-card:hover .nl-img-wrap img,
+        .nl-card:hover .nl-arr {
+          transform: none;
+        }
       }
       .nl-action {
         text-align: center;
@@ -5175,12 +5208,17 @@ interface PresidentSlide {
       :host-context([data-theme="dark"]) .nl-section { background: #1a2332; }
       :host-context([data-theme="dark"]) .feature-img-section { background: #1a2332; }
       :host-context([data-theme="dark"]) .nl-head h2 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .nl-card { background: #243447; box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
-      :host-context([data-theme="dark"]) .nl-card:hover { box-shadow: 0 16px 32px rgba(0,0,0,0.5); }
+      :host-context([data-theme="dark"]) .nl-card { --nl-ink: #e4eaf0; --nl-muted: #9fb0c3; --nl-line: rgba(255,255,255,0.08); background: #243447; box-shadow: 0 10px 26px rgba(0,0,0,0.35); }
+      :host-context([data-theme="dark"]) .nl-card:hover,
+      :host-context([data-theme="dark"]) .nl-card:focus-visible { border-color: rgba(79,195,247,0.4); box-shadow: 0 22px 44px rgba(0,0,0,0.5); }
       :host-context([data-theme="dark"]) .nl-body { background: #243447; }
-      :host-context([data-theme="dark"]) .nl-body h3 { color: #e4eaf0; }
+      :host-context([data-theme="dark"]) .nl-card:hover .nl-body h3 { color: #81d4fa; }
+      :host-context([data-theme="dark"]) .nl-img-wrap { background: #1b2a3a; }
+      :host-context([data-theme="dark"]) .nl-chip { background: rgba(16, 28, 44, 0.82); }
+      :host-context([data-theme="dark"]) .nl-date svg { color: #4fc3f7; }
       :host-context([data-theme="dark"]) .nl-link { color: #4fc3f7; }
-      :host-context([data-theme="dark"]) .nl-link:hover { color: #81d4fa; }
+      :host-context([data-theme="dark"]) .nl-arr { background: rgba(79,195,247,0.14); color: #4fc3f7; }
+      :host-context([data-theme="dark"]) .nl-card:hover .nl-arr { background: #4fc3f7; color: #0b1626; }
       /* News area: placeholder cards while loading, message when nothing can be shown */
       .nl-skeletons {
         display: grid;
@@ -5684,6 +5722,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       image,
       date: this.formatDate(post.date),
       link: post.external_link?.trim() || undefined,
+      categoryKey: NEWS_CATEGORY_KEYS[category.toLowerCase()],
     };
   }
 
@@ -5725,10 +5764,19 @@ type PostsResponse = {
   posts?: ApiPost[];
 };
 
+/** Feed categories that have wording on the site; any other shows as sent. */
+const NEWS_CATEGORY_KEYS: Record<string, string> = {
+  news: 'header.nav.news',
+  event: 'news.insights.topics.series.events',
+  events: 'news.insights.topics.series.events',
+};
+
 type HomeNewsPost = {
   id: number;
   title: string;
   category: string;
+  /** Translation key for the category, when there is one. */
+  categoryKey?: string;
   image: string;
   date: string;
   link?: string;
