@@ -346,11 +346,11 @@ interface PresidentSlide {
             <h2 class="sec-title anim-up">{{ 'home.offer.title' | i18n }}</h2>
           </div>
           <p class="sec-sub anim-up a-d1">{{ 'home.offer.subtitle' | i18n }}</p>
-          <div class="offer-grid">
+          <div #offerGrid class="offer-grid">
             <div class="o-card" style="--i:0">
               <div class="o-card-header">
                 <div class="o-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8V5.8z" /><path d="M12 7.6l1.3 2.6 2.8.4-2 2 .5 2.8L12 14.1l-2.6 1.3.5-2.8-2-2 2.8-.4z" /></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8V5.8z" /><path class="oi-star" pathLength="1" d="M12 7.6l1.3 2.6 2.8.4-2 2 .5 2.8L12 14.1l-2.6 1.3.5-2.8-2-2 2.8-.4z" /></svg>
                 </div>
                 <h3>{{ 'home.offer.cards.1.title' | i18n }}</h3>
               </div>
@@ -359,7 +359,7 @@ interface PresidentSlide {
             <div class="o-card" style="--i:1">
               <div class="o-card-header">
                 <div class="o-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5c3-1.1 6.2-.8 9.5 1.2v13c-3.3-2-6.5-2.3-9.5-1.2z" /><path d="M21.5 5.5c-3-1.1-6.2-.8-9.5 1.2v13c3.3-2 6.5-2.3 9.5-1.2z" /></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M2.5 5.5c3-1.1 6.2-.8 9.5 1.2v13c-3.3-2-6.5-2.3-9.5-1.2z" /><path class="oi-page" pathLength="1" d="M21.5 5.5c-3-1.1-6.2-.8-9.5 1.2v13c3.3-2 6.5-2.3 9.5-1.2z" /></svg>
                 </div>
                 <h3>{{ 'home.offer.cards.2.title' | i18n }}</h3>
               </div>
@@ -368,7 +368,7 @@ interface PresidentSlide {
             <div class="o-card" style="--i:2">
               <div class="o-card-header">
                 <div class="o-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5" /><circle cx="12" cy="9" r="2.2" /><path d="M8.6 13.3L7 21.5l5-2.6 5 2.6-1.6-8.2" /></svg>
+                  <svg class="oi-medal" viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="9" r="5.5" /><circle pathLength="1" cx="12" cy="9" r="2.2" /><path pathLength="1" d="M8.6 13.3L7 21.5l5-2.6 5 2.6-1.6-8.2" /></svg>
                 </div>
                 <h3>{{ 'home.offer.cards.3.title' | i18n }}</h3>
               </div>
@@ -377,7 +377,7 @@ interface PresidentSlide {
             <div class="o-card" style="--i:3">
               <div class="o-card-header">
                 <div class="o-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M4.6 7.5h14.8M4.6 16.5h14.8" /><path d="M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z" /></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="12" r="9" /><path pathLength="1" d="M3 12h18" /><path pathLength="1" d="M4.6 7.5h14.8M4.6 16.5h14.8" /><path class="oi-meridian" pathLength="1" d="M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z" /></svg>
                 </div>
                 <h3>{{ 'home.offer.cards.4.title' | i18n }}</h3>
               </div>
@@ -1994,6 +1994,66 @@ interface PresidentSlide {
       .o-card:hover .o-icon {
         transform: scale(1.1);
         box-shadow: 0 8px 20px rgba(0, 127, 255, 0.3);
+      }
+
+      /* Each icon draws its strokes in as its card scrolls into view, card after card
+         (offer-ready is only set when motion is allowed, so icons never stay blank). */
+      .offer-ready .o-icon svg > * {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      .offer-in .o-icon svg > * {
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i, 0) * 0.18s);
+      }
+      .offer-in .o-icon svg > :nth-child(2) { transition-delay: calc(var(--i, 0) * 0.18s + 0.25s); }
+      .offer-in .o-icon svg > :nth-child(3) { transition-delay: calc(var(--i, 0) * 0.18s + 0.4s); }
+      .offer-in .o-icon svg > :nth-child(4) { transition-delay: calc(var(--i, 0) * 0.18s + 0.55s); }
+
+      /* On hover each icon makes a small move of its own. */
+      .o-icon svg * {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .o-card:hover .oi-star {
+        animation: oiStar 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .o-card:hover .oi-page {
+        transform-origin: left center;
+        animation: oiPage 0.8s ease-in-out;
+      }
+      .o-icon .oi-medal {
+        transform-origin: 50% 0;
+      }
+      .o-card:hover .oi-medal {
+        animation: oiSwing 1s ease-in-out;
+      }
+      .o-card:hover .oi-meridian {
+        animation: oiSpin 1.1s ease-in-out;
+      }
+      @keyframes oiStar {
+        0% { transform: rotate(0) scale(1); }
+        50% { transform: rotate(72deg) scale(1.2); }
+        100% { transform: rotate(72deg) scale(1); }
+      }
+      @keyframes oiPage {
+        0%, 100% { transform: scaleX(1); }
+        45% { transform: scaleX(0.15); }
+      }
+      @keyframes oiSwing {
+        0%, 100% { transform: rotate(0); }
+        25% { transform: rotate(9deg); }
+        55% { transform: rotate(-6deg); }
+        80% { transform: rotate(3deg); }
+      }
+      @keyframes oiSpin {
+        0%, 100% { transform: scaleX(1); }
+        50% { transform: scaleX(-1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .o-card:hover .o-icon svg * {
+          animation: none;
+        }
       }
       .o-icon svg {
         width: 26px;
@@ -5261,6 +5321,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   private slideTransitionTimeoutId?: number;
   private heroTransitionToken = 0;
   private ceCardObserver?: IntersectionObserver;
+  private offerObserver?: IntersectionObserver;
 
   private readonly i18n = inject(I18nService);
   private readonly http = inject(HttpClient);
@@ -5312,6 +5373,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=600&fit=crop&auto=format&q=60';
 
   @ViewChild('ceLayout') ceLayout?: ElementRef<HTMLElement>;
+  @ViewChild('offerGrid') offerGrid?: ElementRef<HTMLElement>;
   currentSlide = signal(0);
   prevHeroSlide = signal(0);
   isSlideTransitioning = signal(false);
@@ -5380,9 +5442,12 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     this.initCeCardReveal();
+    this.initOfferIcons();
     this.destroyRef.onDestroy(() => {
       this.ceCardObserver?.disconnect();
       this.ceCardObserver = undefined;
+      this.offerObserver?.disconnect();
+      this.offerObserver = undefined;
     });
   }
 
@@ -5532,6 +5597,35 @@ export class HomeComponent implements OnInit, AfterViewInit {
       { threshold: 0.2 },
     );
     this.ceCardObserver.observe(card);
+  }
+
+  /**
+   * Draws each "Ce que nous offrons" icon in as its card scrolls into view. Cards that
+   * arrive together (side by side on wide screens) follow one another through --i.
+   */
+  private initOfferIcons() {
+    const grid = this.offerGrid?.nativeElement;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (!grid || reduceMotion || typeof IntersectionObserver === 'undefined') return;
+
+    grid.classList.add('offer-ready');
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.o-card'));
+    let left = cards.length;
+    this.offerObserver = new IntersectionObserver(
+      (entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('offer-in');
+          observer.unobserve(entry.target);
+          if (--left === 0) {
+            observer.disconnect();
+            this.offerObserver = undefined;
+          }
+        }
+      },
+      { threshold: 0.5 },
+    );
+    cards.forEach((card) => this.offerObserver!.observe(card));
   }
 
   toggleTickers() {
