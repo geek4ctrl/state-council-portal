@@ -15,9 +15,10 @@ import { RoleExcerpt, ROLE_EXCERPTS } from './role-excerpts.data';
 import { FooterComponent } from '../../components/footer/footer.component';
 
 
+import { DocIconComponent } from '../../components/doc-icon/doc-icon.component';
 @Component({
   selector: 'app-audiences',
-  imports: [CommonModule, I18nPipe, FooterComponent, SvgChartComponent],
+  imports: [DocIconComponent, CommonModule, I18nPipe, FooterComponent, SvgChartComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-wrap page-container">
@@ -110,13 +111,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
             <div class="documents-grid" *ngIf="paginatedRoleExcerpts().length > 0; else noExcerpts">
               <article class="document-card" *ngFor="let excerpt of paginatedRoleExcerpts()">
                 <div class="document-preview docx-preview">
-                  <svg class="docx-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M38 8H16a4 4 0 0 0-4 4v40a4 4 0 0 0 4 4h32a4 4 0 0 0 4-4V24L38 8z" />
-                    <polyline points="38 8 38 24 52 24" />
-                    <line x1="20" y1="36" x2="44" y2="36" />
-                    <line x1="20" y1="42" x2="44" y2="42" />
-                    <line x1="20" y1="48" x2="34" y2="48" />
-                  </svg>
+                  <app-doc-icon class="docx-icon" />
                   <span class="document-label">{{ excerpt.label }}</span>
                 </div>
                 <div class="document-info">

@@ -5,10 +5,11 @@ import { FooterComponent } from '../../components/footer/footer.component';
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { DECISIONS } from './decisions.data';
 
+import { DocIconComponent } from '../../components/doc-icon/doc-icon.component';
 @Component({
   selector: 'app-publications',
   standalone: true,
-  imports: [CommonModule, I18nPipe, FooterComponent],
+  imports: [DocIconComponent, CommonModule, I18nPipe, FooterComponent],
   template: `
     <div class="page-container">
       <section class="hero-section">
@@ -156,13 +157,7 @@ import { DECISIONS } from './decisions.data';
                 @for (decision of paginatedDecisions(); track decision.fileName) {
                   <article class="decision-card">
                     <div class="decision-preview">
-                      <svg class="docx-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M38 8H16a4 4 0 0 0-4 4v40a4 4 0 0 0 4 4h32a4 4 0 0 0 4-4V24L38 8z" />
-                        <polyline points="38 8 38 24 52 24" />
-                        <line x1="20" y1="36" x2="44" y2="36" />
-                        <line x1="20" y1="42" x2="44" y2="42" />
-                        <line x1="20" y1="48" x2="34" y2="48" />
-                      </svg>
+                      <app-doc-icon class="docx-icon" />
                       <span class="decision-label">{{ decision.label }}</span>
                     </div>
                     <div class="decision-info">
