@@ -198,12 +198,12 @@ export interface VideoItem {
 
             <div class="insights-grid">
               <div
-                class="insight-card glass-card"
+                class="insight-card"
                 style="--i:0"
               >
                 <div class="insight-card-header">
                   <h4>{{ 'news.insights.topics.title' | i18n }}</h4>
-                  <span class="insight-note anim-label-pulse">{{
+                  <span class="card-chip">{{
                     'news.insights.topics.note' | i18n
                   }}</span>
                 </div>
@@ -217,12 +217,12 @@ export interface VideoItem {
               </div>
 
               <div
-                class="insight-card glass-card"
+                class="insight-card"
                 style="--i:1"
               >
                 <div class="insight-card-header">
                   <h4>{{ 'news.insights.cadence.title' | i18n }}</h4>
-                  <span class="insight-note anim-label-pulse">{{
+                  <span class="card-chip">{{
                     'news.insights.cadence.note' | i18n
                   }}</span>
                 </div>
@@ -392,12 +392,11 @@ export interface VideoItem {
         border: 1px solid rgba(26, 41, 66, 0.08);
         box-shadow: 0 12px 26px rgba(26, 41, 66, 0.12);
         padding: 22px 22px 16px;
-        border-radius: var(--radius-sm) !important;
       }
 
       .insight-card-header {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         justify-content: space-between;
         gap: 12px;
         margin-bottom: 12px;
@@ -411,13 +410,7 @@ export interface VideoItem {
         text-align: left;
       }
 
-      .insight-note {
-        font-size: 0.75rem;
-        letter-spacing: 1px;
-        color: #1a1a1a;
-        font-weight: 600;
-        white-space: nowrap;
-      }
+
 
       .insight-chart {
         width: 100%;
@@ -990,9 +983,7 @@ export interface VideoItem {
           flex-direction: column;
           align-items: flex-start;
         }
-        .insight-note {
-          white-space: normal;
-        }
+
         .insight-chart {
           min-height: 200px;
         }
@@ -1204,20 +1195,6 @@ export interface VideoItem {
         animation: labelPulse 3s ease-in-out infinite;
       }
 
-      .tilt-shine {
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        pointer-events: none;
-        z-index: 10;
-        background: linear-gradient(
-          105deg,
-          transparent 45%,
-          rgba(255, 255, 255, 0.18) 50%,
-          transparent 55%
-        );
-        transform: translateX(-120%) skewX(-20deg);
-      }
       .img-zoom {
         overflow: hidden;
         position: relative;
@@ -1265,7 +1242,6 @@ export interface VideoItem {
       :host-context([data-theme="dark"]) .insights-subtitle { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .insight-card { background: #243447; border-color: rgba(240,246,252,0.1); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
       :host-context([data-theme="dark"]) .insight-card-header h4 { color: #e4eaf0; }
-      :host-context([data-theme="dark"]) .insight-note { color: #9fb0c3; }
       :host-context([data-theme="dark"]) .news-card { background: #243447; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
       :host-context([data-theme="dark"]) .news-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
       :host-context([data-theme="dark"]) .news-image { background: #2a3d52; }
@@ -1405,33 +1381,6 @@ export class NewsComponent implements OnInit {
   }
 
 
-
-  tilt(e: MouseEvent) {
-    const el = e.currentTarget as HTMLElement;
-    const r = el.getBoundingClientRect();
-    const dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
-    const dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
-    const tx = -dy * 14;
-    const ty = dx * 14;
-    el.style.transform = `perspective(900px) rotateX(${tx}deg) rotateY(${ty}deg) translateZ(14px)`;
-    el.style.boxShadow = `${-ty * 1.5}px ${tx * 1.5}px 50px rgba(0,0,0,.18)`;
-    const shine = el.querySelector<HTMLElement>('.tilt-shine');
-    if (shine) {
-      shine.style.transform = `translateX(${dx * 60}%) translateY(${dy * 40}%) skewX(-20deg)`;
-      shine.style.opacity = '.7';
-    }
-  }
-
-  tiltReset(e: MouseEvent) {
-    const el = e.currentTarget as HTMLElement;
-    el.style.transform = '';
-    el.style.boxShadow = '';
-    const shine = el.querySelector<HTMLElement>('.tilt-shine');
-    if (shine) {
-      shine.style.transform = 'translateX(-120%) skewX(-20deg)';
-      shine.style.opacity = '0';
-    }
-  }
 
   mag(e: MouseEvent) {
     const el = e.currentTarget as HTMLElement;

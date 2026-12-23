@@ -52,8 +52,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
             <!-- Step 1 -->
             <div class="process-step">
               <div class="step-number">01</div>
-              <div class="step-content tilt-card" style="--i:0" (mousemove)="tilt($event)" (mouseleave)="tiltReset($event)">
-                <div class="tilt-shine"></div>
+              <div class="step-content tilt-card" style="--i:0">
                 <div class="step-icon-wrapper" style="background: linear-gradient(135deg, #82BCDC 0%, #1EA2DD 100%);">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -81,8 +80,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
             <!-- Step 2 -->
             <div class="process-step">
               <div class="step-number">02</div>
-              <div class="step-content tilt-card" style="--i:1" (mousemove)="tilt($event)" (mouseleave)="tiltReset($event)">
-                <div class="tilt-shine"></div>
+              <div class="step-content tilt-card" style="--i:1">
                 <div class="step-icon-wrapper" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -108,8 +106,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
             <!-- Step 3 -->
             <div class="process-step">
               <div class="step-number">03</div>
-              <div class="step-content tilt-card" style="--i:2" (mousemove)="tilt($event)" (mouseleave)="tiltReset($event)">
-                <div class="tilt-shine"></div>
+              <div class="step-content tilt-card" style="--i:2">
                 <div class="step-icon-wrapper" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -136,8 +133,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
             <!-- Step 4 -->
             <div class="process-step">
               <div class="step-number">04</div>
-              <div class="step-content tilt-card" style="--i:3" (mousemove)="tilt($event)" (mouseleave)="tiltReset($event)">
-                <div class="tilt-shine"></div>
+              <div class="step-content tilt-card" style="--i:3">
                 <div class="step-icon-wrapper" style="background: linear-gradient(135deg, #7d8a96 0%, #8d9aa6 100%);">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -164,8 +160,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
             <!-- Step 5 -->
             <div class="process-step last-step">
               <div class="step-number">05</div>
-              <div class="step-content tilt-card" style="--i:4" (mousemove)="tilt($event)" (mouseleave)="tiltReset($event)">
-                <div class="tilt-shine"></div>
+              <div class="step-content tilt-card" style="--i:4">
                 <div class="step-icon-wrapper" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
@@ -192,8 +187,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
           <p class="section-subtitle">{{ 'reforms.stakeholders.subtitle' | i18n }}</p>
 
           <div class="stakeholders-grid">
-            <div class="stakeholder-card tilt-card" *ngFor="let stakeholder of stakeholders; let i = index" [style.--i]="i" (mousemove)="tilt($event)" (mouseleave)="tiltReset($event)">
-              <div class="tilt-shine"></div>
+            <div class="stakeholder-card tilt-card" *ngFor="let stakeholder of stakeholders; let i = index" [style.--i]="i">
               <div class="stakeholder-image img-zoom">
                 <img [src]="stakeholder.image" [alt]="stakeholder.name">
                 <div class="img-sheen"></div>
@@ -1242,7 +1236,6 @@ import { FooterComponent } from '../../components/footer/footer.component';
     /* Home-style: cursor, tilt, img-zoom */
     @keyframes cardIn{from{opacity:0;transform:translateY(40px) rotateX(20deg) scale(.94)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
     .tilt-card{transform-style:preserve-3d;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.23,1,.32,1),box-shadow .5s ease;opacity:0;animation:cardIn .7s cubic-bezier(.23,1,.32,1) calc(var(--i,0)*.1s) forwards;}
-    .tilt-shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:10;background:linear-gradient(105deg,transparent 45%,rgba(255,255,255,.18) 50%,transparent 55%);transform:translateX(-120%) skewX(-20deg);}
     .img-zoom{overflow:hidden;position:relative;}
     .img-zoom img{transition:transform .5s ease;}
     .img-zoom:hover img{transform:scale(1.1);}
@@ -1332,22 +1325,4 @@ export class ReformsComponent implements AfterViewInit {
 
   ngAfterViewInit() {}
 
-  tilt(e: MouseEvent) {
-    const el = e.currentTarget as HTMLElement;
-    const r = el.getBoundingClientRect();
-    const dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
-    const dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
-    const tx = -dy * 14; const ty = dx * 14;
-    el.style.transform = `perspective(900px) rotateX(${tx}deg) rotateY(${ty}deg) translateZ(14px)`;
-    el.style.boxShadow = `${-ty * 1.5}px ${tx * 1.5}px 50px rgba(0,0,0,.18)`;
-    const shine = el.querySelector<HTMLElement>('.tilt-shine');
-    if (shine) { shine.style.transform = `translateX(${dx * 60}%) translateY(${dy * 40}%) skewX(-20deg)`; shine.style.opacity = '.7'; }
-  }
-
-  tiltReset(e: MouseEvent) {
-    const el = e.currentTarget as HTMLElement;
-    el.style.transform = ''; el.style.boxShadow = '';
-    const shine = el.querySelector<HTMLElement>('.tilt-shine');
-    if (shine) { shine.style.transform = 'translateX(-120%) skewX(-20deg)'; shine.style.opacity = '0'; }
-  }
 }

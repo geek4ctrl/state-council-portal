@@ -92,6 +92,8 @@ export class HeaderComponent implements AfterViewInit {
   ];
 
   logoSrc = computed(() => 'assets/new-logo-160.webp');
+  /** Strips of the rippling flag, pole side first. */
+  protected readonly flagStrips = Array.from({ length: 12 }, (_, k) => k);
 
   constructor() {
     // Init dark mode from DOM (already set by index.html script)
