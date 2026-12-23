@@ -77,7 +77,7 @@ const X_LABELS = 24;
             }
             @if (donut()[activeSlice()]; as slice) {
               <text class="donut-value" [attr.x]="donutSize() / 2" [attr.y]="donutSize() / 2 - 6">
-                {{ slice.percent }}%
+                {{ countUp(slice.percent) }}%
               </text>
               <text class="donut-name" [attr.x]="donutSize() / 2" [attr.y]="donutSize() / 2 + 15">
                 {{ slice.name }}
@@ -143,6 +143,7 @@ const X_LABELS = 24;
                 @for (p of line.points; track $index) {
                   <circle
                     class="point"
+                    [style.--k]="$index / (line.points.length - 1 || 1)"
                     [class.on]="hover() === $index"
                     [attr.cx]="p.x"
                     [attr.cy]="p.y"
@@ -155,7 +156,13 @@ const X_LABELS = 24;
             }
           }
           @if (endLabel(); as end) {
-            <text class="end-label" [class.hide]="hover() === end.i" [attr.x]="end.x" [attr.y]="end.y">{{ end.text }}</text>
+            <text
+              class="end-label"
+              [class.hide]="hover() === end.i"
+              [style.--wait]="config().kind === 'bar' ? end.i * 60 + 'ms' : null"
+              [attr.x]="end.x"
+              [attr.y]="end.y"
+            >{{ end.text }}</text>
           }
           @for (label of config().categories; track $index) {
             <text class="x-label" [attr.x]="centerX($index)" [attr.y]="bottom() + 17">{{ label }}</text>
@@ -210,6 +217,7 @@ const X_LABELS = 24;
         position: relative;
         display: block;
         width: 100%;
+        min-width: 0;
         --ch-text: #4b5563;
         --ch-grid: rgba(26, 41, 66, 0.07);
         --ch-axis: rgba(26, 41, 66, 0.2);
@@ -227,6 +235,8 @@ const X_LABELS = 24;
       }
       .chart {
         display: block;
+        /* Its pixel width must never hold a grid column open when the window is resized. */
+        max-width: 100%;
         overflow: visible;
         font-family: inherit;
       }
@@ -256,7 +266,8 @@ const X_LABELS = 24;
         font-weight: 800;
         text-anchor: middle;
         opacity: 0;
-        transition: opacity 0.4s ease 0.6s;
+        /* Over a column it waits for that column to start growing. */
+        transition: opacity 0.3s ease var(--wait, 0.15s);
       }
       :host(.shown) .end-label {
         opacity: 1;
@@ -370,10 +381,18 @@ const X_LABELS = 24;
       .area,
       .area-edge,
       .line-fill,
-      .point,
-      .slice {
+      .point {
         opacity: 0;
         transition: opacity 0.7s ease;
+      }
+      /* Each point appears as the line reaches it; the fill settles in after. */
+      .point {
+        transition:
+          opacity 0.25s ease calc(var(--k, 0) * 0.85s),
+          r 0.15s ease;
+      }
+      .line-fill {
+        transition-delay: 0.7s;
       }
       :host(.shown) .area {
         opacity: 0.9;
@@ -382,12 +401,8 @@ const X_LABELS = 24;
         opacity: 0.1;
       }
       :host(.shown) .area-edge,
-      :host(.shown) .point,
-      :host(.shown) .slice {
+      :host(.shown) .point {
         opacity: 1;
-      }
-      :host(.shown) .slice.dim {
-        opacity: 0.35;
       }
 
       .legend {
@@ -473,6 +488,10 @@ export class SvgChartComponent implements AfterViewInit {
   protected readonly width = signal(0);
   protected readonly hover = signal(-1);
   protected readonly shown = signal(false);
+  /** 0 → 1 over the entrance: sweeps the ring and counts the figures up. */
+  protected readonly progress = signal(0);
+  /** Milliseconds since the entrance began (Infinity once settled or without motion). */
+  private readonly elapsed = signal(0);
 
   private readonly i18n = inject(I18nService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -493,6 +512,12 @@ export class SvgChartComponent implements AfterViewInit {
 
   protected format(value: number): string {
     return this.numberFormat().format(value);
+  }
+
+  /** A figure as it counts up during the entrance (whole numbers until it lands). */
+  protected countUp(value: number): number {
+    const p = this.progress();
+    return p >= 1 ? value : Math.round(value * p);
   }
 
   protected readonly plotHeight = computed(() => this.height());
@@ -598,14 +623,19 @@ export class SvgChartComponent implements AfterViewInit {
     const r = size / 2 - 2;
     const inner = r * 0.55;
     let angle = -Math.PI / 2;
+    // During the entrance the ring is drawn clockwise up to this angle.
+    const limit = -Math.PI / 2 + this.progress() * Math.PI * 2;
     return values.map((v, i) => {
       const sweep = (v / total) * Math.PI * 2;
       const a0 = angle + 0.012;
-      const a1 = angle + sweep - 0.012;
+      const a1 = Math.min(angle + sweep, limit) - 0.012;
       angle += sweep;
       const large = a1 - a0 > Math.PI ? 1 : 0;
       const p = (rad: number, a: number) => `${(c + rad * Math.cos(a)).toFixed(2)} ${(c + rad * Math.sin(a)).toFixed(2)}`;
-      const path = `M${p(r, a0)} A${r} ${r} 0 ${large} 1 ${p(r, a1)} L${p(inner, a1)} A${inner} ${inner} 0 ${large} 0 ${p(inner, a0)} Z`;
+      const path =
+        a1 <= a0
+          ? ''
+          : `M${p(r, a0)} A${r} ${r} 0 ${large} 1 ${p(r, a1)} L${p(inner, a1)} A${inner} ${inner} 0 ${large} 0 ${p(inner, a0)} Z`;
       const color = this.config().colors?.[i] ?? series[0].color;
       return { path, name: categories[i], percent: Math.round((v / total) * 100), color, dark: color };
     });
@@ -632,11 +662,22 @@ export class SvgChartComponent implements AfterViewInit {
     if (kind === 'area' || series.length !== 1 && kind === 'line') return null;
     const i = series[0].data.length - 1;
     const total = series.reduce((sum, s) => sum + (s.data[i] ?? 0), 0);
+    const top = this.topOf(i) - (kind === 'line' ? 12 : 7);
+    let y = top;
+    let shown = this.countUp(total);
+    if (kind === 'bar') {
+      // Above the last column, the figure rides up and counts with it, on the column's
+      // own delay and easing (see .bar and the 60 ms stagger in bars()).
+      const t = Math.min(Math.max((this.elapsed() - i * 60) / 700, 0), 1);
+      const grow = 1 - Math.pow(1 - t, 5);
+      y = this.bottom() - 7 - (this.bottom() - 7 - top) * grow;
+      shown = t >= 1 ? total : Math.round(total * grow);
+    }
     return {
       i,
       x: this.centerX(i),
-      y: this.topOf(i) - (kind === 'line' ? 12 : 7),
-      text: this.format(total) + (unit && kind === 'line' ? ' ' + unit : ''),
+      y,
+      text: this.format(shown) + (unit && kind === 'line' ? ' ' + unit : ''),
     };
   });
 
@@ -667,15 +708,30 @@ export class SvgChartComponent implements AfterViewInit {
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let io: IntersectionObserver | undefined;
+    let frame = 0;
     if (reduce || typeof IntersectionObserver === 'undefined') {
       this.shown.set(true);
+      this.progress.set(1);
+      this.elapsed.set(Infinity);
     } else {
       io = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
             io?.disconnect();
             // Next frame, so the starting state is painted before it animates.
-            requestAnimationFrame(() => this.zone.run(() => this.shown.set(true)));
+            requestAnimationFrame((start) => {
+              this.zone.run(() => this.shown.set(true));
+              const tick = (now: number) => {
+                const t = Math.min((now - start) / 1100, 1);
+                // Ease out: fast at first, settling on the final figure.
+                this.zone.run(() => {
+                  this.progress.set(1 - Math.pow(1 - t, 3));
+                  this.elapsed.set(t < 1 ? now - start : Infinity);
+                });
+                if (t < 1) frame = requestAnimationFrame(tick);
+              };
+              frame = requestAnimationFrame(tick);
+            });
           }
         },
         { threshold: 0.3 },
@@ -685,6 +741,7 @@ export class SvgChartComponent implements AfterViewInit {
     this.destroyRef.onDestroy(() => {
       ro.disconnect();
       io?.disconnect();
+      cancelAnimationFrame(frame);
     });
   }
 }
