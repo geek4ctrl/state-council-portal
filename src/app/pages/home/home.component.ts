@@ -163,7 +163,7 @@ interface PresidentSlide {
                   <div class="nl-img-wrap img-zoom">
                     <img [src]="post.image" [alt]="post.title" loading="lazy" />
                     <div class="img-sheen"></div>
-                    <span class="nl-chip" [attr.data-cat]="post.categoryKey ? post.category.toLowerCase() : null">
+                    <span class="nl-chip" [attr.data-cat]="post.categoryGroup ?? null">
                       <span class="nl-chip-dot" aria-hidden="true"></span>
                       @if (post.categoryKey) { {{ post.categoryKey | i18n }} } @else { {{ post.category }} }
                     </span>
@@ -195,7 +195,7 @@ interface PresidentSlide {
                   <div class="nl-img-wrap img-zoom">
                     <img [src]="post.image" [alt]="''" loading="lazy" />
                     <div class="img-sheen"></div>
-                    <span class="nl-chip" [attr.data-cat]="post.categoryKey ? post.category.toLowerCase() : null">
+                    <span class="nl-chip" [attr.data-cat]="post.categoryGroup ?? null">
                       <span class="nl-chip-dot" aria-hidden="true"></span>
                       @if (post.categoryKey) { {{ post.categoryKey | i18n }} } @else { {{ post.category }} }
                     </span>
@@ -2766,10 +2766,13 @@ interface PresidentSlide {
         background: #1f9bd9;
         box-shadow: 0 0 0 3px rgba(31, 155, 217, 0.18);
       }
-      .nl-chip[data-cat='event'] .nl-chip-dot,
-      .nl-chip[data-cat='events'] .nl-chip-dot {
+      .nl-chip[data-cat='event'] .nl-chip-dot {
         background: #e2a91e;
         box-shadow: 0 0 0 3px rgba(226, 169, 30, 0.22);
+      }
+      .nl-chip[data-cat='announcement'] .nl-chip-dot {
+        background: #ce1021;
+        box-shadow: 0 0 0 3px rgba(206, 16, 33, 0.18);
       }
 
       /* Body: date, title, then the link on its own line at the foot. */
@@ -5722,7 +5725,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       image,
       date: this.formatDate(post.date),
       link: post.external_link?.trim() || undefined,
-      categoryKey: NEWS_CATEGORY_KEYS[category.toLowerCase()],
+      ...newsCategory(category),
     };
   }
 
@@ -5764,12 +5767,31 @@ type PostsResponse = {
   posts?: ApiPost[];
 };
 
-/** Feed categories that have wording on the site; any other shows as sent. */
-const NEWS_CATEGORY_KEYS: Record<string, string> = {
-  news: 'header.nav.news',
-  event: 'news.insights.topics.series.events',
-  events: 'news.insights.topics.series.events',
+/** The feed's categories, in English or French, mapped to their wording on the site. */
+const NEWS_CATEGORIES: Record<string, { group: string; key: string }> = {
+  news: { group: 'news', key: 'header.nav.news' },
+  actualite: { group: 'news', key: 'header.nav.news' },
+  actualites: { group: 'news', key: 'header.nav.news' },
+  event: { group: 'event', key: 'news.insights.topics.series.events' },
+  events: { group: 'event', key: 'news.insights.topics.series.events' },
+  evenement: { group: 'event', key: 'news.insights.topics.series.events' },
+  evenements: { group: 'event', key: 'news.insights.topics.series.events' },
+  announcement: { group: 'announcement', key: 'home.newsletter.categories.announcements' },
+  announcements: { group: 'announcement', key: 'home.newsletter.categories.announcements' },
+  annonce: { group: 'announcement', key: 'home.newsletter.categories.announcements' },
+  annonces: { group: 'announcement', key: 'home.newsletter.categories.announcements' },
 };
+
+/** Looks a category up ignoring case and accents; any other category shows as sent. */
+function newsCategory(category: string): { categoryKey?: string; categoryGroup?: string } {
+  const id = category
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+  const match = NEWS_CATEGORIES[id];
+  return match ? { categoryKey: match.key, categoryGroup: match.group } : {};
+}
 
 type HomeNewsPost = {
   id: number;
@@ -5777,6 +5799,8 @@ type HomeNewsPost = {
   category: string;
   /** Translation key for the category, when there is one. */
   categoryKey?: string;
+  /** news, event or announcement: sets the colour of the chip's dot. */
+  categoryGroup?: string;
   image: string;
   date: string;
   link?: string;

@@ -636,7 +636,10 @@
       "loading": "Bansangu ke kwisa…",
       "unavailable": "Bansangu lenda monana ve ntangu yai.",
       "empty": "Nsangu ve ntangu yai. Vutuka nswalu.",
-      "retry": "Meka diaka"
+      "retry": "Meka diaka",
+      "categories": {
+        "announcements": "Bansangu"
+      }
     },
     "explainer": {
       "eyebrow": "Repubilika demokratiki ya Kongo",

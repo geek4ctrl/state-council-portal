@@ -636,7 +636,10 @@
       "loading": "Loading news…",
       "unavailable": "News can't be displayed right now.",
       "empty": "No news yet. Check back soon.",
-      "retry": "Try again"
+      "retry": "Try again",
+      "categories": {
+        "announcements": "Announcements"
+      }
     },
     "explainer": {
       "eyebrow": "Democratic Republic of the Congo",

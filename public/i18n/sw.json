@@ -636,7 +636,10 @@
       "loading": "Inapakia habari…",
       "unavailable": "Habari haziwezi kuonyeshwa kwa sasa.",
       "empty": "Bado hakuna habari. Rudi hivi karibuni.",
-      "retry": "Jaribu tena"
+      "retry": "Jaribu tena",
+      "categories": {
+        "announcements": "Matangazo"
+      }
     },
     "explainer": {
       "eyebrow": "Jamhuri ya Kidemokrasia ya Kongo",
