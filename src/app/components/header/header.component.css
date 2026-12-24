@@ -698,6 +698,90 @@
   color: #1a2942;
 }
 
+/* Search: the glass tilts on focus and wiggles with each keystroke; the clear button draws in
+   (the same moves as the Décisions and Audiences search fields). */
+.search-input-icon {
+  transform-origin: 45% 45%;
+}
+
+.search-input-wrap:focus-within .search-input-icon {
+  color: #1F9BD9;
+}
+
+.search-clear svg path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .search-input-icon {
+    transition: rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+  }
+
+  .search-input-wrap:focus-within .search-input-icon {
+    rotate: -14deg;
+    scale: 1.06;
+  }
+
+  .search-input-wrap.typing-a:focus-within .search-input-icon {
+    animation: hdrSearchWiggleA 0.4s ease;
+  }
+
+  .search-input-wrap.typing-b:focus-within .search-input-icon {
+    animation: hdrSearchWiggleB 0.4s ease;
+  }
+
+  .search-clear {
+    animation: hdrClearPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .search-clear svg {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .search-clear:hover svg,
+  .search-clear:focus-visible svg {
+    transform: rotate(90deg);
+  }
+
+  .search-clear svg path {
+    animation: hdrClearDraw 0.22s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  .search-clear svg path:nth-child(1) {
+    animation-delay: 0.08s;
+  }
+
+  .search-clear svg path:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+}
+
+/* Two identical wiggles: switching between them on each keystroke replays it */
+@keyframes hdrSearchWiggleA {
+  0% { rotate: -14deg; scale: 1.06; }
+  35% { rotate: -24deg; scale: 1.12; }
+  70% { rotate: -8deg; scale: 1.06; }
+  100% { rotate: -14deg; scale: 1.06; }
+}
+
+@keyframes hdrSearchWiggleB {
+  0% { rotate: -14deg; scale: 1.06; }
+  35% { rotate: -24deg; scale: 1.12; }
+  70% { rotate: -8deg; scale: 1.06; }
+  100% { rotate: -14deg; scale: 1.06; }
+}
+
+@keyframes hdrClearPop {
+  from { opacity: 0; scale: 0.5; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes hdrClearDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
 /* Search Results */
 .search-results {
   margin-top: 16px;
@@ -1693,6 +1777,10 @@
 :host-context([data-theme="dark"]) .search-input:focus {
   border-color: #4fc3f7;
   box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.15);
+}
+
+:host-context([data-theme="dark"]) .search-input-wrap:focus-within .search-input-icon {
+  color: #4fc3f7;
 }
 
 :host-context([data-theme="dark"]) .search-clear {

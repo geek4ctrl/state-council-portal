@@ -145,12 +145,12 @@ interface PresidentSlide {
             </div>
           } @else {
           <div class="ticker-controls ticker-controls--news">
-            <button type="button" class="ticker-toggle" (click)="toggleTickers()" [attr.aria-pressed]="tickersPaused()" [attr.aria-label]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n" [attr.title]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n">
-              @if (tickersPaused()) {
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              } @else {
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-              }
+            <button type="button" class="ticker-toggle" [class.is-paused]="tickersPaused()" (click)="toggleTickers()" [attr.aria-pressed]="tickersPaused()" [attr.aria-label]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n" [attr.title]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n">
+              <svg class="tt-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path class="tt-a" d="M6 5L10 5L10 19L6 19Z" />
+                <path class="tt-b" d="M14 5L18 5L18 19L14 19Z" />
+                <path class="tt-play" d="M8 5L19 12L8 19Z" />
+              </svg>
             </button>
           </div>
           <div class="nl-grid" [class.is-paused]="tickersPaused()">
@@ -620,12 +620,12 @@ interface PresidentSlide {
       <section class="ql-section">
         <div class="container">
           <div class="ticker-controls">
-            <button type="button" class="ticker-toggle" (click)="toggleTickers()" [attr.aria-pressed]="tickersPaused()" [attr.aria-label]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n" [attr.title]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n">
-              @if (tickersPaused()) {
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              } @else {
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-              }
+            <button type="button" class="ticker-toggle" [class.is-paused]="tickersPaused()" (click)="toggleTickers()" [attr.aria-pressed]="tickersPaused()" [attr.aria-label]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n" [attr.title]="(tickersPaused() ? 'home.ticker.play' : 'home.ticker.pause') | i18n">
+              <svg class="tt-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path class="tt-a" d="M6 5L10 5L10 19L6 19Z" />
+                <path class="tt-b" d="M14 5L18 5L18 19L14 19Z" />
+                <path class="tt-play" d="M8 5L19 12L8 19Z" />
+              </svg>
             </button>
           </div>
           <div class="quick-links-marquee" [class.is-paused]="tickersPaused()">
@@ -5544,6 +5544,24 @@ interface PresidentSlide {
       :host-context([data-theme="dark"]) .ticker-toggle:hover { background: var(--btn-outline); color: var(--btn-outline-hover-text); }
       .nl-grid.is-paused .nl-track,
       .quick-links-marquee.is-paused .quick-links-container { animation-play-state: paused; }
+      /* Pause/play icon. The two bars are each four points; where the browser can animate
+         a path's shape they slide into the two halves of the play triangle. Elsewhere the
+         bars and the triangle simply swap. */
+      .tt-icon path { fill: currentColor; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
+      .tt-play { opacity: 0; }
+      .ticker-toggle.is-paused .tt-a,
+      .ticker-toggle.is-paused .tt-b { opacity: 0; }
+      .ticker-toggle.is-paused .tt-play { opacity: 1; }
+      @supports (d: path('M0 0')) {
+        .tt-play { display: none; }
+        .tt-a { d: path('M6 5L10 5L10 19L6 19Z'); }
+        .tt-b { d: path('M14 5L18 5L18 19L14 19Z'); }
+        .ticker-toggle.is-paused .tt-a { opacity: 1; d: path('M8 5L13.5 8.5L13.5 15.5L8 19Z'); }
+        .ticker-toggle.is-paused .tt-b { opacity: 1; d: path('M13.5 8.5L19 12L19 12L13.5 15.5Z'); }
+        @media (prefers-reduced-motion: no-preference) {
+          .tt-a, .tt-b { transition: d 0.35s cubic-bezier(0.65, 0, 0.35, 1); }
+        }
+      }
       /* The news strip does not move on touch screens, and nothing moves when reduced motion is on */
       @media (hover: none), (pointer: coarse) { .ticker-controls--news { display: none; } }
       @media (prefers-reduced-motion: reduce) { .ticker-controls { display: none; } }
