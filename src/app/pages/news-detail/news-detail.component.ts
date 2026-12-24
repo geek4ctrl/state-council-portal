@@ -369,6 +369,34 @@ import { SeoService } from '../../services/seo.service';
         height: 18px;
       }
 
+      /* The same spring tilt as the footer's social icons; neighbours lean opposite ways.
+         The copy button keeps still once it shows its check mark. */
+      @media (prefers-reduced-motion: no-preference) {
+        .share-btn:not(.is-copied):hover svg,
+        .share-btn:not(.is-copied):focus-visible svg {
+          animation: shareTilt 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .share-btn:nth-child(even):not(.is-copied):hover svg,
+        .share-btn:nth-child(even):not(.is-copied):focus-visible svg {
+          animation-name: shareTiltR;
+        }
+      }
+
+      @keyframes shareTilt {
+        0%, 100% { rotate: 0deg; scale: 1; }
+        30% { rotate: -14deg; scale: 1.15; }
+        60% { rotate: 6deg; }
+        80% { rotate: -2deg; }
+      }
+
+      @keyframes shareTiltR {
+        0%, 100% { rotate: 0deg; scale: 1; }
+        30% { rotate: 14deg; scale: 1.15; }
+        60% { rotate: -6deg; }
+        80% { rotate: 2deg; }
+      }
+
       .share-btn.twitter {
         background: #000000;
         color: #ffffff;

@@ -58,9 +58,9 @@ const ORG_CHILD_SECTIONS = new Set([
           <ol class="breadcrumb-list">
             <li class="breadcrumb-item">
               <a routerLink="/" class="breadcrumb-link home-link">
-                <svg class="home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
-                  <polyline points="9 22 9 12 15 12 15 22"/>
+                  <polyline class="bc-door" points="9 22 9 12 15 12 15 22"/>
                 </svg>
                 <span class="home-label">{{ 'header.nav.home' | i18n }}</span>
               </a>
@@ -176,6 +176,24 @@ const ORG_CHILD_SECTIONS = new Set([
 
       .home-link:hover .home-icon {
         transform: translateY(-1px);
+      }
+
+      /* The door is hinged on its left edge and swings open, as on the phone bottom bar. */
+      .bc-door {
+        transform-box: view-box;
+        transform-origin: 9px 17px;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .home-link:hover .bc-door,
+        .home-link:focus-visible .bc-door {
+          animation: bcDoor 0.7s ease-in-out;
+        }
+      }
+
+      @keyframes bcDoor {
+        0%, 100% { scale: 1 1; }
+        45%, 60% { scale: 0.25 1; }
       }
 
       .home-label {
