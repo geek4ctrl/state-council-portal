@@ -52,10 +52,70 @@
   min-width: 0; /* Remove any default min-width */
 }
 
+/* Top bar icons: the phone rings, the clock's hands turn once and the globe's meridian
+   turns, on hover (and for the globe also while the language menu is open). */
+.tb-phone,
+.tb-clock,
+.tb-globe {
+  flex-shrink: 0;
+  display: block;
+}
+
 /* The clock is a line icon: drawn, not filled, so it doesn't read as a status dot. */
-.contact-item .clock-icon svg {
+.contact-item svg.tb-clock {
   fill: none;
   stroke: #1F9BD9;
+}
+
+.tb-min,
+.tb-hour,
+.tb-meridian {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-link:hover .tb-phone,
+  .contact-link:focus-visible .tb-phone {
+    animation: tbRing 0.6s ease;
+  }
+
+  .contact-item:hover .tb-min {
+    animation: tbMinute 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .contact-item:hover .tb-hour {
+    animation: tbHour 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .lang-dropdown-btn:hover .tb-meridian,
+  .lang-dropdown-btn[aria-expanded="true"] .tb-meridian {
+    animation: tbSpin 0.9s ease-in-out;
+  }
+}
+
+@keyframes tbRing {
+  0%, 100% { rotate: 0deg; }
+  15% { rotate: -16deg; }
+  30% { rotate: 14deg; }
+  45% { rotate: -12deg; }
+  60% { rotate: 8deg; }
+  75% { rotate: -4deg; }
+}
+
+@keyframes tbMinute {
+  from { rotate: -360deg; }
+  to { rotate: 0deg; }
+}
+
+@keyframes tbHour {
+  from { rotate: -30deg; }
+  to { rotate: 0deg; }
+}
+
+@keyframes tbSpin {
+  0%, 100% { scale: 1 1; }
+  50% { scale: -1 1; }
 }
 
 .contact-link {
@@ -167,10 +227,6 @@
 .lang-dropdown-btn:hover {
   background: rgba(255, 255, 255, 1);
   color: #1a2942;
-}
-
-.lang-dropdown-btn app-icon:first-child {
-  flex-shrink: 0;
 }
 
 .lang-dropdown-label {
@@ -513,6 +569,83 @@
 .search-toggle:focus-visible {
   outline: 3px solid #1F9BD9;
   outline-offset: 2px;
+}
+
+/* Search button: opening the search turns the magnifier into the cross that closes it.
+   The glass shrinks away, the handle swings into one stroke of the cross (where the
+   browser can animate a path's shape; elsewhere that stroke simply appears) and the
+   other stroke draws in. */
+.st-ring {
+  transform-box: view-box;
+  transform-origin: 11px 11px;
+}
+
+.st-x1 {
+  opacity: 0;
+}
+
+.st-x2 {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.search-toggle.active .st-ring {
+  opacity: 0;
+  scale: 0;
+}
+
+.search-toggle.active .st-handle {
+  opacity: 0;
+}
+
+.search-toggle.active .st-x1 {
+  opacity: 1;
+}
+
+.search-toggle.active .st-x2 {
+  stroke-dashoffset: 0;
+}
+
+@supports (d: path('M0 0')) {
+  .st-x1 {
+    display: none;
+  }
+
+  .st-handle {
+    d: path('M21 21L16.7 16.7');
+  }
+
+  .search-toggle.active .st-handle {
+    opacity: 1;
+    d: path('M6 6L18 18');
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .st-ring {
+    transition: scale 0.3s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.25s ease;
+  }
+
+  .st-handle {
+    transition: d 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s ease;
+  }
+
+  .st-x2 {
+    transition: stroke-dashoffset 0.15s ease;
+  }
+
+  .search-toggle.active .st-ring {
+    transition-delay: 0s;
+  }
+
+  .search-toggle.active .st-x2 {
+    transition: stroke-dashoffset 0.25s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+  }
+
+  /* Closing: the cross's second stroke goes first, then the glass grows back. */
+  .search-toggle:not(.active) .st-ring {
+    transition-delay: 0.12s;
+  }
 }
 
 /* Theme Toggle */

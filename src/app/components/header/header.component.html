@@ -6,11 +6,15 @@
       <div class="top-bar-content">
         <div class="contact-info">
           <a class="contact-item contact-link" href="tel:+243813494697">
-            <app-icon name="phone" [size]="16" fill="#1F9BD9" stroke="none"></app-icon>
+            <svg class="tb-phone" width="16" height="16" viewBox="0 0 24 24" fill="#1F9BD9" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             {{ 'header.contact.phone' | i18n }}
           </a>
           <span class="contact-item">
-            <app-icon class="clock-icon" name="clock" [size]="16" fill="none" stroke="#1F9BD9" [strokeWidth]="2.2"></app-icon>
+            <svg class="tb-clock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F9BD9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path class="tb-min" d="M12 12V6"/>
+              <path class="tb-hour" d="M12 12l4 2"/>
+            </svg>
             {{ 'header.contact.hours' | i18n }}
           </span>
         </div>
@@ -39,12 +43,11 @@
               [class.active]="isSearchOpen()"
               [attr.aria-label]="'header.search.label' | i18n"
               [attr.aria-expanded]="isSearchOpen()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
-                @if (isSearchOpen()) {
-                  <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
-                } @else {
-                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-                }
+              <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+                <circle class="st-ring" cx="11" cy="11" r="8"/>
+                <path class="st-handle" d="M21 21L16.7 16.7"/>
+                <path class="st-x1" d="M6 6L18 18"/>
+                <path class="st-x2" d="M18 6L6 18" pathLength="1"/>
               </svg>
             </button>
             <button
@@ -78,7 +81,11 @@
               [attr.aria-haspopup]="true"
               [attr.aria-label]="'header.lang.label' | i18n"
               (click)="toggleLangDropdown()">
-              <app-icon name="globe" [size]="16" fill="none" stroke="#1F9BD9" [strokeWidth]="2"></app-icon>
+              <svg class="tb-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F9BD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20"/>
+                <path class="tb-meridian" d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
               <span class="lang-dropdown-label">{{ currentLanguageLabel() }}</span>
               <app-icon name="chevron-down" [size]="14" [customClass]="isLangDropdownOpen() ? 'rotated' : ''"></app-icon>
             </button>
