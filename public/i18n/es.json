@@ -180,7 +180,7 @@
       "1": {
         "date": "30 de enero",
         "category": "Administración",
-        "title": "El Primer Presidente del Consejo de Estado insta a los magistrados a adoptar la resolución de...",
+        "title": "La Primera Presidenta del Consejo de Estado insta a los magistrados a adoptar la resolución de...",
         "excerpt": "Tras el acto de clausura de la asamblea general ordinaria del Consejo Superior de la Administración..."
       },
       "2": {
@@ -245,7 +245,7 @@
       },
       "meeting": {
         "placeholder": "¿Con quién desea reunirse? *",
-        "firstPresident": "Primer Presidente",
+        "firstPresident": "Primera Presidenta",
         "chamberPresident": "Presidente de la Cámara",
         "legalAdvisor": "Asesor Jurídico",
         "clerk": "Secretario judicial"
@@ -582,7 +582,7 @@
       "cta": "Más información",
       "slides": {
         "1": {
-          "title": "El primer presidente del consejo de estado",
+          "title": "La primera presidenta del Consejo de Estado",
           "paragraphs": {
             "1": "Como tercer miembro de alto rango del Consejo Superior del Poder Judicial de la República Democrática del Congo, la Primera Presidenta del CONSEJO DE ESTADO, Brigitte Nsensele Wa Nsensele, donó sangre el jueves 27 de febrero, en solidaridad con las víctimas de la agresión ruandesa en la parte oriental del país.",
             "2": "Para todo ciudadano congoleño democrático, contribuir al esfuerzo bélico es un deber cívico. El poder judicial no es una excepción.",
@@ -592,7 +592,7 @@
         "2": {
           "title": "Liderazgo y reforma judicial",
           "paragraphs": {
-            "1": "Bajo el liderazgo del Primer Presidente, el CONSEJO DE ESTADO ha emprendido reformas judiciales integrales destinadas a modernizar el sistema judicial.",
+            "1": "Bajo el liderazgo de la Primera Presidenta, el Consejo de Estado ha emprendido reformas judiciales integrales destinadas a modernizar el sistema judicial.",
             "2": "Las reformas incluyen la digitalización de los expedientes judiciales, la implementación de sistemas de gestión de casos y programas de capacitación para jueces y personal judicial.",
             "3": "Estas iniciativas reflejan el compromiso de la Corte con la transparencia, la eficiencia y la rendición de cuentas en la administración de justicia."
           }
@@ -1007,9 +1007,9 @@
       "title": "Organización<br>Del consejo de estado"
     },
     "firstPresident": {
-      "alt": "primer presidente",
+      "alt": "Primera Presidenta",
       "title": "La Presidencia del Consejo de Estado",
-      "body": "El Primer Presidente dirige el Consejo de Estado, preside sus sesiones y vela por el buen funcionamiento de la institución.",
+      "body": "La Primera Presidenta dirige el Consejo de Estado, preside sus sesiones y vela por el buen funcionamiento de la institución.",
       "page": {
         "heroTitle": "La Presidencia del Consejo de Estado",
         "inauguration": "La presidencia del Consejo de Estado está a cargo de la Primera Presidenta. Esta tiene las siguientes competencias: la elaboración del proyecto de reglamento interno del Consejo de Estado; la distribución de los asuntos entre las dos secciones o entre las salas; la gestión del personal de secretaría puesto a disposición del Consejo; la gestión del presupuesto de funcionamiento asignado a las jurisdicciones del orden administrativo. Es la ordenadora delegada.<br><br>Desde el 18 de febrero de 2025, la señora Brigitte Nsensele wa Nsensele es la Primera Presidenta del Consejo de Estado.",
@@ -1114,7 +1114,7 @@
       "title": "Primeros presidentes",
       "honoraryTitle": "Primer Presidente Honorario y Emérito: 2018 - 2022",
       "honoraryTitleSecond": "Presidente Honorario y Emérito: 2022 - 2025",
-      "honoraryTitleThird": "Primer Presidente: 2025 - presente",
+      "honoraryTitleThird": "Primera Presidenta: 2025 - presente",
       "placeholderName": "Primer Presidente {{index}}",
       "placeholderSubtitle": "Espacio para fotos reservado",
       "photoLabel": "Foto {{index}}"
@@ -1132,22 +1132,22 @@
       "interactiveSubtitle": "Explore la jerarquía y la estructura de informes.",
       "aria": "Organigrama interactivo",
       "peopleTitle": "Liderazgo por nombre",
-      "peopleSubtitle": "Nombres del Primer Presidente, Presidentes y Consejeros.",
+      "peopleSubtitle": "Nombres de la Primera Presidenta, los Presidentes y los Consejeros.",
       "peopleFirstPresidentName": "Brigitte Nsensele Wa Nsensele",
       "namedPhotoRoles": {
-        "firstPresident": "Primer Presidente",
+        "firstPresident": "Primera Presidenta",
         "consultative": "Presidente de la Sección Consultiva",
         "contentieux": "Presidente de la Sección de Litigios"
       },
       "roles": {
-        "firstPresident": "Primer Presidente",
+        "firstPresident": "Primera Presidenta",
         "ppce": "P.P.C.E.",
         "president": "Presidente",
         "advisor": "Asesor",
         "advisorFemale": "Asesora"
       },
       "nodes": {
-        "firstPresident": "Primer Presidente",
+        "firstPresident": "Primera Presidenta",
         "plenary": "Asamblea Plenaria",
         "councilOffice": "Despacho del Consejo",
         "registry": "Registro y Archivos",

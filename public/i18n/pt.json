@@ -180,7 +180,7 @@
       "1": {
         "date": "30 de janeiro",
         "category": "Administração",
-        "title": "O Primeiro Presidente do State Council insta os magistrados a adotarem a resolução...",
+        "title": "A Primeira Presidente do Conselho de Estado insta os magistrados a adotarem a resolução...",
         "excerpt": "Após a cerimónia de encerramento da assembleia geral ordinária do Conselho Superior da Administração..."
       },
       "2": {
@@ -245,7 +245,7 @@
       },
       "meeting": {
         "placeholder": "Com quem deseja falar? *",
-        "firstPresident": "Primeiro Presidente",
+        "firstPresident": "Primeira Presidente",
         "chamberPresident": "Presidente da Câmara",
         "legalAdvisor": "Consultor Jurídico",
         "clerk": "Escrivão do Tribunal"
@@ -582,9 +582,9 @@
       "cta": "Saber mais",
       "slides": {
         "1": {
-          "title": "O primeiro presidente do State Council",
+          "title": "A primeira presidente do Conselho de Estado",
           "paragraphs": {
-            "1": "Na qualidade de membro do terceiro escalão do Conselho Superior da Magistratura Judicial do DRC, o Primeiro Presidente do State Council, Brigitte Nsensele Wa Nsensele, doou sangue na quinta-feira, 27 de fevereiro, em solidariedade às vítimas da agressão do Rwandan na zona oriental do país.",
+            "1": "Na qualidade de membro do terceiro escalão do Conselho Superior da Magistratura Judicial do DRC, a Primeira Presidente do Conselho de Estado, Brigitte Nsensele Wa Nsensele, doou sangue na quinta-feira, 27 de fevereiro, em solidariedade às vítimas da agressão do Rwandan na zona oriental do país.",
             "2": "Para cada cidadão congolês democrático, contribuir para o esforço de guerra é um dever cívico. O Judiciário não é exceção.",
             "3": "Durante mais de três décadas, o DRC sofreu agressões perpetradas por Rwanda e outros grupos armados negativos, resultando em milhões de mortes, dezenas de milhares de pessoas deslocadas e numa situação humanitária deplorável."
           }
@@ -592,7 +592,7 @@
         "2": {
           "title": "Liderança e reforma judicial",
           "paragraphs": {
-            "1": "Sob a liderança do Primeiro Presidente, o State Council iniciou reformas judiciais abrangentes destinadas a modernizar o sistema judicial.",
+            "1": "Sob a liderança da Primeira Presidente, o Conselho de Estado iniciou reformas judiciais abrangentes destinadas a modernizar o sistema judicial.",
             "2": "As reformas incluem a digitalização dos registos judiciais, a implementação de sistemas de gestão de processos e programas de formação para juízes e funcionários judiciais.",
             "3": "Estas iniciativas reflectem o compromisso do Tribunal com a transparência, a eficiência e a responsabilização na administração da justiça."
           }
@@ -1007,9 +1007,9 @@
       "title": "Organização<br>Do State Council"
     },
     "firstPresident": {
-      "alt": "Primeiro Presidente",
+      "alt": "Primeira Presidente",
       "title": "A Presidência do Conselho de Estado",
-      "body": "O Primeiro Presidente dirige o State Council, preside as suas sessões e zela pelo bom funcionamento da instituição.",
+      "body": "A Primeira Presidente dirige o Conselho de Estado, preside as suas sessões e zela pelo bom funcionamento da instituição.",
       "page": {
         "heroTitle": "A Presidência do Conselho de Estado",
         "inauguration": "A presidência do Conselho de Estado é assegurada pela Primeira Presidente. Esta dispõe das seguintes competências: elaboração do projeto de regulamento interno do Conselho de Estado; repartição das matérias entre as duas secções ou entre as câmaras; gestão do pessoal de secretaria colocado à disposição do Conselho; gestão do orçamento de funcionamento atribuído aos tribunais administrativos. É a ordenadora delegada.<br><br>Desde 18 de fevereiro de 2025, a senhora Brigitte Nsensele wa Nsensele é a Primeira Presidente do Conselho de Estado.",
@@ -1090,7 +1090,7 @@
         "presidentsTitle": "Os primeiros presidentes do Conselho de Estado",
         "judgesTitle": "Os juízes do Conselho de Estado"
       },
-      "firstPresidentsTitle": "A Primeira Presidenta do Conselho de Estado",
+      "firstPresidentsTitle": "A Primeira Presidente do Conselho de Estado",
       "presidentsTitle": "Os presidentes do Conselho de Estado",
       "advisorsTitle": "Os conselheiros do Conselho de Estado",
       "bodyPlaceholder": "Texto",
@@ -1114,7 +1114,7 @@
       "title": "Primeiros presidentes",
       "honoraryTitle": "Primeiro Presidente Honorário e Emérito: 2018 - 2022",
       "honoraryTitleSecond": "Presidente Honorário e Emérito: 2022 - 2025",
-      "honoraryTitleThird": "Primeiro Presidente: 2025 - presente",
+      "honoraryTitleThird": "Primeira Presidente: 2025 - presente",
       "placeholderName": "Primeiro Presidente {{index}}",
       "placeholderSubtitle": "Espaço para fotos reservado",
       "photoLabel": "Foto {{index}}"
@@ -1132,22 +1132,22 @@
       "interactiveSubtitle": "Explore a hierarquia e a estrutura de relatórios.",
       "aria": "Organograma interativo",
       "peopleTitle": "Liderança por nome",
-      "peopleSubtitle": "Nomes do primeiro presidente, presidentes e conselheiros.",
+      "peopleSubtitle": "Nomes da Primeira Presidente, dos presidentes e dos conselheiros.",
       "peopleFirstPresidentName": "Brigitte Nsensele Wa Nsensele",
       "namedPhotoRoles": {
-        "firstPresident": "Primeiro Presidente",
+        "firstPresident": "Primeira Presidente",
         "consultative": "Presidente da Seção Consultiva",
         "contentieux": "Presidente da Secção de Contencioso"
       },
       "roles": {
-        "firstPresident": "Primeiro Presidente",
+        "firstPresident": "Primeira Presidente",
         "ppce": "P.P.C.E",
         "president": "Presidente",
         "advisor": "Conselheiro",
         "advisorFemale": "Conselheira"
       },
       "nodes": {
-        "firstPresident": "Primeiro Presidente",
+        "firstPresident": "Primeira Presidente",
         "plenary": "Assembleia Plenária",
         "councilOffice": "Gabinete do Conselho",
         "registry": "Registro e Arquivos",
