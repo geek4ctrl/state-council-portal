@@ -8,6 +8,7 @@ import { I18nPipe } from '../../i18n/i18n.pipe';
 import { I18nService } from '../../i18n/i18n.service';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { StageLineComponent, type Stage } from '../../components/stage-line/stage-line.component';
+import { InViewDirective } from '../../directives/in-view.directive';
 import emailjs from '@emailjs/browser';
 
 const EMAILJS_SERVICE_ID = 'service_xw3u5js';
@@ -17,7 +18,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
 
 @Component({
   selector: 'app-steps',
-  imports: [CommonModule, I18nPipe, FooterComponent, StageLineComponent],
+  imports: [CommonModule, I18nPipe, FooterComponent, StageLineComponent, InViewDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-wrap page-container">
@@ -409,17 +410,20 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
           <div class="container">
             <div class="map-header">
               <div class="map-title-group">
-                <div class="map-icon-badge">
+                <div class="map-icon-badge" appInView>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
+                    <ellipse class="pin-shadow" cx="12" cy="23" rx="4" ry="1"></ellipse>
+                    <g class="pin-body">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle class="pin-dot" cx="12" cy="10" r="3"></circle>
+                    </g>
                   </svg>
                 </div>
                 <h2>{{ 'steps.map.title' | i18n }}</h2>
                 <p class="map-subtitle">Conseil d'État de la RDC</p>
               </div>
               <div class="address-card">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="address-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                   <circle cx="12" cy="10" r="3"></circle>
                 </svg>
@@ -1278,6 +1282,53 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
       flex-shrink: 0;
       color: var(--accent-text);
       margin-top: 2px;
+    }
+
+    .pin-shadow {
+      fill: currentColor;
+      stroke: none;
+      opacity: 0.35;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .map-icon-badge svg { overflow: visible; }
+      .map-icon-badge .pin-body,
+      .map-icon-badge .pin-dot,
+      .map-icon-badge .pin-shadow,
+      .address-pin {
+        transform-box: view-box;
+        transform-origin: 12px 23px;
+      }
+      .map-icon-badge .pin-dot { transform-origin: 12px 10px; }
+      .map-icon-badge:not(.in-view) .pin-body,
+      .map-icon-badge:not(.in-view) .pin-shadow { opacity: 0; }
+      .map-icon-badge.in-view .pin-body { animation: pinDrop 0.8s cubic-bezier(0.3, 0, 0.4, 1) 0.1s backwards; }
+      .map-icon-badge.in-view .pin-dot { animation: pinDotPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s backwards; }
+      .map-icon-badge.in-view .pin-shadow { animation: pinShadow 0.8s ease-out 0.1s backwards; }
+      .address-card:hover .address-pin { animation: pinHop 0.6s cubic-bezier(0.3, 0, 0.4, 1); }
+    }
+
+    @keyframes pinDrop {
+      0% { translate: 0 -16px; opacity: 0; }
+      45% { translate: 0 0; scale: 1.08 0.9; opacity: 1; }
+      62% { translate: 0 -4px; scale: 0.97 1.04; }
+      80% { translate: 0 0; scale: 1.02 0.98; }
+      100% { translate: 0 0; scale: 1; }
+    }
+    @keyframes pinDotPop {
+      from { scale: 0; }
+      to { scale: 1; }
+    }
+    @keyframes pinShadow {
+      0% { scale: 0.2 1; opacity: 0; }
+      45% { scale: 1.2 1; opacity: 0.35; }
+      100% { scale: 1 1; opacity: 0.35; }
+    }
+    @keyframes pinHop {
+      0%, 100% { translate: 0 0; scale: 1; }
+      35% { translate: 0 -5px; scale: 0.96 1.04; }
+      65% { translate: 0 0; scale: 1.06 0.94; }
+      82% { translate: 0 -1px; scale: 1; }
     }
 
     .address-text {

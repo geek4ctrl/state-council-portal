@@ -9,10 +9,11 @@ import { FooterComponent } from '../../components/footer/footer.component';
 import { CooperationGlobeComponent } from './globe/cooperation-globe.component';
 import { PARTNERS, PARTNER_SOURCE_URL } from './globe/globe.data';
 import { I18nService } from '../../i18n/i18n.service';
+import { InViewDirective } from '../../directives/in-view.directive';
 
 @Component({
   selector: 'app-international-relations',
-  imports: [CommonModule, RouterLink, I18nPipe, FooterComponent, CooperationGlobeComponent],
+  imports: [CommonModule, RouterLink, I18nPipe, FooterComponent, CooperationGlobeComponent, InViewDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-wrap page-container">
@@ -143,12 +144,12 @@ import { I18nService } from '../../i18n/i18n.service';
           </div>
           <p class="section-subtitle centered anim-up a-d1">{{ 'international.domains.subtitle' | i18n }}</p>
 
-          <div class="domain-grid">
+          <div class="domain-grid" appInView>
             <div class="domain-card glass-card" style="--i:0">
               <div class="domain-header">
                 <div class="domain-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path pathLength="1" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                   </svg>
                 </div>
                 <h3>{{ 'international.domains.dialogue.title' | i18n }}</h3>
@@ -159,9 +160,9 @@ import { I18nService } from '../../i18n/i18n.service';
             <div class="domain-card glass-card" style="--i:1">
               <div class="domain-header">
                 <div class="domain-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M12 20h9"></path>
-                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path pathLength="1" d="M12 20h9"></path>
+                    <path pathLength="1" d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                   </svg>
                 </div>
                 <h3>{{ 'international.domains.assistance.title' | i18n }}</h3>
@@ -172,11 +173,11 @@ import { I18nService } from '../../i18n/i18n.service';
             <div class="domain-card glass-card" style="--i:2">
               <div class="domain-header">
                 <div class="domain-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path pathLength="1" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle pathLength="1" cx="9" cy="7" r="4"></circle>
+                    <path pathLength="1" d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path pathLength="1" d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                   </svg>
                 </div>
                 <h3>{{ 'international.domains.capacity.title' | i18n }}</h3>
@@ -187,10 +188,10 @@ import { I18nService } from '../../i18n/i18n.service';
             <div class="domain-card glass-card" style="--i:3">
               <div class="domain-header">
                 <div class="domain-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="2" y1="12" x2="22" y2="12"></line>
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle pathLength="1" cx="12" cy="12" r="10"></circle>
+                    <line pathLength="1" x1="2" y1="12" x2="22" y2="12"></line>
+                    <path pathLength="1" d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                   </svg>
                 </div>
                 <h3>{{ 'international.domains.forums.title' | i18n }}</h3>
@@ -555,6 +556,35 @@ import { I18nService } from '../../i18n/i18n.service';
     .domain-icon svg {
       width: 24px;
       height: 24px;
+    }
+
+    /* The icons draw their outlines in, card by card, as the grid comes into view. */
+    @media (prefers-reduced-motion: no-preference) {
+      .domain-grid .domain-icon svg > * {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      .domain-grid.in-view .domain-icon svg > * {
+        --d: calc(0.15s + var(--i, 0) * 0.22s);
+        animation: domainDraw 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--d) forwards;
+      }
+      .domain-grid.in-view .domain-icon svg > :nth-child(2) { --d: calc(0.3s + var(--i, 0) * 0.22s); }
+      .domain-grid.in-view .domain-icon svg > :nth-child(3) { --d: calc(0.45s + var(--i, 0) * 0.22s); }
+      .domain-grid.in-view .domain-icon svg > :nth-child(4) { --d: calc(0.6s + var(--i, 0) * 0.22s); }
+      .domain-grid .domain-icon {
+        border-color: rgba(31, 155, 217, 0);
+        scale: 0.85;
+        transition: all 0.3s ease, scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.5s ease;
+      }
+      .domain-grid.in-view .domain-icon {
+        border-color: #1F9BD9;
+        scale: 1;
+        transition-delay: 0s, calc(var(--i, 0) * 0.22s), calc(var(--i, 0) * 0.22s);
+      }
+    }
+
+    @keyframes domainDraw {
+      to { stroke-dashoffset: 0; }
     }
 
     .domain-card h3 {

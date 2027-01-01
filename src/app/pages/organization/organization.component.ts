@@ -15,6 +15,7 @@ import type { Member, MemberRole, RoleFilter } from '../../services/members.serv
 import { I18nPipe } from '../../i18n/i18n.pipe';
 import { I18nService } from '../../i18n/i18n.service';
 import { FooterComponent } from '../../components/footer/footer.component';
+import { EmptyGlassComponent } from '../../components/empty-glass/empty-glass.component';
 
 
 @Component({
@@ -25,6 +26,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     RouterLink,
     I18nPipe,
     FooterComponent,
+    EmptyGlassComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -282,7 +284,10 @@ import { FooterComponent } from '../../components/footer/footer.component';
             </div>
             <div class="members-grid">
                 @if (filteredPresidents().length === 0) {
-                  <div class="no-results">{{ 'organization.presidents.empty' | i18n }}</div>
+                  <div class="no-results" role="status" aria-live="polite">
+                    <app-empty-glass />
+                    <p>{{ 'organization.presidents.empty' | i18n }}</p>
+                  </div>
                 } @else {
                   @for (president of filteredPresidents(); track president.email; let i = $index) {
                     <div class="member-card glass-card">
@@ -318,7 +323,10 @@ import { FooterComponent } from '../../components/footer/footer.component';
             </div>
             <div class="members-grid">
               @if (filteredAdvisors().length === 0) {
-                <div class="no-results">{{ 'organization.advisors.empty' | i18n }}</div>
+                <div class="no-results" role="status" aria-live="polite">
+                  <app-empty-glass />
+                  <p>{{ 'organization.advisors.empty' | i18n }}</p>
+                </div>
               } @else {
                 @for (advisor of filteredAdvisors(); track advisor.email) {
                   <article class="member-card">
@@ -1042,14 +1050,23 @@ import { FooterComponent } from '../../components/footer/footer.component';
 
       .no-results {
         grid-column: 1 / -1;
-        background: linear-gradient(135deg, #82bcdc 0%, #1ea2dd 100%);
-        padding: 30px;
-        color: rgba(255, 255, 255, 0.85);
-        font-size: 1rem;
-        border-left: 4px solid #1f9bd9;
+        text-align: center;
+        padding: 44px 24px;
+        border: 1px solid rgba(26, 41, 66, 0.12);
         border-radius: var(--radius-sm);
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        background: #ffffff;
+        box-shadow: 0 12px 26px rgba(26, 41, 66, 0.12);
       }
+      .no-results p {
+        margin: 0 auto;
+        max-width: 420px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #4a5a6e;
+        line-height: 1.6;
+      }
+      :host-context([data-theme='dark']) .no-results { background: #243447; border-color: rgba(240, 246, 252, 0.1); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
+      :host-context([data-theme='dark']) .no-results p { color: #9fb0c3; }
 
       .member-card {
         background: #ffffff;

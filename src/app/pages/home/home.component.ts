@@ -586,7 +586,7 @@ interface PresidentSlide {
                   </span>
                 </a>
                 <div class="pres-nav">
-                  <button type="button" class="pres-arrow" [attr.aria-label]="'a11y.prevSlide' | i18n" (click)="prevPresSlide()">
+                  <button type="button" class="pres-arrow pres-prev" [attr.aria-label]="'a11y.prevSlide' | i18n" (click)="prevPresSlide()">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
                   </button>
                   <div class="pres-dots">
@@ -603,7 +603,7 @@ interface PresidentSlide {
                       </button>
                     }
                   </div>
-                  <button type="button" class="pres-arrow" [attr.aria-label]="'a11y.nextSlide' | i18n" (click)="nextPresSlide(true)">
+                  <button type="button" class="pres-arrow pres-next" [attr.aria-label]="'a11y.nextSlide' | i18n" (click)="nextPresSlide(true)">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
                   </button>
                   <span class="pres-count" aria-hidden="true">
@@ -2648,6 +2648,20 @@ interface PresidentSlide {
         background: var(--accent-text);
         border-color: var(--accent-text);
         color: #ffffff;
+      }
+      /* On hover the chevron nudges the way it points, twice, then rests a little forward. */
+      @media (prefers-reduced-motion: no-preference) {
+        .pres-arrow svg { transition: translate 0.25s ease; }
+        .pres-next:hover svg { --dir: 1; animation: presNudge 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .pres-prev:hover svg { --dir: -1; animation: presNudge 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .pres-arrow:active svg { scale: 0.85; }
+      }
+      @keyframes presNudge {
+        0% { translate: 0 0; }
+        30% { translate: calc(var(--dir) * 4px) 0; }
+        50% { translate: 0 0; }
+        75% { translate: calc(var(--dir) * 4px) 0; }
+        100% { translate: calc(var(--dir) * 2px) 0; }
       }
       .pres-arrow:focus-visible,
       .pres-dot:focus-visible {
