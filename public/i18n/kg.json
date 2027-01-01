@@ -164,7 +164,8 @@
       "share": "Partager",
       "share.copied": "Lien copié!",
       "readTime": "{count} min ya kuvovota",
-      "linkCopied": "Lien me kopiwa"
+      "linkCopied": "Lien me kopiwa",
+      "notFound": "Nsangu yai me monika ve."
     },
     "pagination": {
       "label": "Pagination ya bansangu",

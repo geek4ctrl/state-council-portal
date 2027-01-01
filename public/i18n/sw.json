@@ -164,7 +164,8 @@
       "share": "Shiriki",
       "share.copied": "Kiungo kimefanikiwa!",
       "readTime": "Dakika {count} za kusoma",
-      "linkCopied": "Kiungo kimenakiliwa"
+      "linkCopied": "Kiungo kimenakiliwa",
+      "notFound": "Makala haikupatikana."
     },
     "pagination": {
       "label": "Ukurasa wa habari",
