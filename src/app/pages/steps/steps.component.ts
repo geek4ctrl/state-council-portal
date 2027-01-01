@@ -420,7 +420,7 @@ const EMAILJS_PUBLIC_KEY = 'XnHCmsf47ThnMSPgE';
                   </svg>
                 </div>
                 <h2>{{ 'steps.map.title' | i18n }}</h2>
-                <p class="map-subtitle">Conseil d'État de la RDC</p>
+                <p class="map-subtitle">{{ 'header.siteName' | i18n }}</p>
               </div>
               <div class="address-card">
                 <svg class="address-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

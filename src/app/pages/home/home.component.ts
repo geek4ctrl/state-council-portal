@@ -633,8 +633,8 @@ interface PresidentSlide {
               <a class="quick-link-item glass-card" routerLink="/news">
                 <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_pad,b_auto:predominant,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
-                    [alt]="'home.quickLinks.items.report.alt' | i18n"
+                    src="assets/quicklink-news.jpg"
+                    [alt]="'home.quickLinks.items.news.alt' | i18n"
                   />
                 </div>
                 <div class="quick-link-content">
@@ -689,7 +689,7 @@ interface PresidentSlide {
               <a class="quick-link-item glass-card" routerLink="/news" aria-hidden="true" tabindex="-1">
                 <div class="quick-link-icon non-border">
                   <img
-                    src="https://res.cloudinary.com/dhqvb8wbn/image/upload/c_pad,b_auto:predominant,w_160,h_160,q_auto,f_auto/v1774366565/news_dmugrc.jpg"
+                    src="assets/quicklink-news.jpg"
                     [alt]="''"
                   />
                 </div>

@@ -40,7 +40,7 @@ import { SeoService } from '../../services/seo.service';
               <app-skeleton-loader type="article"></app-skeleton-loader>
             </div>
           } @else if (notFound()) {
-            <div class="detail-card loading">Article not found.</div>
+            <div class="detail-card loading" role="status">{{ 'news.detail.notFound' | i18n }}</div>
           } @else if (article()) {
             <article class="detail-card">
               <div class="detail-media">

@@ -11,6 +11,13 @@ import { I18nService, LanguageCode } from '../../i18n/i18n.service';
 interface SearchPageResult {
   route: string;
   label: string;
+}
+
+interface SearchablePage {
+  route: string;
+  /** Translation key of the page's name, as the menu and breadcrumb show it. */
+  labelKey: string;
+  /** Extra words that find the page, in French and English. */
   keywords: string[];
 }
 
@@ -78,19 +85,19 @@ export class HeaderComponent implements AfterViewInit {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = 'https://patient-wonder-production.up.railway.app/api/posts';
 
-  private readonly searchablePages: SearchPageResult[] = [
-    { route: '/', label: 'Accueil / Home', keywords: ['home', 'accueil', 'main', 'principal'] },
-    { route: '/presentation', label: 'Pr\u00e9sentation', keywords: ['presentation', 'about', 'mission', 'pr\u00e9sentation'] },
-    { route: '/judges', label: 'Juges / Judges', keywords: ['judges', 'juges', 'magistrats', 'magistrates', 'conseillers'] },
-    { route: '/administrative-courts', label: 'Cours Administratives', keywords: ['courts', 'cours', 'administratives', 'cour', 'appel'] },
-    { route: '/administrative-tribunals', label: 'Tribunaux Administratifs', keywords: ['tribunals', 'tribunaux', 'administratifs'] },
-    { route: '/reforms', label: 'R\u00e9formes / Reforms', keywords: ['reforms', 'r\u00e9formes', 'reform'] },
-    { route: '/international-relations', label: 'Relations Internationales', keywords: ['international', 'relations', 'cooperation'] },
-    { route: '/audiences', label: 'Audiences', keywords: ['audiences', 'audience', 'hearing', 'hearings', 'r\u00f4le'] },
-    { route: '/steps', label: 'D\u00e9marches / Steps', keywords: ['steps', 'd\u00e9marches', 'filing', 'procedures', 'appointment', 'rendez-vous'] },
-    { route: '/news', label: 'Actualit\u00e9s / News', keywords: ['news', 'actualit\u00e9s', 'articles', 'nouvelles'] },
-    { route: '/publications', label: 'Publications', keywords: ['publications', 'journal', 'officiel', 'documents'] },
-    { route: '/history', label: 'Historique / History', keywords: ['history', 'historique', 'histoire'] },
+  private readonly searchablePages: SearchablePage[] = [
+    { route: '/', labelKey: 'header.nav.home', keywords: ['home', 'accueil', 'main', 'principal'] },
+    { route: '/presentation', labelKey: 'header.nav.presentation', keywords: ['presentation', 'about', 'mission', 'pr\u00e9sentation'] },
+    { route: '/judges', labelKey: 'judges.title', keywords: ['judges', 'juges', 'magistrats', 'magistrates', 'conseillers'] },
+    { route: '/administrative-courts', labelKey: 'header.nav.administrativeCourts', keywords: ['courts', 'cours', 'administratives', 'cour', 'appel'] },
+    { route: '/administrative-tribunals', labelKey: 'header.nav.administrativeTribunals', keywords: ['tribunals', 'tribunaux', 'administratifs'] },
+    { route: '/reforms', labelKey: 'header.nav.reforms', keywords: ['reforms', 'r\u00e9formes', 'reform'] },
+    { route: '/international-relations', labelKey: 'header.nav.international', keywords: ['international', 'relations', 'cooperation'] },
+    { route: '/audiences', labelKey: 'header.nav.audiences', keywords: ['audiences', 'audience', 'hearing', 'hearings', 'r\u00f4le'] },
+    { route: '/steps', labelKey: 'header.nav.steps', keywords: ['steps', '\u00e9tapes', 'd\u00e9marches', 'filing', 'procedures', 'appointment', 'rendez-vous'] },
+    { route: '/news', labelKey: 'header.nav.news', keywords: ['news', 'actualit\u00e9s', 'articles', 'nouvelles'] },
+    { route: '/publications', labelKey: 'header.nav.publications', keywords: ['publications', 'journal', 'officiel', 'documents'] },
+    { route: '/history', labelKey: 'history.title', keywords: ['history', 'historique', 'histoire'] },
   ];
 
   logoSrc = computed(() => 'assets/new-logo-160.webp');
@@ -322,12 +329,18 @@ export class HeaderComponent implements AfterViewInit {
       return;
     }
     // Instant: filter pages
+    // Pages are named in the visitor's language; the French and English
+    // keywords still find them whatever the language.
     this.searchPageResults.set(
-      this.searchablePages.filter(
-        (p) =>
-          p.label.toLowerCase().includes(q) ||
-          p.keywords.some((k) => k.includes(q))
-      ).slice(0, 5)
+      this.searchablePages
+        .map((p) => ({ page: p, label: this.i18n.translate(p.labelKey) }))
+        .filter(
+          ({ page, label }) =>
+            label.toLowerCase().includes(q) ||
+            page.keywords.some((k) => k.includes(q))
+        )
+        .slice(0, 5)
+        .map(({ page, label }) => ({ route: page.route, label }))
     );
     // Debounced: search news
     this.isSearching.set(true);

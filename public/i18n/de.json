@@ -164,7 +164,8 @@
       "share": "Teilen",
       "share.copied": "Link kopiert!",
       "readTime": "{count} Min. Lesezeit",
-      "linkCopied": "Link kopiert"
+      "linkCopied": "Link kopiert",
+      "notFound": "Artikel nicht gefunden."
     },
     "pagination": {
       "label": "News-Seitennavigation",
