@@ -84,7 +84,11 @@
   [class.visible]="showBackToTop()"
   (click)="scrollToTop()"
   [attr.aria-label]="'a11y.backToTop' | i18n">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <svg class="btt-ring" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="btt-track" cx="24" cy="24" r="22" />
+    <circle class="btt-fill" cx="24" cy="24" r="22" pathLength="1" [style.stroke-dashoffset]="1 - scrollProgress() / 100" />
+  </svg>
+  <svg class="btt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M18 15l-6-6-6 6"/>
   </svg>
 </button>
