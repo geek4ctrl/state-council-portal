@@ -164,7 +164,8 @@
       "share": "Compartilhar",
       "share.copied": "Link copiado!",
       "readTime": "{count} min de leitura",
-      "linkCopied": "Link copiado"
+      "linkCopied": "Link copiado",
+      "notFound": "Artigo não encontrado."
     },
     "pagination": {
       "label": "Paginação de notícias",

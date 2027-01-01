@@ -164,7 +164,8 @@
       "share": "Partager",
       "share.copied": "Lien copié !",
       "readTime": "{count} min de lecture",
-      "linkCopied": "Lien copié"
+      "linkCopied": "Lien copié",
+      "notFound": "Article introuvable."
     },
     "pagination": {
       "label": "Pagination des actualités",
@@ -900,7 +901,7 @@
         "body": "Coopération technique pour la modernisation des systèmes judiciaires, la numérisation et l'amélioration de l'accès à la justice grâce au partage d'expériences."
       },
       "capacity": {
-        "title": "Renforcement des capacites",
+        "title": "Renforcement des capacités",
         "body": "Programmes de formation, séminaires et ateliers pour renforcer les compétences des magistrats et du personnel judiciaire grâce à l'expertise internationale."
       },
       "forums": {

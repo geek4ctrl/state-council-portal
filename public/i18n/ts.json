@@ -170,7 +170,8 @@
       "share": "Avelana",
       "share.copied": "Xihlanganiso xi kopiwe!",
       "readTime": "{count} min ya kuvovota",
-      "linkCopied": "Lien mukopiibue"
+      "linkCopied": "Lien mukopiibue",
+      "notFound": "Kakuena lumu elu lumoneka."
     },
     "empty": {
       "title": "Kakuena lumu nansha lumue to",

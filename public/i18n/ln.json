@@ -164,7 +164,8 @@
       "share": "Kabelisa",
       "share.copied": "Lien ekopi!",
       "readTime": "{count} min ya kotanga",
-      "linkCopied": "Lien ekopiami"
+      "linkCopied": "Lien ekopiami",
+      "notFound": "Sango oyo emonani te."
     },
     "pagination": {
       "label": "Pagination ya sango",
